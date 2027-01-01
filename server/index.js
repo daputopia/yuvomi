@@ -118,6 +118,8 @@ import mcpRouter from './mcp/server.js';
 import icsFeedsRouter from './routes/ics-feeds.js';
 import scheduleRouter from './routes/schedule.js';
 import scheduleFeedRouter from './routes/schedule-feed.js';
+import locationIngestRouter from './routes/location-ingest.ts';
+import locationRouter from './routes/location.ts';
 import schedulePreferencesRouter from './routes/schedule-preferences.js';
 import scheduleExtrasRouter from './routes/schedule-extras.js';
 import { sessionModuleAccessRequirement, tokenAccessRequirement, tokenAllows } from './scopes.js';
@@ -175,7 +177,7 @@ app.use(helmet({
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'", "'unsafe-inline'"],
-      imgSrc: ["'self'", 'data:'],
+      imgSrc: ["'self'", 'data:', 'https://tile.openstreetmap.org', ...(() => { try { const u = process.env.LOCATION_TILE_URL; return u ? [new URL(u).origin] : []; } catch { return []; } })()],
       connectSrc: ["'self'"],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
@@ -607,6 +609,8 @@ app.use('/mcp', apiLimiter, requireAuth, trackAdmittedWrite, mcpRouter);
 // eine Route; alles andere unter /displays faellt durch und landet weiter unten
 // im Administrator-Router hinter requireAuth.
 app.use('/api/v1/displays', pairingRouter);
+// Token-authenticated OwnTracks HTTP mode & Home Assistant location ingest
+app.use('/api/v1/location/ingest', locationIngestRouter);
 app.use('/api/v1', requireAuth);
 // Ab hier steht die Identitaet fest: schreibende Anfragen wartet ein Restore ab (#1431).
 app.use('/api/v1', trackAdmittedWrite);
@@ -818,6 +822,7 @@ app.use('/api/v1/schedule/feed', scheduleFeedRouter);
 app.use('/api/v1/schedule/preferences', schedulePreferencesRouter);
 app.use('/api/v1/schedule/extras', scheduleExtrasRouter);
 app.use('/api/v1/schedule', scheduleRouter);
+app.use('/api/v1/location', locationRouter);
 app.use('/api/v1/permissions', permissionsRouter);
 
 // --------------------------------------------------------

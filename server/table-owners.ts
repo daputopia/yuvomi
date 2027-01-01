@@ -39,7 +39,7 @@
 export const OWNERS = Object.freeze([
   // The fifteen permission modules, in the order of PERMISSION_MODULES.
   'calendar', 'tasks', 'notes', 'contacts', 'meals', 'shopping', 'pantry', 'inventory',
-  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule', 'chat',
+  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule', 'chat', 'location',
   // The household and the server itself: accounts, schema bookkeeping, sessions, sync
   // settings, the search index, request replay keys.
   'core',
@@ -162,6 +162,12 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   live_change_touched: 'core', // rows the counters still have to count, see services/live-versions.ts
   local_calendar_assignees: 'calendar',
   local_calendars: 'calendar',
+  location_ingest_tokens: 'location',
+  location_place_events: 'location',
+  location_place_state: 'location',
+  location_places: 'location',
+  location_points: 'location',
+  location_sharing_rules: 'location',
   meal_ingredients: 'meals',
   meal_recurrence_exceptions: 'meals',
   meal_recurrence_ingredients: 'meals',

@@ -126,6 +126,7 @@ export const PERMISSION_MODULES: readonly CorePermissionModule[] = Object.freeze
   { key: 'health',       labelKey: 'nav.health',       icon: 'heart-pulse',   navIds: ['health'] },
   { key: 'schedule',     labelKey: 'nav.schedule',     icon: 'calendar-clock', navIds: ['schedule'] },
   { key: 'chat',         labelKey: 'nav.chat',         icon: 'message-circle', navIds: ['chat'] },
+  { key: 'location',     labelKey: 'nav.location',     icon: 'map-pin',        navIds: ['location'] },
 ]);
 
 // Dashboard-Widgets mit ihrem Trägermodul (aus dashboard.js MODULE_FOR_WIDGET).
