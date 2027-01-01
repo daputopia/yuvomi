@@ -5,8 +5,6 @@
  */
 
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { tempDir } from './tmp-dir.js';
 
 const mediaDir = tempDir('yuvomi-chat-test-');

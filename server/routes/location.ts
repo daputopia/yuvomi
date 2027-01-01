@@ -4,11 +4,11 @@
  *          in-app PWA geolocation, managing per-viewer privacy rules, Family Places,
  *          recent history, purge, and per-member background ingest tokens.
  */
-// @ts-expect-error express 5 ships no type declarations (TS7016)
 import { validateRequest } from '../api/validate-request.ts';
+// @ts-expect-error express 5 ships no type declarations (TS7016)
 import express from 'express';
 import * as db from '../db.js';
-import { isAdminRequest, refuseAdmin, requireAdmin } from '../middleware/require-admin.js';
+import { isAdminRequest, requireAdmin } from '../middleware/require-admin.js';
 import {
   LOCATION_ERROR_TEXT,
   LocationError,

@@ -5,8 +5,8 @@
  *          recent family-wall feed, and admin per-member storage usage.
  */
 
-// @ts-expect-error express 5 ships no type declarations (TS7016)
 import { validateRequest } from '../../api/validate-request.ts';
+// @ts-expect-error express 5 ships no type declarations (TS7016)
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';

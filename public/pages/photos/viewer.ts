@@ -6,7 +6,7 @@ import { safeUrl } from '/utils/safe-url.ts';
 import { showToast } from '/utils/toast-show.ts';
 import { attachOverlay } from '/utils/overlay-history.ts';
 import { inertOutside } from '/utils/background-inert.ts';
-import { confirmModal } from '/components/modal/dialog.ts';
+import { confirmModal } from '/components/modal/index.ts';
 import {
   addComment,
   deleteComment,
@@ -197,36 +197,36 @@ export function openPhotoLightbox(opts: LightboxOptions): () => void {
     onToggleFav: async () => {
       const item = current(); if (!item) return;
       try { const r = await toggleFavorite(item.id); item.is_favorite = r.data.favorited; item.favorite_count = r.data.favorite_count; redraw(); opts.onChanged(); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onToggleEmoji: async (emoji) => {
       const item = current(); if (!item) return;
       try { const r = await toggleReaction(item.id, emoji); item.reactions = r.data.reactions; redraw(); opts.onChanged(); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSaveCaption: async (e) => {
       e.preventDefault(); const item = current(); if (!item) return;
       const input = (e.currentTarget as HTMLFormElement).querySelector('input[name="caption"]') as HTMLInputElement | null;
       const caption = input?.value.trim() ?? '';
       try { await updatePhoto(item.id, { caption }); item.caption = caption; showToast(t('photos.captionSaved'), 'success'); redraw(); opts.onChanged(); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSubmitComment: async (e) => {
       e.preventDefault(); const item = current(); if (!item) return;
       const input = (e.currentTarget as HTMLFormElement).querySelector('input[name="comment"]') as HTMLInputElement | null;
       const body = input?.value.trim() ?? ''; if (!body) return;
       try { const r = await addComment(item.id, body); comments = [...comments, r.data]; item.comment_count = comments.length; if (input) input.value = ''; redraw(); opts.onChanged(); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onDeleteComment: async (commentId) => {
       const item = current(); if (!item) return;
       try { await deleteComment(item.id, commentId); comments = comments.filter((c) => c.id !== commentId); item.comment_count = comments.length; redraw(); opts.onChanged(); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSetCover: async () => {
       const item = current(); if (!item) return;
       try { await updateAlbum(item.album_id, { cover_photo_id: item.id }); showToast(t('photos.coverUpdated'), 'success'); opts.onChanged(); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onDeletePhoto: async () => {
       const item = current(); if (!item) return;
@@ -238,7 +238,7 @@ export function openPhotoLightbox(opts: LightboxOptions): () => void {
         if (items.length === 0) { close(); return; }
         if (index >= items.length) index = items.length - 1;
         const next = current(); redraw(); if (next) void loadDetail(next.id);
-      } catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      } catch { showToast(t('photos.errorAction'), 'danger'); }
     },
   };
 

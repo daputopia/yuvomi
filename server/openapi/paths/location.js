@@ -2,7 +2,6 @@ import { op, idParam, withCaseReasons } from '../helpers.js';
 
 const loose = { type: 'object', additionalProperties: true };
 const json = (required = false) => ({ required, description: 'JSON request body', content: { 'application/json': { schema: loose } } });
-const bin = (desc) => ({ required: true, description: desc, content: { 'application/octet-stream': { schema: { type: 'string', format: 'binary' } } } });
 const R = (extra = {}) => ({
   200: { description: 'Successful response' },
   400: { $ref: '#/components/responses/BadRequest' },
@@ -11,6 +10,7 @@ const R = (extra = {}) => ({
   ...extra,
   500: { $ref: '#/components/responses/InternalServerError' },
 });
+/** @param {string} name @param {string} description @param {object} [schema] */
 const q = (name, description, schema = { type: 'string' }) => ({ name, in: 'query', required: false, description, schema });
 
 export function locationPaths() {

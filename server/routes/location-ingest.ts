@@ -4,8 +4,8 @@
  *          session requireAuth so mobile trackers (OwnTracks Android/iOS, Home Assistant)
  *          can POST updates without browser cookies or CSRF tokens.
  */
-// @ts-expect-error express 5 ships no type declarations (TS7016)
 import { validateRequest } from '../api/validate-request.ts';
+// @ts-expect-error express 5 ships no type declarations (TS7016)
 import express from 'express';
 import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import * as db from '../db.js';

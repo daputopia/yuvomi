@@ -9,7 +9,7 @@ import { REQUIRED_MARK } from '/utils/html.ts';
 import { safeUrl } from '/utils/safe-url.ts';
 import { lendPageStyle } from '/utils/component-style.ts';
 import { showToast } from '/utils/toast-show.ts';
-import { confirmModal } from '/components/modal/dialog.ts';
+import { confirmModal } from '/components/modal/index.ts';
 import {
   createAlbum,
   deleteAlbum,
@@ -297,7 +297,7 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
         state.items = res.data || [];
         state.activeAlbum = res.meta?.album ?? state.albums.find((a) => a.id === next.albumId) ?? null;
       }
-    } catch (err) { showToast(t('photos.errorLoad'), 'danger'); }
+    } catch { showToast(t('photos.errorLoad'), 'danger'); }
     finally { if (!signal?.aborted) { state.loading = false; redraw(); } }
   }
 
@@ -326,7 +326,7 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
         if (signal?.aborted) break;
         state.uploading = { done: uploaded, total: files.length, filename: file.name }; redraw();
         try { await uploadPhotoFile(albumId, file); uploaded += 1; }
-        catch (err) { showToast(`${file.name}: ${t('photos.errorUpload')}`, 'danger'); }
+        catch { showToast(`${file.name}: ${t('photos.errorUpload')}`, 'danger'); }
       }
       state.uploading = null;
       if (uploaded > 0) showToast(t('photos.uploadedCount', { count: uploaded }), 'success');
@@ -349,17 +349,17 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
           if (state.view.kind === 'album' && state.view.albumId === modal.album.id) await openView({ kind: 'album', albumId: modal.album.id });
           else redraw();
         }
-      } catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      } catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onDeleteAlbum: async (album, e) => {
       e?.stopPropagation();
       if (!await confirmModal(t('photos.confirmDeleteAlbum', { name: album.name }), { danger: true, confirmLabel: t('common.delete'), detail: t('photos.deleteAlbumDetail') })) return;
       try { await deleteAlbum(album.id); showToast(t('photos.albumDeleted'), 'success'); await openView({ kind: 'albums' }); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     openStorageUsage: async () => {
       try { state.storageModal = (await getStorageReport()).data; redraw(); }
-      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      catch { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSaveStorageLimit: async (e) => {
       e.preventDefault();
@@ -368,7 +368,7 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
       try {
         await updateStorageLimit(raw); showToast(t('photos.storageLimitSaved'), 'success');
         state.storageModal = (await getStorageReport()).data; await refreshAlbums(); redraw();
-      } catch (err) { showToast(t('photos.errorAction'), 'danger'); }
+      } catch { showToast(t('photos.errorAction'), 'danger'); }
     },
   };
 

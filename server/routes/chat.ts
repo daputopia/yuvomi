@@ -6,8 +6,8 @@
  * Dependencies: express, server/db.js, server/services/chat-*.ts,
  *               server/services/push.js, server/authorize/index.ts
  */
-// @ts-expect-error express has no bundled type declarations
 import { validateRequest } from '../api/validate-request.ts';
+// @ts-expect-error express has no bundled type declarations
 import express from 'express';
 import * as db from '../db.js';
 import { isAdminRequest } from '../middleware/require-admin.js';
