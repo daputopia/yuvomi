@@ -3064,7 +3064,7 @@ function layoutOhne(missing) {
 const ERWARTETE_WIDGET_IDS = [
   'tasks', 'calendar', 'meals', 'shopping', 'pantry', 'birthdays', 'countdown', 'budget',
   'rewards', 'health', 'cycle', 'fasting', 'nutrition', 'housekeeping', 'schedule',
-  'waste', 'family', 'notes', 'weather', 'clock', 'metrics', 'quicklinks',
+  'waste', 'family', 'notes', 'photos', 'weather', 'clock', 'metrics', 'quicklinks',
 ];
 
 test('Widget-Merge: eine fehlende Id landet an ihrer Default-Position, nicht hinten', () => {
@@ -6709,6 +6709,7 @@ test('2c: jede Kachel zeichnet bei gleichen Daten dieselbe Vorlage (sameMarkup),
     const users = items(3, (i) => ({ id: i + 1, display_name: `U${i}`, avatar_color: '#336699', avatar_data: i === 0 ? 'data:image/png;base64,AAAA' : null }));
     const makeData = (title = 'T') => ({
       users,
+      recentPhotos: [{ id: 1, caption: `${title}0`, original_filename: 'a.jpg', thumb_url: '/api/v1/photos/1/thumb', uploader_name: 'U0' }],
       urgentTasks: items(4, (i) => ({ id: i + 1, title: `${title}${i}`, priority: i ? 'high' : 'none', status: i === 2 ? 'in_progress' : 'open', due_date: null, assigned_users: [{ id: 1, display_name: 'U0', color: '#336699' }] })), openTaskCount: 9,
       upcomingEvents: items(4, (i) => ({ id: i + 1, title: `E${i}`, start_datetime: soon(i + 2), end_datetime: soon(i + 3), location: 'Ort', assigned_users: [] })),
       weekEvents: items(2, (i) => ({ id: i + 1, title: `W${i}`, start_datetime: soon(i + 2), color: '#112233' })),

@@ -75,6 +75,7 @@ export function navItems({ catalog = false }: { catalog?: boolean } = {}): NavIt
     // Menschen
     { path: '/chat',      label: t('nav.chat'),      module: 'chat',        section: NAV_SECTION.people },
     { path: '/contacts',  label: t('nav.contacts'),  module: 'contacts',    section: NAV_SECTION.people },
+    { path: '/photos',    label: t('nav.photos'),    module: 'photos',      section: NAV_SECTION.people },
     { path: '/birthdays', label: t('nav.birthdays'), module: 'birthdays',   section: NAV_SECTION.people },
     { path: '/health',    label: t('nav.health'),    module: 'health',      section: NAV_SECTION.people },
     { path: '/location',  label: t('nav.location'),  module: 'location',    section: NAV_SECTION.people },

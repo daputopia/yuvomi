@@ -356,6 +356,31 @@ router.get('/', validateRequest(), (req, res) => {
     result.chatUnreadCount = runSlice('chat unread count', () => getUnreadCountForUser(d, userId), 0);
   }
 
+  // Family Wall tile (photo albums): the newest uploads, same shape as GET /api/v1/photos/recent.
+  if (allows('photos')) {
+    result.recentPhotos = runSlice('recent photos', () => d.prepare(`
+      SELECT p.id, p.album_id, a.name AS album_name, p.uploader_id,
+             u.display_name AS uploader_name, p.media_type, p.original_filename,
+             p.caption, p.created_at
+      FROM photo_items p
+      JOIN photo_albums a ON a.id = p.album_id
+      LEFT JOIN users u ON u.id = p.uploader_id
+      ORDER BY p.created_at DESC, p.id DESC
+      LIMIT 6
+    `).all().map((row) => ({
+      id: row.id,
+      album_id: row.album_id,
+      album_name: row.album_name,
+      uploader_id: row.uploader_id,
+      uploader_name: row.uploader_name || 'Family member',
+      media_type: row.media_type,
+      original_filename: row.original_filename,
+      caption: row.caption || '',
+      created_at: row.created_at,
+      thumb_url: `/api/v1/photos/${row.id}/thumb`,
+    })), []);
+  }
+
   // Einkaufslisten mit offenen Artikeln und die Fassung der Kachel (#1818), aus
   // dem Einkaufs-Ausschnitt oben. Scheitert die Kachel, fehlt das Feld, und die
   // Kachel zeigt alle Listen.
