@@ -58,6 +58,7 @@ type DashboardCountsData = {
   rewards?: { pending?: unknown; moneyPending?: unknown } | null;
   overdueTaskCount?: number | null;
   birthdaySoonCount?: number | null;
+  chatUnreadCount?: number | null;
 };
 
 type ModuleCounts = {
@@ -65,6 +66,7 @@ type ModuleCounts = {
   shopping: number;
   rewards: number;
   health: number;
+  chat?: number;
   kitchen?: number;
 };
 
@@ -230,6 +232,7 @@ export function moduleCountsFrom(data: DashboardCountsData | null | undefined, {
      * in der Nutzlast; bis dahin ist keine Zahl richtiger als eine falsche. */
     rewards: isAdmin ? (Number(data?.rewards?.pending) || 0) + (Number(data?.rewards?.moneyPending) || 0) : 0,
     health: openDoses,
+    chat: data?.chatUnreadCount ?? 0,
   };
   /* Die Küche ist im mobilen Menü EIN Ziel für vier Module; was dort wartet,
    * ist der Einkaufszettel.
@@ -262,7 +265,7 @@ export function moduleCountsFrom(data: DashboardCountsData | null | undefined, {
  *
  * @returns
  */
-export function navBadgeCountsFrom(data: DashboardCountsData | null | undefined): { '/tasks': number; '/birthdays': number } {
+export function navBadgeCountsFrom(data: DashboardCountsData | null | undefined): { '/tasks': number; '/birthdays': number; '/chat': number } {
   return {
     '/tasks': data?.overdueTaskCount ?? 0,
     /* AUS DEM EIGENEN ZAEHLER, NICHT AUS DER LISTE. `data.birthdays` ist auf
@@ -271,5 +274,6 @@ export function navBadgeCountsFrom(data: DashboardCountsData | null | undefined)
      * sieben Geburtstagen in drei Tagen beim Start eine Fuenf und nach dem
      * ersten Besuch der Seite eine Sieben. */
     '/birthdays': data?.birthdaySoonCount ?? 0,
+    '/chat': data?.chatUnreadCount ?? 0,
   };
 }

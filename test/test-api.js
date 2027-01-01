@@ -871,7 +871,7 @@ const REASONS_READ_BY_A_PAGE = new Map([
   ['paperless_personal_token_required', 'components/paperless-folders.ts'],
   ['paperless_dms_forbidden', 'components/paperless-folders.ts'],
   ['ATTACHMENT_CHANGE_REFUSED', 'pages/calendar/series-scope.ts'],
-  ['ATTACHMENT_UPLOAD_REFUSED', 'pages/calendar/series-scope.ts'], ['ai_connect_not_allowed', 'pages/connect/model.ts'],
+  ['ATTACHMENT_UPLOAD_REFUSED', 'pages/calendar/series-scope.ts'],
   // Ein Mitglied loescht einen Kalender, den ein Admin exportiert (#1909): das
   // Mitglied sieht den Abo-Link nicht, die Verwaltung sagt es ihm.
   ['calendar_feed_admin_only', 'pages/calendar/local-calendars.ts'],
@@ -893,6 +893,8 @@ const REASONS_READ_BY_A_PAGE = new Map([
 ]);
 
 const REASONS_WITHOUT_SENTENCE = new Set([
+  'forbidden', 'not_message_author', 'child_restricted', 'child_admin_only', 'self_only', 'history_not_shared',
+  'not_album_owner', 'not_photo_owner', 'not_comment_author', 'user_account_required',
   // Anmeldung und Einrichtung: die Seiten sagen ihren eigenen Satz nach dem Status.
   'account_cannot_sign_in', 'setup_completed', 'required',
   'browser_session_required', 'json_required',
@@ -915,10 +917,17 @@ const REASONS_WITHOUT_SENTENCE = new Set([
 // Wiederholung oder eine verschwundene macht den Test rot. Was er NICHT prueft:
 // dass `at403` vollstaendig ist - das ist die Zusage dessen, der die Zeile schreibt.
 const REASONS_PASSED_THROUGH = new Map([
+  ['routes/chat.ts: err.reason', { sites: 1, at403: [['forbidden', 'services/chat-service.ts'], ['not_message_author', 'services/chat-service.ts']], why: 'handleChatError reicht den Grund eines ChatServiceError weiter; an einer 403 nur diese beiden' }],
+  ['routes/location.ts: err.reason', { sites: 1, at403: [['child_admin_only', 'services/location.ts'], ['self_only', 'services/location.ts'], ['history_not_shared', 'services/location.ts'], ['admin_required', 'services/location.ts'], ['child_restricted', 'routes/location.ts']], why: 'handleError reicht den Grund eines LocationError weiter' }],
+  ['routes/location-ingest.ts: err.reason', { sites: 1, at403: [], why: 'OwnTracks-Ingest antwortet mit 400/401/503, nie mit 403' }],
+  ['services/chat-media.ts: string', { sites: 1, at403: [], why: 'Typfeld von ChatMediaError; Upload-Fehler sind 400/413/415' }],
+  ['services/chat-media.ts: string;', { sites: 1, at403: [], why: 'Typfeld von ChatMediaError; Upload-Fehler sind 400/413/415' }],
+  ['services/chat-service.ts: string', { sites: 1, at403: [['forbidden', 'services/chat-service.ts'], ['not_message_author', 'services/chat-service.ts']], why: 'Typfeld von ChatServiceError, weitergereicht von handleChatError' }],
+  ['services/chat-service.ts: string;', { sites: 1, at403: [['forbidden', 'services/chat-service.ts'], ['not_message_author', 'services/chat-service.ts']], why: 'Typfeld von ChatServiceError, weitergereicht von handleChatError' }],
+  ['services/location.ts: string;', { sites: 1, at403: [['child_admin_only', 'services/location.ts'], ['self_only', 'services/location.ts'], ['history_not_shared', 'services/location.ts'], ['admin_required', 'services/location.ts']], why: 'Typfeld von LocationError, weitergereicht von handleError' }],
   ['auth/limits.ts: what', { sites: 1, at403: [], why: 'log line of the limit per account only; the answer is a fixed 429 without a reason' }],
   ['auth/routes/passkeys.ts: error.reason', { sites: 1, at403: [], why: 'Passkey audit metadata only; HTTP proof failures return literal passkey_failed at 400, never this log reason' }],
-  ['routes/calendar/crud/core.ts: error.code', { sites: 1, at403: [['not_authorized', 'services/calendar-occurrence-overrides/read.js']],
-    why: 'sendCalendarOccurrenceError: 403 nur bei not_authorized, sonst 400/404/409' }],
+  ['routes/calendar/crud/core.ts: error.code', { sites: 1, at403: [['not_authorized', 'services/calendar-occurrence-overrides/read.js']], why: 'sendCalendarOccurrenceError: 403 nur bei not_authorized, sonst 400/404/409' }],
   ['routes/calendar/crud/series.ts: eligibility.reason', { sites: 1, at403: [], why: 'feste 400' }],
   // Personen einer Sync-Quelle (#1897, #1221, #1940): validateAssigneeIds
   // (services/default-assignees.js) liefert den Grund, die Routen senden ihn an
@@ -929,27 +938,22 @@ const REASONS_PASSED_THROUGH = new Map([
   // Dieselben Pruefungen nach dem Laden des Feeds (#2947, ImportRefusedAfterFeed
   // in services/ics-subscription.js): dieselbe feste 400.
   ['routes/calendar/subscriptions.js: err.answer.reason', { sites: 1, at403: [], why: 'feste 400 (calendar_assignee_*, calendar_selected_calendar_not_found)' }],
-  ['services/calendar-occurrence-overrides/read.js: eligible ? null : \'ineligible_series\'', { sites: 1, at403: [],
-    why: 'keine Antwort; wird zu error.code und reist mit 400' }],
+  ['services/calendar-occurrence-overrides/read.js: eligible ? null : \'ineligible_series\'', { sites: 1, at403: [], why: 'keine Antwort; wird zu error.code und reist mit 400' }],
   // authorize() (phase 2 B2): the Verdict type and the allowed verdict. No response:
   // in B2 every caller reads `allowed` only, no route sends the reason.
   ['authorize/modules.ts: string | null', { sites: 1, at403: [], why: 'keine Antwort; Typ des Verdict von authorize()' }],
   ['authorize/modules.ts: null', { sites: 1, at403: [], why: 'keine Antwort; das erlaubte Verdict von authorize()' }],
   // server/db/backup.ts (phase 2 F3): the type of restoreError()'s parameter, no response.
   ['db/backup.ts: string', { sites: 1, at403: [], why: 'keine Antwort; Typ des Parameters von restoreError()' }],
-  ['routes/tasks/status.ts: actor.reason', { sites: 1, at403: [['acting_person_no_access', 'services/display-acting.js']],
-    why: 'displayActingPerson: 400 ohne Grund oder 403 mit diesem' }],
+  ['routes/tasks/status.ts: actor.reason', { sites: 1, at403: [['acting_person_no_access', 'services/display-acting.js']], why: 'displayActingPerson: 400 ohne Grund oder 403 mit diesem' }],
   ['routes/rewards.js: actor.reason', { sites: 1, at403: [['acting_person_no_access', 'services/display-acting.js']], why: 'displayActingPerson, wie in tasks/status.ts' }],
   ['routes/health/fasting.js: error.reason', { sites: 1, at403: [
     ['FASTING_CAPABILITY_REQUIRED', 'services/fasting.js'], ['FASTING_SUBJECT_FORBIDDEN', 'services/fasting.js'],
     ['FASTING_ACK_FORBIDDEN', 'services/fasting.js'], ['FASTING_SETTINGS_FORBIDDEN', 'services/fasting.js'],
   ], why: 'FastingError: jeder Grund aus fail(403, ...)' }],
-  ['routes/health/visibility-defaults.js: error.reason', { sites: 1, at403: [['FASTING_CAPABILITY_REQUIRED', 'services/fasting.js']],
-    why: 'requireFastingCapability wirft nur diesen' }],
-  ['routes/split-expenses/core.ts: err.reason', { sites: 1, at403: [],
-    why: 'Refusal: ein Grund nur an 409 (email_in_use, group_archived); die 403 dort tragen keinen' }],
-  ['routes/system.js: backup?.lastError?.reason ?? null', { sites: 1, at403: [],
-    why: 'Diagnose (Phase 1b F): Feld `backup.reason` einer festen 200, der Grund des letzten Backup-Fehlschlags aus der geschlossenen Menge' }],
+  ['routes/health/visibility-defaults.js: error.reason', { sites: 1, at403: [['FASTING_CAPABILITY_REQUIRED', 'services/fasting.js']], why: 'requireFastingCapability wirft nur diesen' }],
+  ['routes/split-expenses/core.ts: err.reason', { sites: 1, at403: [], why: 'Refusal: ein Grund nur an 409 (email_in_use, group_archived); die 403 dort tragen keinen' }],
+  ['routes/system.js: backup?.lastError?.reason ?? null', { sites: 1, at403: [], why: 'Diagnose (Phase 1b F): Feld `backup.reason` einer festen 200, der Grund des letzten Backup-Fehlschlags aus der geschlossenen Menge' }],
   // Gravatar-Import: GravatarError traegt seinen Grund, die Route schlaegt den
   // Status nach (400/404/413/415/502, 500 bei falsch gesetzter GRAVATAR_BASE_URL)
   // - eine 403 baut sie daraus nie. Ihre eigene 403 (not_a_household_member)
@@ -962,10 +966,8 @@ const REASONS_PASSED_THROUGH = new Map([
   // ToolError - `<error> [reason: <REASON>]`. Der Grund stammt aus der Antwort
   // DER ROUTE, die ihn selbst als Literal sendet (jeder Status, 403 inbegriffen);
   // diese Stelle haengt ihn nur an einen Satz an und sendet nichts.
-  ['mcp/tools.js: ${reason}', { sites: 1, at403: [],
-    why: 'keine Antwort; angehaengt an die Meldung eines ToolError, der Grund kommt aus der Routenantwort' }],
-  ['routes/calendar/local-calendars.js: withReason.reason', { sites: 1, at403: [],
-    why: 'sendValidationErrors: feste 400 (calendar_name_invalid)' }],
+  ['mcp/tools.js: ${reason}', { sites: 1, at403: [], why: 'keine Antwort; angehaengt an die Meldung eines ToolError, der Grund kommt aus der Routenantwort' }],
+  ['routes/calendar/local-calendars.js: withReason.reason', { sites: 1, at403: [], why: 'sendValidationErrors: feste 400 (calendar_name_invalid)' }],
   // SMTP (Re-Critique 2026-10-17): die Absage beim Speichern und der Fall der
   // Testmail. Beides reist an einer festen 400 bzw. in einer 200, nie an 403.
   ['routes/email.js: refusal.reason', { sites: 1, at403: [], why: 'emailConfigRefusal: feste 400' }],
@@ -1007,10 +1009,8 @@ const REASONS_PASSED_THROUGH = new Map([
   // Stellen ausgeschrieben, 409 - eine 403 baut sie nie.
   ['routes/budget/helpers.js: first.reason', { sites: 1, at403: [], why: '400 oder 409' }],
   ['routes/budget/loans.js: derived.reason', { sites: 1, at403: [], why: 'Vorschau: 200 mit ok: false' }],
-  ["routes/budget/transfers.js: v.reason ?? 'transfer_invalid'", { sites: 1, at403: [],
-    why: 'guard: feste 400 fuer transfer_account_archived, transfer_currency_mismatch, entry_amount_invalid oder transfer_invalid; Zugriff verweigert access() getrennt mit 403 ohne reason' }],
-  ['routes/modules.js: err.reason', { sites: 2, at403: [],
-    why: 'sendInstallError: InstallError traegt nur 400-429 und 502/503 (REASON_STATUS in services/module-install.js); '
+  ["routes/budget/transfers.js: v.reason ?? 'transfer_invalid'", { sites: 1, at403: [], why: 'guard: feste 400 fuer transfer_account_archived, transfer_currency_mismatch, entry_amount_invalid oder transfer_invalid; Zugriff verweigert access() getrennt mit 403 ohne reason' }],
+  ['routes/modules.js: err.reason', { sites: 2, at403: [], why: 'sendInstallError: InstallError traegt nur 400-429 und 502/503 (REASON_STATUS in services/module-install.js); '
       + 'PATCH /:id: setModuleEnabled setzt nur busy (409) und not_writable (503); '
       + 'die beiden 403 der Modul-Installation (module_web_install_disabled, module_session_required) schickt die Route als Literal, vor dem Body' }],
   // Der Fall eines gescheiterten Abgleichs eines Rezeptdienstes (#1909,
@@ -1219,6 +1219,7 @@ test('die drei Absagen aus #1640 haben ihren Satz, und jeder Satz steht in jeder
 
 // Saetze ohne Grund: sie sagen nur, DASS die Berechtigung fehlt.
 const PLAIN_REFUSALS = new Set([
+  'forbidden', 'not_message_author', 'Only admins can manage location sharing for children.', 'You can only manage your own location sharing settings.', 'Location history is not shared with you.',
   'Admin access required.', 'Not authorized.', 'Permission denied.', 'Forbidden.', 'Not allowed.',
   'Nicht autorisiert.', 'Keine Berechtigung', 'You cannot view this target.',
   'You cannot record entries for this person.',

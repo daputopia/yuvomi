@@ -1232,6 +1232,7 @@
       "files": [
         "server/routes/calendar/crud/comments.ts",
         "server/routes/tasks/comments.ts",
+        "server/routes/chat.ts",
         "server/routes/push.js",
         "server/services/admin-notices.js",
         "server/services/daily-summary.ts",

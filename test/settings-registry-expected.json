@@ -34,7 +34,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [],
@@ -93,9 +94,7 @@
       "holiday_extra_regions": [],
       "holiday_last_sync": null,
       "contact_name_order": "given_first",
-      "ai_connect_enabled": false,
-      "screensaver_enabled": false,
-      "ai_apps_visible": false
+      "screensaver_enabled": false
      }
     }
    },
@@ -132,7 +131,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [],
@@ -191,9 +191,7 @@
       "holiday_extra_regions": [],
       "holiday_last_sync": null,
       "contact_name_order": "given_first",
-      "ai_connect_enabled": false,
-      "screensaver_enabled": false,
-      "ai_apps_visible": false
+      "screensaver_enabled": false
      }
     }
    },
@@ -215,7 +213,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [],
@@ -404,9 +403,7 @@
       ],
       "holiday_last_sync": "2035-01-02T03:04:05Z",
       "contact_name_order": "family_first",
-      "ai_connect_enabled": true,
-      "screensaver_enabled": true,
-      "ai_apps_visible": false
+      "screensaver_enabled": true
      }
     }
    },
@@ -578,9 +575,7 @@
       ],
       "holiday_last_sync": "2035-01-02T03:04:05Z",
       "contact_name_order": "family_first",
-      "ai_connect_enabled": true,
-      "screensaver_enabled": true,
-      "ai_apps_visible": false
+      "screensaver_enabled": true
      }
     }
    },
@@ -748,9 +743,7 @@
       "holiday_extra_regions": [],
       "holiday_last_sync": "",
       "contact_name_order": "given_first",
-      "ai_connect_enabled": false,
-      "screensaver_enabled": false,
-      "ai_apps_visible": false
+      "screensaver_enabled": false
      }
     }
    },
@@ -846,9 +839,7 @@
       "holiday_extra_regions": [],
       "holiday_last_sync": "",
       "contact_name_order": "given_first",
-      "ai_connect_enabled": false,
-      "screensaver_enabled": false,
-      "ai_apps_visible": false
+      "screensaver_enabled": false
      }
     }
    },
@@ -934,7 +925,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [
@@ -996,9 +988,7 @@
       "holiday_extra_regions": [],
       "holiday_last_sync": null,
       "contact_name_order": "given_first",
-      "ai_connect_enabled": false,
-      "screensaver_enabled": false,
-      "ai_apps_visible": false
+      "screensaver_enabled": false
      }
     }
    },
@@ -1048,7 +1038,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [
@@ -1110,9 +1101,7 @@
       "holiday_extra_regions": [],
       "holiday_last_sync": null,
       "contact_name_order": "given_first",
-      "ai_connect_enabled": false,
-      "screensaver_enabled": false,
-      "ai_apps_visible": false
+      "screensaver_enabled": false
      }
     }
    },
@@ -1134,7 +1123,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [
@@ -1201,7 +1191,8 @@
    "disabled_modules": [
     "inventory",
     "schedule",
-    "waste"
+    "waste",
+    "location"
    ],
    "hidden_modules": [],
    "module_order": [],
@@ -1251,8 +1242,7 @@
    "holiday_school_color": "#34C759",
    "holiday_extra_regions": [],
    "holiday_last_sync": null,
-   "contact_name_order": "given_first",
-   "ai_connect_enabled": false
+   "contact_name_order": "given_first"
   },
   "member": {
    "visible_meal_types": [
@@ -1284,7 +1274,8 @@
    "disabled_modules": [
     "inventory",
     "schedule",
-    "waste"
+    "waste",
+    "location"
    ],
    "hidden_modules": [],
    "module_order": [],
@@ -1334,8 +1325,7 @@
    "holiday_school_color": "#34C759",
    "holiday_extra_regions": [],
    "holiday_last_sync": null,
-   "contact_name_order": "given_first",
-   "ai_connect_enabled": false
+   "contact_name_order": "given_first"
   }
  },
  "put": {
@@ -3412,45 +3402,6 @@
     "rows": {},
     "body": {
      "error": "tasks_late_decay_enabled must be a boolean",
-     "code": 400
-    }
-   },
-   "member": {
-    "status": 403,
-    "rows": {},
-    "body": {
-     "error": "Admin access required.",
-     "code": 403,
-     "reason": "admin_required"
-    }
-   }
-  },
-  "ai_connect_enabled true": {
-   "admin": {
-    "status": 200,
-    "rows": {
-     "ai_connect_enabled": "1"
-    },
-    "changed": {
-     "ai_connect_enabled": true
-    }
-   },
-   "member": {
-    "status": 403,
-    "rows": {},
-    "body": {
-     "error": "Admin access required.",
-     "code": 403,
-     "reason": "admin_required"
-    }
-   }
-  },
-  "ai_connect_enabled not boolean": {
-   "admin": {
-    "status": 400,
-    "rows": {},
-    "body": {
-     "error": "ai_connect_enabled must be a boolean",
      "code": 400
     }
    },

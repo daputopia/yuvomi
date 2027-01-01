@@ -25,6 +25,7 @@ const NAV_TO_MODULE: Readonly<Record<string, string>> = Object.freeze({
   birthdays: 'calendar',
   tasks: 'tasks',
   notes: 'notes',
+  chat: 'chat',
   contacts: 'contacts',
   meals: 'meals',
   recipes: 'meals',
@@ -37,6 +38,8 @@ const NAV_TO_MODULE: Readonly<Record<string, string>> = Object.freeze({
   waste: 'waste',
   rewards: 'rewards',
   health: 'health',
+  location: 'location',
+  photos: 'photos',
 });
 
 /** Effektiver Zugriff auf ein Modul, wie ihn der Server aufloest (server/permissions.js). */

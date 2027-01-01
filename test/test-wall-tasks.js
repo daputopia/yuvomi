@@ -1475,6 +1475,8 @@ const DELIBERATELY_EMPTY_ON_THE_WALL = Object.freeze({
   rewards: 'rewards', health: 'health', fasting: 'health', nutrition: 'health', myShiftsToday: 'schedule',
   // Keinem Modul zugeordnet: nach der anfragenden Person geschnitten.
   countdowns: null, countdownTotal: null, quicklinks: null,
+  // Family release: the wall draws neither the chat badge nor the Family Wall photo tile.
+  chatUnreadCount: 'chat', recentPhotos: 'photos',
 });
 const DELIBERATELY_EMPTY_FIELDS = Object.freeze({
   housekeeping: ['configured', 'visitsThisMonth', 'unpaidAmount', 'lastVisit'],

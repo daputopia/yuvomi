@@ -38,6 +38,7 @@ export const BUILT_IN_MODULES: readonly BuiltInModule[] = Object.freeze([
   { id: 'rewards', labelKey: 'nav.rewards' },
   { id: 'notes', labelKey: 'nav.notes' },
   { id: 'schedule', labelKey: 'nav.schedule' },
+  { id: 'chat', labelKey: 'nav.chat' },
   { id: 'contacts', labelKey: 'nav.contacts' },
   { id: 'birthdays', labelKey: 'nav.birthdays' },
   { id: 'budget', labelKey: 'nav.budget' },
@@ -46,6 +47,8 @@ export const BUILT_IN_MODULES: readonly BuiltInModule[] = Object.freeze([
   { id: 'housekeeping', labelKey: 'nav.housekeeping' },
   { id: 'waste', labelKey: 'nav.waste' },
   { id: 'health', labelKey: 'nav.health' },
+  { id: 'location', labelKey: 'nav.location' },
+  { id: 'photos', labelKey: 'nav.photos' },
   { id: 'settings', labelKey: 'nav.settings', locked: true },
 ]);
 
@@ -158,7 +161,7 @@ const PLAN_MODULE_IDS: ReadonlySet<unknown> = new Set(['calendar', 'tasks', 'rew
 // of at most 5, so that the sidebar section carries a meaning instead of "not
 // Plan/Übersicht" (not Plan/Overview).
 const HOUSEHOLD_MODULE_IDS: ReadonlySet<unknown> = new Set(['kitchen', 'meals', 'recipes', 'shopping', 'housekeeping', 'waste', 'documents', 'inventory']);
-const PEOPLE_MODULE_IDS: ReadonlySet<unknown> = new Set(['contacts', 'birthdays', 'health']);
+const PEOPLE_MODULE_IDS: ReadonlySet<unknown> = new Set(['contacts', 'birthdays', 'health', 'chat', 'location', 'photos']);
 const FINANCE_MODULE_IDS: ReadonlySet<unknown> = new Set(['budget']);
 const MOBILE_NAV_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 

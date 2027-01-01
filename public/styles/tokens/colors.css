@@ -81,7 +81,7 @@
    * NUR FELDKANTEN (input, select, textarea, .input, .form-input, Such-Huellen).
    * Trennlinien, Karten- und Gruppenkanten behalten --color-border - sie global
    * anzuheben haette jede Kartenkante der App mitgehaertet. Der Fokusrand bleibt
-   * der Akzent. Guard: test-drawn-edges.js, "Feldkanten halten
+   * der Akzent. Guard: test-frontend-audit.js, "Feldkanten tragen
    * --color-border-control". */
   --color-border:         var(--neutral-200);
   --color-border-subtle:  var(--neutral-150);
@@ -126,7 +126,7 @@
    * Titel bleiben secondary, Badges, Prioritaets-Chips und Initialen voll -
    * sie tragen die Aussage des Zustands. Alle Werte sind Aliase: die
    * Dark-Bloecke setzen die Stufen darunter, das Muster zieht mit. Guard:
-   * test-drawn-contrast-states.js, "ein zurueckgenommener Zustand". */
+   * test-frontend-audit.js, "zurueckgenommene Karten und Zeilen". */
   --color-surface-receded: var(--color-surface-2);
   --color-border-receded:  var(--color-border-subtle);
   --color-text-receded:    var(--color-text-tertiary);   /* 5,39 / 7,71:1 auf --color-surface-receded */
@@ -751,14 +751,17 @@
    * Dashboard-Widgets und Nav-Icons referenzieren sie einzeln. */
   --module-kitchen:   var(--_family-kitchen);
   --module-notes:     var(--_family-records);
+  --module-chat:      var(--_family-people);
   --module-contacts:  var(--_family-people);
   --module-birthdays: var(--_family-people);
   --module-budget:    var(--_family-money);
   --module-split-expenses: var(--_family-money);
   --module-documents: var(--_family-records);
+  --module-photos:    var(--_family-people);
   --module-housekeeping: var(--_family-work);
   --module-waste:     var(--_family-work);
   --module-health:    var(--_family-health);
+  --module-location:  var(--_family-people);
   /* War der "money"-Familie zugeteilt (Budget, Kostenteilung), solange
    * der Router Inventar unter NAV_SECTION.finance fuehrte. Mit dem Umzug nach
    * "Haushalt" (2026-08-11) passt "records" besser: Inventar ist wie

@@ -1,0 +1,679 @@
+main#component-root
+  box-sizing: border-box
+  color: rgb(29, 27, 23)
+  font-family: yuvomi-golden-pin
+  line-height: 23.52px
+  color-scheme: light
+  div.app-page.app-page--full.chat-page
+    display: flex
+    box-sizing: border-box
+    min-height: 480px
+    max-height: 900px
+    overflow-x: hidden
+    overflow-y: hidden
+    flex-direction: column
+    flex-grow: 1
+    flex-basis: 0%
+    div.chat-shell
+      display: grid
+      box-sizing: border-box
+      min-width: auto
+      border-top-width: 1px
+      border-right-width: 1px
+      border-bottom-width: 1px
+      border-left-width: 1px
+      border-top-style: solid
+      border-right-style: solid
+      border-bottom-style: solid
+      border-left-style: solid
+      border-top-color: rgb(140, 136, 128)
+      border-right-color: rgb(140, 136, 128)
+      border-bottom-color: rgb(140, 136, 128)
+      border-left-color: rgb(140, 136, 128)
+      border-top-left-radius: 16px
+      border-top-right-radius: 16px
+      border-bottom-right-radius: 16px
+      border-bottom-left-radius: 16px
+      background-color: rgb(255, 255, 255)
+      overflow-x: hidden
+      overflow-y: hidden
+      flex-grow: 1
+      grid-template-columns: 300px minmax(0px, 1fr)
+      aside.chat-sidebar
+        display: flex
+        box-sizing: border-box
+        min-width: auto
+        border-right-width: 1px
+        border-right-style: solid
+        border-right-color: rgb(228, 224, 215)
+        background-color: rgb(251, 250, 247)
+        flex-direction: column
+        div.chat-sidebar__header
+          display: flex
+          box-sizing: border-box
+          min-width: auto
+          min-height: auto
+          padding-top: 14px
+          padding-right: 16px
+          padding-bottom: 14px
+          padding-left: 16px
+          border-bottom-width: 1px
+          border-bottom-style: solid
+          border-bottom-color: rgb(228, 224, 215)
+          justify-content: space-between
+          align-items: center
+          row-gap: 8px
+          column-gap: 8px
+          h1.chat-sidebar__title
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            margin-top: 0px
+            margin-bottom: 0px
+            font-weight: 650
+            line-height: 19.36px
+          button.btn.btn--primary.btn--sm
+            display: flex
+            min-width: auto
+            min-height: 40px
+            padding-top: 4px
+            padding-right: 12px
+            padding-bottom: 4px
+            padding-left: 12px
+            border-top-width: 0px
+            border-right-width: 0px
+            border-bottom-width: 0px
+            border-left-width: 0px
+            border-top-style: none
+            border-right-style: none
+            border-bottom-style: none
+            border-left-style: none
+            border-top-left-radius: 9999px
+            border-top-right-radius: 9999px
+            border-bottom-right-radius: 9999px
+            border-bottom-left-radius: 9999px
+            background-color: color(srgb 0.379294 0.206275 0.823059)
+            box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px, rgba(0, 0, 0, 0.04) 0px 2px 6px 0px, rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset
+            justify-content: center
+            align-items: center
+            row-gap: 4px
+            column-gap: 4px
+            color: rgb(255, 255, 255)
+            font-size: 14px
+            font-weight: 500
+            line-height: 20.58px
+            text-align: center
+            white-space: nowrap
+            cursor: pointer
+        div.chat-conv-list.page-scrollport
+          display: flex
+          position: relative
+          box-sizing: border-box
+          min-width: auto
+          min-height: auto
+          padding-top: 8px
+          padding-right: 8px
+          padding-bottom: 8px
+          padding-left: 8px
+          overflow-x: auto
+          overflow-y: auto
+          flex-direction: column
+          flex-grow: 1
+          row-gap: 4px
+          column-gap: 4px
+          button.chat-conv-item.chat-conv-item--active
+            display: flex
+            min-width: auto
+            min-height: auto
+            padding-top: 10px
+            padding-right: 12px
+            padding-bottom: 10px
+            padding-left: 12px
+            border-top-width: 1px
+            border-right-width: 1px
+            border-bottom-width: 1px
+            border-left-width: 1px
+            border-top-style: solid
+            border-right-style: solid
+            border-bottom-style: solid
+            border-left-style: solid
+            border-top-color: color(srgb 0.807843 0.164706 0.388235 / 0.24)
+            border-right-color: color(srgb 0.807843 0.164706 0.388235 / 0.24)
+            border-bottom-color: color(srgb 0.807843 0.164706 0.388235 / 0.24)
+            border-left-color: color(srgb 0.807843 0.164706 0.388235 / 0.24)
+            border-top-left-radius: 12px
+            border-top-right-radius: 12px
+            border-bottom-right-radius: 12px
+            border-bottom-left-radius: 12px
+            background-color: color(srgb 0.807843 0.164706 0.388235 / 0.12)
+            align-items: center
+            row-gap: 10px
+            column-gap: 10px
+            text-align: left
+            cursor: pointer
+            span.chat-avatar
+              display: flex
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              border-top-left-radius: 9999px
+              border-top-right-radius: 9999px
+              border-bottom-right-radius: 9999px
+              border-bottom-left-radius: 9999px
+              background-color: rgb(206, 42, 99)
+              overflow-x: hidden
+              overflow-y: hidden
+              flex-shrink: 0
+              flex-basis: 38px
+              justify-content: center
+              align-items: center
+              user-select: none
+              color: rgb(255, 255, 255)
+              font-size: 14px
+              font-weight: 650
+              line-height: 20.58px
+            div.chat-conv-item__body
+              box-sizing: border-box
+              min-height: auto
+              flex-grow: 1
+              div.chat-conv-item__top
+                display: flex
+                box-sizing: border-box
+                justify-content: space-between
+                align-items: baseline
+                row-gap: 6px
+                column-gap: 6px
+                span.chat-conv-item__name
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  min-height: auto
+                  overflow-x: hidden
+                  overflow-y: hidden
+                  text-overflow: ellipsis
+                  font-size: 14px
+                  font-weight: 600
+                  line-height: 20.58px
+                  white-space: nowrap
+                span.chat-conv-item__time
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  min-height: auto
+                  flex-shrink: 0
+                  color: rgb(107, 103, 95)
+                  font-size: 12px
+                  line-height: 17.64px
+              div.chat-conv-item__bottom
+                display: flex
+                box-sizing: border-box
+                margin-top: 2px
+                justify-content: space-between
+                align-items: center
+                row-gap: 6px
+                column-gap: 6px
+                span.chat-conv-item__preview
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  min-height: auto
+                  overflow-x: hidden
+                  overflow-y: hidden
+                  text-overflow: ellipsis
+                  color: rgb(99, 97, 91)
+                  font-size: 12px
+                  line-height: 17.64px
+                  white-space: nowrap
+      section.chat-thread
+        display: flex
+        box-sizing: border-box
+        background-color: rgb(255, 255, 255)
+        flex-direction: column
+        header.chat-thread__header
+          display: flex
+          box-sizing: border-box
+          min-width: auto
+          min-height: 58px
+          padding-top: 12px
+          padding-right: 16px
+          padding-bottom: 12px
+          padding-left: 16px
+          border-bottom-width: 1px
+          border-bottom-style: solid
+          border-bottom-color: rgb(228, 224, 215)
+          align-items: center
+          row-gap: 10px
+          column-gap: 10px
+          button.btn.btn--ghost.btn--sm.chat-thread__back
+            display: none
+            min-height: 40px
+            padding-top: 4px
+            padding-right: 12px
+            padding-bottom: 4px
+            padding-left: 12px
+            border-top-width: 0px
+            border-right-width: 0px
+            border-bottom-width: 0px
+            border-left-width: 0px
+            border-top-style: none
+            border-right-style: none
+            border-bottom-style: none
+            border-left-style: none
+            border-top-left-radius: 9999px
+            border-top-right-radius: 9999px
+            border-bottom-right-radius: 9999px
+            border-bottom-left-radius: 9999px
+            background-color: rgba(0, 0, 0, 0)
+            justify-content: center
+            align-items: center
+            row-gap: 4px
+            column-gap: 4px
+            color: rgb(99, 97, 91)
+            font-size: 14px
+            font-weight: 500
+            line-height: 20.58px
+            text-align: center
+            white-space: nowrap
+            cursor: pointer
+          div
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            span.chat-avatar
+              display: inline-flex
+              box-sizing: border-box
+              border-top-left-radius: 9999px
+              border-top-right-radius: 9999px
+              border-bottom-right-radius: 9999px
+              border-bottom-left-radius: 9999px
+              background-color: rgb(206, 42, 99)
+              overflow-x: hidden
+              overflow-y: hidden
+              flex-shrink: 0
+              flex-basis: 38px
+              justify-content: center
+              align-items: center
+              user-select: none
+              color: rgb(255, 255, 255)
+              font-size: 14px
+              font-weight: 650
+              line-height: 20.58px
+          div.chat-thread__meta
+            box-sizing: border-box
+            min-height: auto
+            flex-grow: 1
+            h2.chat-thread__title
+              box-sizing: border-box
+              margin-top: 0px
+              margin-bottom: 0px
+              overflow-x: hidden
+              overflow-y: hidden
+              text-overflow: ellipsis
+              font-weight: 650
+              line-height: 19.36px
+              white-space: nowrap
+            p.chat-thread__subtitle
+              box-sizing: border-box
+              margin-top: 0px
+              margin-bottom: 0px
+              overflow-x: hidden
+              overflow-y: hidden
+              text-overflow: ellipsis
+              color: rgb(99, 97, 91)
+              font-size: 12px
+              line-height: 17.64px
+              white-space: nowrap
+          div
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+        div.chat-messages.page-scrollport
+          display: flex
+          position: relative
+          box-sizing: border-box
+          min-width: auto
+          min-height: auto
+          padding-top: 14px
+          padding-right: 16px
+          padding-bottom: 14px
+          padding-left: 16px
+          overflow-x: auto
+          overflow-y: auto
+          flex-direction: column
+          flex-grow: 1
+          row-gap: 10px
+          column-gap: 10px
+          div.chat-date-divider
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            margin-top: 6px
+            margin-bottom: 6px
+            padding-top: 3px
+            padding-right: 10px
+            padding-bottom: 3px
+            padding-left: 10px
+            border-top-left-radius: 9999px
+            border-top-right-radius: 9999px
+            border-bottom-right-radius: 9999px
+            border-bottom-left-radius: 9999px
+            background-color: rgb(237, 234, 227)
+            align-self: center
+            color: rgb(99, 97, 91)
+            font-size: 12px
+            font-weight: 600
+            line-height: 17.64px
+          div.chat-msg-row.chat-msg-row--theirs
+            display: flex
+            box-sizing: border-box
+            min-width: auto
+            max-width: 82%
+            min-height: auto
+            align-items: flex-end
+            align-self: flex-start
+            row-gap: 8px
+            column-gap: 8px
+            span.chat-avatar.chat-avatar--sm
+              display: flex
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              border-top-left-radius: 9999px
+              border-top-right-radius: 9999px
+              border-bottom-right-radius: 9999px
+              border-bottom-left-radius: 9999px
+              background-color: rgb(219, 39, 119)
+              overflow-x: hidden
+              overflow-y: hidden
+              flex-shrink: 0
+              flex-basis: 28px
+              justify-content: center
+              align-items: center
+              user-select: none
+              color: rgb(255, 255, 255)
+              font-size: 12px
+              font-weight: 650
+              line-height: 17.64px
+            div.chat-msg-col
+              display: flex
+              box-sizing: border-box
+              min-height: auto
+              flex-direction: column
+              row-gap: 3px
+              column-gap: 3px
+              div.chat-msg-sender
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                padding-right: 4px
+                padding-left: 4px
+                color: rgb(99, 97, 91)
+                font-size: 12px
+                font-weight: 600
+                line-height: 17.64px
+              div.chat-bubble
+                position: relative
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                padding-top: 9px
+                padding-right: 12px
+                padding-bottom: 9px
+                padding-left: 12px
+                border-top-left-radius: 16px
+                border-top-right-radius: 16px
+                border-bottom-right-radius: 16px
+                border-bottom-left-radius: 4px
+                background-color: rgb(237, 234, 227)
+                line-height: 22.4px
+                overflow-wrap: anywhere
+                hyphens: auto
+                div.chat-bubble__text
+                  box-sizing: border-box
+                  white-space: pre-wrap
+              div.chat-msg-meta
+                display: flex
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                padding-right: 4px
+                padding-left: 4px
+                align-items: center
+                row-gap: 6px
+                column-gap: 6px
+                color: rgb(107, 103, 95)
+                font-size: 13px
+                line-height: 19.11px
+                span
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  min-height: auto
+                span.chat-msg-actions
+                  display: flex
+                  box-sizing: border-box
+                  min-width: auto
+                  min-height: auto
+                  opacity: 0.78
+                  align-items: center
+                  row-gap: 2px
+                  column-gap: 2px
+                  button.chat-icon-btn
+                    display: block
+                    min-width: auto
+                    min-height: auto
+                    padding-top: 3px
+                    padding-bottom: 3px
+                    border-top-width: 0px
+                    border-right-width: 0px
+                    border-bottom-width: 0px
+                    border-left-width: 0px
+                    border-top-style: none
+                    border-right-style: none
+                    border-bottom-style: none
+                    border-left-style: none
+                    border-top-left-radius: 4px
+                    border-top-right-radius: 4px
+                    border-bottom-right-radius: 4px
+                    border-bottom-left-radius: 4px
+                    background-color: rgba(0, 0, 0, 0)
+                    color: rgb(99, 97, 91)
+                    font-size: 12px
+                    line-height: 13.2px
+                    text-align: center
+                    cursor: pointer
+                  button.chat-icon-btn
+                    display: block
+                    min-width: auto
+                    min-height: auto
+                    padding-top: 3px
+                    padding-bottom: 3px
+                    border-top-width: 0px
+                    border-right-width: 0px
+                    border-bottom-width: 0px
+                    border-left-width: 0px
+                    border-top-style: none
+                    border-right-style: none
+                    border-bottom-style: none
+                    border-left-style: none
+                    border-top-left-radius: 4px
+                    border-top-right-radius: 4px
+                    border-bottom-right-radius: 4px
+                    border-bottom-left-radius: 4px
+                    background-color: rgba(0, 0, 0, 0)
+                    color: rgb(99, 97, 91)
+                    font-size: 12px
+                    line-height: 13.2px
+                    text-align: center
+                    cursor: pointer
+              div.chat-read-receipt
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                padding-right: 4px
+                padding-left: 4px
+                color: rgb(107, 103, 95)
+                font-size: 12px
+                line-height: 17.64px
+        div
+          box-sizing: border-box
+          min-width: auto
+          min-height: auto
+          div.chat-composer-wrap
+            position: relative
+            box-sizing: border-box
+            padding-top: 10px
+            padding-right: 14px
+            padding-bottom: 10px
+            padding-left: 14px
+            border-top-width: 1px
+            border-top-style: solid
+            border-top-color: rgb(228, 224, 215)
+            background-color: rgb(255, 255, 255)
+            form.chat-composer
+              display: flex
+              box-sizing: border-box
+              margin-bottom: 0px
+              align-items: flex-end
+              row-gap: 8px
+              column-gap: 8px
+              input
+                display: none
+                padding-top: 0px
+                padding-right: 0px
+                padding-bottom: 0px
+                padding-left: 0px
+                border-top-width: 0px
+                border-right-width: 0px
+                border-bottom-width: 0px
+                border-left-width: 0px
+                border-top-style: none
+                border-right-style: none
+                border-bottom-style: none
+                border-left-style: none
+                background-color: rgba(0, 0, 0, 0)
+                text-overflow: ellipsis
+                align-items: baseline
+                appearance: none
+                white-space: pre
+                cursor: default
+              button.btn.btn--ghost.btn--sm
+                display: flex
+                min-width: auto
+                min-height: 40px
+                padding-top: 4px
+                padding-right: 12px
+                padding-bottom: 4px
+                padding-left: 12px
+                border-top-width: 0px
+                border-right-width: 0px
+                border-bottom-width: 0px
+                border-left-width: 0px
+                border-top-style: none
+                border-right-style: none
+                border-bottom-style: none
+                border-left-style: none
+                border-top-left-radius: 9999px
+                border-top-right-radius: 9999px
+                border-bottom-right-radius: 9999px
+                border-bottom-left-radius: 9999px
+                background-color: rgba(0, 0, 0, 0)
+                justify-content: center
+                align-items: center
+                row-gap: 4px
+                column-gap: 4px
+                color: rgb(99, 97, 91)
+                font-size: 14px
+                font-weight: 500
+                line-height: 20.58px
+                text-align: center
+                white-space: nowrap
+                cursor: pointer
+              button.btn.btn--ghost.btn--sm
+                display: flex
+                min-width: auto
+                min-height: 40px
+                padding-top: 4px
+                padding-right: 12px
+                padding-bottom: 4px
+                padding-left: 12px
+                border-top-width: 0px
+                border-right-width: 0px
+                border-bottom-width: 0px
+                border-left-width: 0px
+                border-top-style: none
+                border-right-style: none
+                border-bottom-style: none
+                border-left-style: none
+                border-top-left-radius: 9999px
+                border-top-right-radius: 9999px
+                border-bottom-right-radius: 9999px
+                border-bottom-left-radius: 9999px
+                background-color: rgba(0, 0, 0, 0)
+                justify-content: center
+                align-items: center
+                row-gap: 4px
+                column-gap: 4px
+                color: rgb(99, 97, 91)
+                font-size: 14px
+                font-weight: 500
+                line-height: 20.58px
+                text-align: center
+                white-space: nowrap
+                cursor: pointer
+              textarea.chat-composer__input
+                display: block
+                min-width: auto
+                min-height: 40px
+                max-height: 130px
+                padding-top: 9px
+                padding-right: 12px
+                padding-bottom: 9px
+                padding-left: 12px
+                border-top-color: rgb(140, 136, 128)
+                border-right-color: rgb(140, 136, 128)
+                border-bottom-color: rgb(140, 136, 128)
+                border-left-color: rgb(140, 136, 128)
+                border-top-left-radius: 16px
+                border-top-right-radius: 16px
+                border-bottom-right-radius: 16px
+                border-bottom-left-radius: 16px
+                background-color: rgb(245, 243, 237)
+                flex-grow: 1
+                line-height: 21.6px
+                white-space: pre-wrap
+                overflow-wrap: break-word
+                cursor: text
+              button.btn.btn--primary.btn--sm
+                display: flex
+                min-width: auto
+                min-height: 40px
+                padding-top: 4px
+                padding-right: 12px
+                padding-bottom: 4px
+                padding-left: 12px
+                border-top-width: 0px
+                border-right-width: 0px
+                border-bottom-width: 0px
+                border-left-width: 0px
+                border-top-style: none
+                border-right-style: none
+                border-bottom-style: none
+                border-left-style: none
+                border-top-left-radius: 9999px
+                border-top-right-radius: 9999px
+                border-bottom-right-radius: 9999px
+                border-bottom-left-radius: 9999px
+                background-color: color(srgb 0.379294 0.206275 0.823059)
+                box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px, rgba(0, 0, 0, 0.04) 0px 2px 6px 0px, rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset
+                justify-content: center
+                align-items: center
+                row-gap: 4px
+                column-gap: 4px
+                color: rgb(255, 255, 255)
+                font-size: 14px
+                font-weight: 500
+                line-height: 20.58px
+                text-align: center
+                white-space: nowrap
+                cursor: pointer

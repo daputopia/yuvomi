@@ -3,9 +3,8 @@
  *
  * router.ts haengt am Browser und laesst sich nicht importieren: beim Laden
  * registriert es Listener an `window` und zieht die halbe App nach. Dieses
- * Modul importiert deshalb nichts, was am Browser haengt (die einzige Einfuhr
- * sind reine Funktionen ohne eigene Importe). Alles, was eine Navigation
- * braucht, kommt von aussen: der Zustand als EIN Objekt, das der Router und diese Funktion
+ * Modul importiert deshalb NICHTS. Alles, was eine Navigation braucht, kommt
+ * von aussen: der Zustand als EIN Objekt, das der Router und diese Funktion
  * teilen, der Rest als Abhaengigkeiten. router.ts reicht die echten herein,
  * test/router-navigate-harness.js aufzeichnende Stellvertreter.
  *
@@ -16,8 +15,6 @@
  * `console` und `URLSearchParams` gibt es im Browser wie in Node, sie bleiben
  * global.
  */
-
-import { connectRequestPath, signInPathFrom } from './connect-return.ts';
 
 type NavRoute = {
   path: string;
@@ -173,7 +170,7 @@ export function prefetchPathOf(dataset: { navHref?: string; route?: string } | n
  * So lange wartet die Navigation hoechstens auf den Tausch, bevor sie den
  * Tipp vorab quittiert (Critique R22, D1) - dieselbe Frist, die das alte Bild
  * auf den ersten Render wartet (`FIRST_RENDER_WAIT_MS` in
- * utils/view-transition.ts; dieses Modul importiert nichts vom Browser, test:motion haelt
+ * utils/view-transition.ts; dieses Modul importiert nichts, test:motion haelt
  * beide gleich).
  */
 export const NAV_ACK_MS = 150;
@@ -482,21 +479,6 @@ export function createNavigate(state: NavigateState, deps: NavigateDeps): (path:
 
       // Alten Pfad merken, bevor currentPath aktualisiert wird - Kaltstart oder Wechsel
       const previousPath = state.currentPath;
-      // EINE VERBINDUNGSANFRAGE UEBERLEBT DIE ANMELDUNG (#4166). Ab hier traegt
-      // `path` ihre Id, auch beim Kaltstart (der reicht nur den Pfad herein):
-      // Auth-Guard, Kontowechsel und erneuter Versuch lesen nur noch `path`.
-      // `/login?connect=` einer angemeldeten Sitzung wird hier zur Anfrage
-      // selbst; ihre Adresse tritt an die Stelle der Anmeldeadresse.
-      const request = connectRequestPath(path, {
-        opened: pushState ? null : location.search,
-        signedIn: Boolean(state.currentUser),
-      });
-      const fromSignIn = request !== null && path.split('?')[0] === '/login';
-      if (request) path = request;
-      if (fromSignIn) {
-        detourAddress = request;
-        commitDetourAddress(pushState);
-      }
       let basePath = path.split('?')[0];
       state.currentPath = basePath;
 
@@ -623,10 +605,7 @@ export function createNavigate(state: NavigateState, deps: NavigateDeps): (path:
             showSessionUnreachable(err, () => navigate(retryPath, retryPush));
             return;
           }
-          // Doch niemand angemeldet: die Anmeldung tritt wieder an die Stelle des
-          // Eintrags, den die Anfrage oben uebernommen hat.
-          if (fromSignIn && !pushState) replaceNextEntry = true;
-          navigate(state._setupRequired ? '/setup' : signInPathFrom(path));
+          navigate(state._setupRequired ? '/setup' : '/login');
           return;
         }
       }
@@ -681,7 +660,7 @@ export function createNavigate(state: NavigateState, deps: NavigateDeps): (path:
         continueOn('/');
       }
 
-      if (!route.requiresAuth && state.currentUser && basePath === '/login') {
+      if (!route.requiresAuth && state.currentUser && path === '/login') {
         state.currentPath = null;
         state.isNavigating = false;
         navigate('/');
@@ -900,15 +879,11 @@ export function createNavigate(state: NavigateState, deps: NavigateDeps): (path:
    * in den Inhalt, und die Shell der Sitzung steht weiter. Ob sie steht, sagt
    * `.nav-bottom` - dasselbe Zeichen, an dem renderPage() und navigate() sie
    * erkennen. Steht sie, geht es zur Anmeldung, die sie abraeumt.
-   *
-   * Woher die Verbindungsanfrage kommt (#4166), sagt die ADRESSE, nicht
-   * `currentPath`: der traegt keine Query. Wer die Anfrage gerade verlaesst,
-   * dessen Adresse ist schon die naechste, und er bekommt die blosse Anmeldung.
    */
   function toSignIn(): void {
     const standing = allRoutes().find((r) => r.path === state.currentPath);
     if (standing && !standing.requiresAuth && !document.querySelector('.nav-bottom')) return;
-    navigate(signInPathFrom(`${location.pathname ?? ''}${location.search}`));
+    navigate('/login');
   }
 
   // Sitzung abgelaufen (api.js feuert das Ereignis vor dem Wurf eines 401).

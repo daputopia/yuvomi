@@ -28,7 +28,6 @@ export type PermissionRequest = {
   authMethod?: string;
   authUserId?: number | null;
   authDeviceId?: number | null;
-  authActsAsMember?: boolean;
   // tokenAllows() (scopes.js) takes undefined like null; its JSDoc says `string[]|null`,
   // hence the two casts below.
   authScopes?: readonly string[] | null;
@@ -59,24 +58,6 @@ export function buildSessionModuleAccess(
 }
 
 /**
- * NO MODULE AT ALL, also none this server does not know: what a request gets
- * whose rights could not be read (resolveRequestModuleAccess() in actor.ts,
- * #4197). The map is a deny list, so an empty one would open everything. The
- * key is no module key; both readers below know it, and nothing else reads the map.
- */
-const EVERY_MODULE = '*';
-export const CLOSED_MODULE_ACCESS: Readonly<Record<string, 'none'>> = Object.freeze({ [EVERY_MODULE]: 'none' });
-
-/** Holds every module, for the callers that ask `has()`. */
-class EveryModule extends Set<string> {
-  has(): boolean {
-    return true;
-  }
-}
-
-const isClosed = (access: ModuleAccessInput): boolean => access != null && Object.hasOwn(access, EVERY_MODULE);
-
-/**
  * Die Module, die einem Betrachter GANZ entzogen sind — als Set.
  *
  * Eingabe ist `req.sessionModuleAccess`, also genau das, was die Middleware in
@@ -98,7 +79,7 @@ const isClosed = (access: ModuleAccessInput): boolean => access != null && Objec
  * @returns {Set<string>}
  */
 export function deniedModules(sessionModuleAccess: ModuleAccessInput): Set<string> {
-  const out = isClosed(sessionModuleAccess) ? new EveryModule() : new Set<string>();
+  const out = new Set<string>();
   for (const [key, level] of Object.entries(sessionModuleAccess || {})) {
     if (level === 'none') out.add(key);
   }
@@ -128,8 +109,7 @@ export function deniedModules(sessionModuleAccess: ModuleAccessInput): Set<strin
 export function hiddenModulesFor(req: PermissionRequest, moduleKeys: Iterable<string>): Set<string> {
   const hidden = deniedModules(req.sessionModuleAccess);
   for (const key of moduleKeys) {
-    // `has` first: a closed access names no module, and a caller may copy the set.
-    if (hidden.has(key) || !tokenAllows(req.authScopes as string[] | null, key, 'read')) hidden.add(key);
+    if (!tokenAllows(req.authScopes as string[] | null, key, 'read')) hidden.add(key);
   }
   return hidden;
 }
@@ -201,7 +181,6 @@ export function moduleAccessVerdict(
   access: string,
 ): 'allow' | 'none' | 'read-only' {
   if (!sessionModuleAccess) return MODULE_ACCESS_ALLOW;
-  if (isClosed(sessionModuleAccess)) return MODULE_ACCESS_DENIED;
   if (!moduleKey || !(moduleKey in sessionModuleAccess)) return MODULE_ACCESS_ALLOW;
   const level = sessionModuleAccess[moduleKey];
   if (level === 'none') return MODULE_ACCESS_DENIED;
@@ -335,46 +314,24 @@ export function clientPermissions(
 export function requestHasCapability(database: Database, req: PermissionRequest | null | undefined, key: string): boolean {
   if (!req) return false;
   // The admin rule on the request's role; no actor is built here (manage.ts).
-  if (managesHousehold(requestRole(req))) return true;
+  if (managesHousehold(req.authRole)) return true;
   const id = req.authUserId ?? req.session?.userId;
   if (id == null) return false;
   return userHasCapability(database, id, key, {
     isDisplay: req.authMethod === 'display',
-    actingAsMember: requestActsAsMember(req),
+    actingAsMember: req.authDeviceId != null,
   });
 }
 
 /**
- * Does this request act as a member, whatever role its account has (#4174)? Yes
- * with the marker `authActsAsMember`, set for a signed-in device (requireAuth)
- * and for a connected AI app (server/oauth/access.ts). A device id without the
- * marker counts as well: the answer that takes
- * rights away is the safe one. Every place that resolves a role for a request
- * asks here; `authDeviceId` itself answers only what is about the device.
- * A wall display is not meant: `authMethod === 'display'` has its own rule.
- */
-export function requestActsAsMember(
-  req: Pick<PermissionRequest, 'authActsAsMember' | 'authDeviceId'> | null | undefined,
-): boolean {
-  return Boolean(req?.authActsAsMember) || req?.authDeviceId != null;
-}
-
-/** The role that counts in this request: `authRole`, but never `admin` when it acts as a member. */
-export function requestRole(
-  req: Pick<PermissionRequest, 'authRole' | 'authActsAsMember' | 'authDeviceId'>,
-): string | null | undefined {
-  return managesHousehold(req.authRole) && requestActsAsMember(req) ? 'member' : req.authRole;
-}
-
-/**
  * Die Rolle, mit der ein Konto in DIESER Anfrage aufgeloest wird. Ein Admin ist
- * auf einem angemeldeten Geraet ein Mitglied (`requestActsAsMember()`) -
+ * auf einem angemeldeten Geraet ein Mitglied (server/auth.js, `requireAuth`) -
  * auch dort, wo eine Regel die Zeile aus `users` liest statt `req.authRole`.
  * Sonst behielte ein verlorenes Telefon ueber die Rechte-Aufloesung, was ihm
  * `isAdminRequest()` eben genommen hat.
  */
 export function userForRequest<User extends object>(req: PermissionRequest | null | undefined, user: User): User {
-  return requestActsAsMember(req) && user ? { ...user, role: 'member' } : user;
+  return req?.authDeviceId != null && user ? { ...user, role: 'member' } : user;
 }
 
 /**

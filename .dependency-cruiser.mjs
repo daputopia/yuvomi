@@ -205,6 +205,7 @@ export default {
         pathNot: [
           '^server/routes/calendar/crud/comments\\.[jt]s$',
           '^server/routes/tasks/comments\\.[jt]s$',
+          '^server/routes/chat\\.[jt]s$',
           '^server/routes/push\\.[jt]s$',
           '^server/services/admin-notices\\.[jt]s$',
           '^server/services/daily-summary\\.[jt]s$',

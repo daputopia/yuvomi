@@ -1,5 +1,4 @@
 import { op, jsonBody, idParam, withCaseReasons } from '../helpers.js';
-import { accepting, TEXT_OR_TEXTS } from '../lenient-query.js';
 import { PASSWORD_MAX } from '../../services/auth-fields.js';
 
 const TOO_MANY = { description: 'Too many attempts' };
@@ -300,12 +299,6 @@ function authOidcPaths() {
         tag: 'Auth',
         auth: false,
         description: 'Redirects the browser to the configured OIDC provider. State, nonce, and PKCE verifier are stored in the session.',
-        params: [accepting({
-          name: 'connect',
-          in: 'query',
-          description: 'Id of a connection request. The sign-in then ends at `/connect?request=<id>` instead of the start page, and the sign-in page keeps it as `connect` where the callback returns there. Anything else, or the parameter given twice, is ignored: the sign-in starts without it.',
-          schema: { type: 'string', pattern: '^[A-Za-z0-9_-]{16,64}$' },
-        }, TEXT_OR_TEXTS)],
         responses: {
           302: { description: 'Redirect to OIDC provider' },
           404: { description: 'OIDC is not configured' },
@@ -319,7 +312,6 @@ function authOidcPaths() {
         tag: 'Auth',
         auth: false,
         description: 'Consumes the OIDC callback, validates state/nonce/PKCE, creates or finds the linked user, establishes a session, and redirects back to the app. '
-          + 'A sign-in started with `connect=<id>` redirects to /connect?request=<id>, and every /login address below carries `connect=<id>` as well. '
           + 'An identity without a linked account is matched by its verified email address against accounts not yet linked (split-expense guests excluded). '
           + 'It links only an account whose address nobody but an admin can have set: an account without a password (SSO-only) or an admin account. '
           + 'Two or more matching accounts redirect to /login?error=oidc_email_ambiguous; a single matching member account that has a password redirects to /login?error=oidc_link_required, and that member links SSO while signed in (POST /api/v1/auth/oidc/link/start). '
@@ -578,7 +570,7 @@ function authInvitePaths() {
         summary: 'Accept an invitation and create the account',
         tag: 'Auth',
         auth: false,
-        description: 'Public endpoint, rate-limited, no CSRF: the token is the secret. Role and family role come from the invitation and cannot be raised through the request body. A new account with `family_role: child` that is not an administrator starts with the child defaults as member overrides: `budget` none, `housekeeping` and `waste` read, the capabilities `health_use_fasting`, `housekeeping_view_amounts`, `calendar_edit_others`, `notes_edit_others`, `inventory_edit_others`, `inventory_view_prices` and `tasks_reorder_family` none - only where the role profile is not already stricter - and `ai_connect` none in every case. Existing accounts and a later change of the family role keep their rights. No session is established; the client redirects to the login page.',
+        description: 'Public endpoint, rate-limited, no CSRF: the token is the secret. Role and family role come from the invitation and cannot be raised through the request body. A new account with `family_role: child` that is not an administrator starts with the child defaults as member overrides: `budget` none, `housekeeping` and `waste` read, the capabilities `health_use_fasting`, `housekeeping_view_amounts`, `calendar_edit_others`, `notes_edit_others`, `inventory_edit_others`, `inventory_view_prices` and `tasks_reorder_family` none - only where the role profile is not already stricter. Existing accounts and a later change of the family role keep their rights. No session is established; the client redirects to the login page.',
         requestBody: jsonBody('#/components/schemas/InviteAcceptRequest'),
         responses: {
           201: { description: 'Account created.' },
@@ -765,7 +757,7 @@ function authUserPaths() {
       post: op({
         summary: 'Create user',
         tag: 'Auth',
-        description: 'A new account with `family_role: child` that is not an administrator starts with the child defaults as member overrides: `budget` none, `housekeeping` and `waste` read, the capabilities `health_use_fasting`, `housekeeping_view_amounts`, `calendar_edit_others`, `notes_edit_others`, `inventory_edit_others`, `inventory_view_prices` and `tasks_reorder_family` none - only where the role profile is not already stricter - and `ai_connect` none in every case. Existing accounts and a later change of the family role keep their rights.',
+        description: 'A new account with `family_role: child` that is not an administrator starts with the child defaults as member overrides: `budget` none, `housekeeping` and `waste` read, the capabilities `health_use_fasting`, `housekeeping_view_amounts`, `calendar_edit_others`, `notes_edit_others`, `inventory_edit_others`, `inventory_view_prices` and `tasks_reorder_family` none - only where the role profile is not already stricter. Existing accounts and a later change of the family role keep their rights.',
         admin: true,
         stateChanging: true,
         requestBody: jsonBody('#/components/schemas/UserCreateRequest'),

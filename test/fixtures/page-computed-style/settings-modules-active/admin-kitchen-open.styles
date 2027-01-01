@@ -4251,6 +4251,151 @@ main#component-root
                               fill: none
                               stroke: rgb(206, 42, 99)
                               stroke-width: 1.5px
+                              path
+                                box-sizing: border-box
+                          div.settings-module-row__body
+                            box-sizing: border-box
+                            min-height: auto
+                            div.settings-module-row__title
+                              display: flex
+                              box-sizing: border-box
+                              flex-wrap: wrap
+                              align-items: center
+                              row-gap: 8px
+                              column-gap: 8px
+                              strong.settings-module-row__name
+                                display: block
+                                box-sizing: border-box
+                                min-width: auto
+                                min-height: auto
+                                font-weight: 500
+                          label.settings-module-row__toggle.toggle-row.toggle-row--switch
+                            display: flex
+                            box-sizing: border-box
+                            min-width: auto
+                            min-height: 48px
+                            padding-top: 8px
+                            padding-right: 12px
+                            padding-bottom: 8px
+                            padding-left: 12px
+                            border-top-left-radius: 12px
+                            border-top-right-radius: 12px
+                            border-bottom-right-radius: 12px
+                            border-bottom-left-radius: 12px
+                            align-items: center
+                            row-gap: 12px
+                            column-gap: 12px
+                            white-space: nowrap
+                            cursor: pointer
+                            span.sr-only.toggle-row__label
+                              display: block
+                              position: absolute
+                              box-sizing: border-box
+                              margin-top: -1px
+                              margin-right: -1px
+                              margin-bottom: -1px
+                              margin-left: -1px
+                              overflow-x: hidden
+                              overflow-y: hidden
+                              flex-grow: 1
+                              flex-basis: 0%
+                              font-size: 14px
+                              font-weight: 500
+                              line-height: 20.58px
+                            span.toggle
+                              display: flex
+                              position: relative
+                              box-sizing: border-box
+                              min-width: auto
+                              min-height: auto
+                              margin-left: auto
+                              align-items: center
+                              row-gap: 12px
+                              column-gap: 12px
+                              font-size: 14px
+                              font-weight: 500
+                              line-height: 20.58px
+                              input
+                                display: block
+                                position: absolute
+                                padding-top: 0px
+                                padding-right: 0px
+                                padding-bottom: 0px
+                                padding-left: 0px
+                                border-top-width: 0px
+                                border-right-width: 0px
+                                border-bottom-width: 0px
+                                border-left-width: 0px
+                                border-top-style: none
+                                border-right-style: none
+                                border-bottom-style: none
+                                border-left-style: none
+                                background-color: rgba(0, 0, 0, 0)
+                                overflow-x: hidden
+                                overflow-y: hidden
+                                flex-shrink: 0
+                                accent-color: rgb(108, 58, 237)
+                              span.toggle__track
+                                display: block
+                                position: relative
+                                box-sizing: border-box
+                                min-width: auto
+                                min-height: auto
+                                border-top-left-radius: 9999px
+                                border-top-right-radius: 9999px
+                                border-bottom-right-radius: 9999px
+                                border-bottom-left-radius: 9999px
+                                background-color: rgb(108, 58, 237)
+                                flex-shrink: 0
+                                ::after content: ""
+                                  display: block
+                                  position: absolute
+                                  box-sizing: border-box
+                                  border-top-left-radius: 9999px
+                                  border-top-right-radius: 9999px
+                                  border-bottom-right-radius: 9999px
+                                  border-bottom-left-radius: 9999px
+                                  background-color: rgb(255, 255, 255)
+                                  box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px, rgba(0, 0, 0, 0.04) 0px 2px 6px 0px, rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.08) 0px -1px 0px 0px inset
+                        div.settings-module-row.settings-module-row--enabled.settings-module-row--fixed
+                          display: grid
+                          box-sizing: border-box
+                          min-width: auto
+                          min-height: auto
+                          padding-top: 16px
+                          padding-right: 16px
+                          padding-bottom: 16px
+                          padding-left: 16px
+                          border-top-width: 1px
+                          border-top-style: solid
+                          border-top-color: rgb(237, 234, 227)
+                          align-items: center
+                          row-gap: 12px
+                          column-gap: 12px
+                          grid-template-columns: 44px minmax(0px, 1fr) auto
+                          div.settings-module-row__icon
+                            display: grid
+                            box-sizing: border-box
+                            min-width: auto
+                            min-height: auto
+                            border-top-left-radius: 12px
+                            border-top-right-radius: 12px
+                            border-bottom-right-radius: 12px
+                            border-bottom-left-radius: 12px
+                            background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                            box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                            align-items: center
+                            justify-items: center
+                            color: rgb(206, 42, 99)
+                            svg.module-glyph
+                              display: block
+                              box-sizing: border-box
+                              min-width: auto
+                              max-width: 100%
+                              min-height: auto
+                              fill: none
+                              stroke: rgb(206, 42, 99)
+                              stroke-width: 1.5px
                               rect
                                 box-sizing: border-box
                               circle
@@ -4561,6 +4706,288 @@ main#component-root
                                 box-sizing: border-box
                               path
                                 box-sizing: border-box
+                          div.settings-module-row__body
+                            box-sizing: border-box
+                            min-height: auto
+                            div.settings-module-row__title
+                              display: flex
+                              box-sizing: border-box
+                              flex-wrap: wrap
+                              align-items: center
+                              row-gap: 8px
+                              column-gap: 8px
+                              strong.settings-module-row__name
+                                display: block
+                                box-sizing: border-box
+                                min-width: auto
+                                min-height: auto
+                                font-weight: 500
+                          label.settings-module-row__toggle.toggle-row.toggle-row--switch
+                            display: flex
+                            box-sizing: border-box
+                            min-width: auto
+                            min-height: 48px
+                            padding-top: 8px
+                            padding-right: 12px
+                            padding-bottom: 8px
+                            padding-left: 12px
+                            border-top-left-radius: 12px
+                            border-top-right-radius: 12px
+                            border-bottom-right-radius: 12px
+                            border-bottom-left-radius: 12px
+                            align-items: center
+                            row-gap: 12px
+                            column-gap: 12px
+                            white-space: nowrap
+                            cursor: pointer
+                            span.sr-only.toggle-row__label
+                              display: block
+                              position: absolute
+                              box-sizing: border-box
+                              margin-top: -1px
+                              margin-right: -1px
+                              margin-bottom: -1px
+                              margin-left: -1px
+                              overflow-x: hidden
+                              overflow-y: hidden
+                              flex-grow: 1
+                              flex-basis: 0%
+                              font-size: 14px
+                              font-weight: 500
+                              line-height: 20.58px
+                            span.toggle
+                              display: flex
+                              position: relative
+                              box-sizing: border-box
+                              min-width: auto
+                              min-height: auto
+                              margin-left: auto
+                              align-items: center
+                              row-gap: 12px
+                              column-gap: 12px
+                              font-size: 14px
+                              font-weight: 500
+                              line-height: 20.58px
+                              input
+                                display: block
+                                position: absolute
+                                padding-top: 0px
+                                padding-right: 0px
+                                padding-bottom: 0px
+                                padding-left: 0px
+                                border-top-width: 0px
+                                border-right-width: 0px
+                                border-bottom-width: 0px
+                                border-left-width: 0px
+                                border-top-style: none
+                                border-right-style: none
+                                border-bottom-style: none
+                                border-left-style: none
+                                background-color: rgba(0, 0, 0, 0)
+                                overflow-x: hidden
+                                overflow-y: hidden
+                                flex-shrink: 0
+                                accent-color: rgb(108, 58, 237)
+                              span.toggle__track
+                                display: block
+                                position: relative
+                                box-sizing: border-box
+                                min-width: auto
+                                min-height: auto
+                                border-top-left-radius: 9999px
+                                border-top-right-radius: 9999px
+                                border-bottom-right-radius: 9999px
+                                border-bottom-left-radius: 9999px
+                                background-color: rgb(108, 58, 237)
+                                flex-shrink: 0
+                                ::after content: ""
+                                  display: block
+                                  position: absolute
+                                  box-sizing: border-box
+                                  border-top-left-radius: 9999px
+                                  border-top-right-radius: 9999px
+                                  border-bottom-right-radius: 9999px
+                                  border-bottom-left-radius: 9999px
+                                  background-color: rgb(255, 255, 255)
+                                  box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px, rgba(0, 0, 0, 0.04) 0px 2px 6px 0px, rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.08) 0px -1px 0px 0px inset
+                        div.settings-module-row.settings-module-row--enabled.settings-module-row--fixed
+                          display: grid
+                          box-sizing: border-box
+                          min-width: auto
+                          min-height: auto
+                          padding-top: 16px
+                          padding-right: 16px
+                          padding-bottom: 16px
+                          padding-left: 16px
+                          border-top-width: 1px
+                          border-top-style: solid
+                          border-top-color: rgb(237, 234, 227)
+                          align-items: center
+                          row-gap: 12px
+                          column-gap: 12px
+                          grid-template-columns: 44px minmax(0px, 1fr) auto
+                          div.settings-module-row__icon
+                            display: grid
+                            box-sizing: border-box
+                            min-width: auto
+                            min-height: auto
+                            border-top-left-radius: 12px
+                            border-top-right-radius: 12px
+                            border-bottom-right-radius: 12px
+                            border-bottom-left-radius: 12px
+                            background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                            box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                            align-items: center
+                            justify-items: center
+                            color: rgb(206, 42, 99)
+                            i.module-glyph
+                              display: block
+                              box-sizing: border-box
+                              min-width: auto
+                              min-height: auto
+                              font-style: italic
+                              stroke-width: 1.5px
+                          div.settings-module-row__body
+                            box-sizing: border-box
+                            min-height: auto
+                            div.settings-module-row__title
+                              display: flex
+                              box-sizing: border-box
+                              flex-wrap: wrap
+                              align-items: center
+                              row-gap: 8px
+                              column-gap: 8px
+                              strong.settings-module-row__name
+                                display: block
+                                box-sizing: border-box
+                                min-width: auto
+                                min-height: auto
+                                font-weight: 500
+                          label.settings-module-row__toggle.toggle-row.toggle-row--switch
+                            display: flex
+                            box-sizing: border-box
+                            min-width: auto
+                            min-height: 48px
+                            padding-top: 8px
+                            padding-right: 12px
+                            padding-bottom: 8px
+                            padding-left: 12px
+                            border-top-left-radius: 12px
+                            border-top-right-radius: 12px
+                            border-bottom-right-radius: 12px
+                            border-bottom-left-radius: 12px
+                            align-items: center
+                            row-gap: 12px
+                            column-gap: 12px
+                            white-space: nowrap
+                            cursor: pointer
+                            span.sr-only.toggle-row__label
+                              display: block
+                              position: absolute
+                              box-sizing: border-box
+                              margin-top: -1px
+                              margin-right: -1px
+                              margin-bottom: -1px
+                              margin-left: -1px
+                              overflow-x: hidden
+                              overflow-y: hidden
+                              flex-grow: 1
+                              flex-basis: 0%
+                              font-size: 14px
+                              font-weight: 500
+                              line-height: 20.58px
+                            span.toggle
+                              display: flex
+                              position: relative
+                              box-sizing: border-box
+                              min-width: auto
+                              min-height: auto
+                              margin-left: auto
+                              align-items: center
+                              row-gap: 12px
+                              column-gap: 12px
+                              font-size: 14px
+                              font-weight: 500
+                              line-height: 20.58px
+                              input
+                                display: block
+                                position: absolute
+                                padding-top: 0px
+                                padding-right: 0px
+                                padding-bottom: 0px
+                                padding-left: 0px
+                                border-top-width: 0px
+                                border-right-width: 0px
+                                border-bottom-width: 0px
+                                border-left-width: 0px
+                                border-top-style: none
+                                border-right-style: none
+                                border-bottom-style: none
+                                border-left-style: none
+                                background-color: rgba(0, 0, 0, 0)
+                                overflow-x: hidden
+                                overflow-y: hidden
+                                flex-shrink: 0
+                                accent-color: rgb(108, 58, 237)
+                              span.toggle__track
+                                display: block
+                                position: relative
+                                box-sizing: border-box
+                                min-width: auto
+                                min-height: auto
+                                border-top-left-radius: 9999px
+                                border-top-right-radius: 9999px
+                                border-bottom-right-radius: 9999px
+                                border-bottom-left-radius: 9999px
+                                background-color: rgb(108, 58, 237)
+                                flex-shrink: 0
+                                ::after content: ""
+                                  display: block
+                                  position: absolute
+                                  box-sizing: border-box
+                                  border-top-left-radius: 9999px
+                                  border-top-right-radius: 9999px
+                                  border-bottom-right-radius: 9999px
+                                  border-bottom-left-radius: 9999px
+                                  background-color: rgb(255, 255, 255)
+                                  box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px, rgba(0, 0, 0, 0.04) 0px 2px 6px 0px, rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.08) 0px -1px 0px 0px inset
+                        div.settings-module-row.settings-module-row--enabled.settings-module-row--fixed
+                          display: grid
+                          box-sizing: border-box
+                          min-width: auto
+                          min-height: auto
+                          padding-top: 16px
+                          padding-right: 16px
+                          padding-bottom: 16px
+                          padding-left: 16px
+                          border-top-width: 1px
+                          border-top-style: solid
+                          border-top-color: rgb(237, 234, 227)
+                          align-items: center
+                          row-gap: 12px
+                          column-gap: 12px
+                          grid-template-columns: 44px minmax(0px, 1fr) auto
+                          div.settings-module-row__icon
+                            display: grid
+                            box-sizing: border-box
+                            min-width: auto
+                            min-height: auto
+                            border-top-left-radius: 12px
+                            border-top-right-radius: 12px
+                            border-bottom-right-radius: 12px
+                            border-bottom-left-radius: 12px
+                            background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                            box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                            align-items: center
+                            justify-items: center
+                            color: rgb(206, 42, 99)
+                            i.module-glyph
+                              display: block
+                              box-sizing: border-box
+                              min-width: auto
+                              min-height: auto
+                              font-style: italic
+                              stroke-width: 1.5px
                           div.settings-module-row__body
                             box-sizing: border-box
                             min-height: auto

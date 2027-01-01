@@ -23,8 +23,6 @@ import {
   setArchived,
   syncHousekeepingPaymentStatus,
   reopensSettledVisit,
-  movesVisitPayment,
-  VISIT_PAYMENT_ERROR,
   mayEditTaskDefinition,
   LOCKED_ERROR,
   FOREIGN_SERIES_ERROR,
@@ -186,8 +184,6 @@ export function registerStatusRoute(router: any) {
       const archivedAt = setArchived(pathId(req), true);
       return res.json({ data: { id: pathId(req), status: prev.status, archived_at: archivedAt } });
     }
-
-    if (movesVisitPayment(db.get(), req, prev.id, prev.status, status)) return res.status(403).json(VISIT_PAYMENT_ERROR);
 
     if (completesForeignSeries(prev, status)) return res.status(409).json(FOREIGN_SERIES_ERROR);
 

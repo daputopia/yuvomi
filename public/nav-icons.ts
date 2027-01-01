@@ -80,6 +80,10 @@ type SvgAttrs = Record<string, string>;
 type IconShapes = readonly (readonly [tag: string, attrs: SvgAttrs])[];
 
 const ICON_SHAPES: Record<string, IconShapes> = {
+  'message-circle': [
+    ['path', { d: 'M7.9 20A9 9 0 1 0 4 16.1L2 22Z' }],
+  ],
+
   'layout-dashboard': [
     ['rect', { x: '3.5', y: '3.5', width: '7.5', height: '7.5', rx: '2.2' }],
     ['rect', { x: '13', y: '3.5', width: '7.5', height: '5', rx: '2' }],
@@ -337,11 +341,14 @@ export const MODULE_ICON: Record<string, string> = {
   housekeeping:     'paintbrush',
   waste:            'trash-2',
   documents:        'folder-lock',
+  photos:           'images',
   inventory:        'package',
   rewards:          'award',
+  chat:             'message-circle',
   contacts:         'book-user',
   birthdays:        'cake',
   health:           'heart-pulse',
+  location:         'map-pin',
   fasting:          'timer',
   // Naehrwerte (#1326). Bewusst nicht `utensils` - das ist die Kueche, und
   // zwei Module mit demselben Zeichen waeren wieder der Fehler, den dieser

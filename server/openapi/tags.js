@@ -35,8 +35,10 @@ export const apiTags = [
       { name: 'Rewards' },
       { name: 'Schedule' },
       { name: 'Quick links' },
+      { name: 'Chat' },
+      { name: 'Location' },
+      { name: 'Photos' },
       { name: 'Screensaver' },
       { name: 'Recipe providers' },
       { name: 'Permissions' },
-      { name: 'AI connections' },
 ];

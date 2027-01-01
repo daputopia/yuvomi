@@ -192,8 +192,8 @@ function moduleRows(md) {
 }
 
 const NUMBER_WORDS = {
-  sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20,
-  sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20,
+  sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, 'twenty-three': 23, twenty: 20,
+  sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, dreiundzwanzig: 23,
 };
 
 /** Das Zahlwort aus der Ueberschrift ueber der Modultabelle. */
@@ -427,13 +427,13 @@ test('der Gruppen-Guard erkennt den Schaden, gegen den er gebaut ist', () => {
     return groupFindings(md.replace(from, to), html, 'en');
   };
   // Kontakte zusaetzlich zur gemeinsamen Zeile auch bei Menschen.
-  const f1 = swap('<b>People</b> - Health · Birthdays<br>', '<b>People</b> - Health · Contacts · Birthdays<br>');
+  const f1 = swap('<b>People</b> - Health · Family Chat · Photo Albums · Birthdays · Location<br>', '<b>People</b> - Health · Contacts · Family Chat · Photo Albums · Birthdays · Location<br>');
   assert.ok(hit(f1, /Gruppe "People"/) && hit(f1, /Gruppenzeile nennt "contacts", die Tabelle nicht/), f1.join(' | '));
   // Der Stand vor der Re-Critique vom 2026-10-24: Notizen und Kontakte getrennt
   // in ihren Menuegruppen, 21 Namen fuer 20 Tabellenzeilen.
   const split = groupFindings(md.replace('Notes &amp; Contacts · Schedule<br>', 'Notes · Schedule<br>')
-    .replace('<b>People</b> - Health · Birthdays<br>', '<b>People</b> - Health · Contacts · Birthdays<br>'), html, 'en');
-  assert.ok(hit(split, /21 Namen in den Gruppenzeilen, die Tabelle hat 20 Zeilen/), split.join(' | '));
+    .replace('<b>People</b> - Health · Family Chat · Photo Albums · Birthdays · Location<br>', '<b>People</b> - Health · Contacts · Family Chat · Photo Albums · Birthdays · Location<br>'), html, 'en');
+  assert.ok(hit(split, /24 Namen in den Gruppenzeilen, die Tabelle hat 23 Zeilen/), split.join(' | '));
   // Die gemeinsame Zeile verliert ihre zweite Haelfte.
   assert.ok(hit(swap('Notes &amp; Contacts · Schedule<br>', 'Notes · Schedule<br>'), /Tabellenzeile "Notes & Contacts" steht in keiner Gruppenzeile/));
   // Ein Modul fehlt in den Gruppenzeilen, steht aber in der Tabelle.

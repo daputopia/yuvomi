@@ -1,0 +1,235 @@
+# GET /api/v1/auth/me 200
+# GET /api/v1/location/members 200
+# GET /api/v1/preferences 200
+<main id="component-root">
+  <div class="app-page app-page--full location-page" data-composition="full">
+    <div class="location-header">
+      <div class="location-header__titles">
+        <h1>
+          Familienstandort
+        </h1>
+        <p class="location-header__subtitle">
+          Optionale Familienkarte, Orte sowie Ankunfts- und Abfahrtsmeldungen
+        </p>
+      </div>
+    </div>
+    <div class="location-tabs">
+      <button class="location-tab location-tab--active">
+        Karte
+      </button>
+      <button class="location-tab">
+        Orte
+      </button>
+      <button class="location-tab">
+        Freigabe &amp; Verlauf
+      </button>
+      <button class="location-tab">
+        Hintergrund-Tracking
+      </button>
+    </div>
+    <div class="location-list">
+      <div class="location-toolbar">
+        <button class="btn btn-primary">
+          Standort jetzt teilen
+        </button>
+        <button class="btn btn-secondary">
+          Live-Freigabe starten (solange geöffnet)
+        </button>
+        <button class="btn btn-secondary">
+          Refresh
+        </button>
+      </div>
+      <div class="location-map-wrap">
+        <div class="leaflet-container leaflet-fade-anim leaflet-grab leaflet-retina leaflet-touch leaflet-touch-drag leaflet-touch-zoom location-map" style="position: relative;" tabindex="0">
+          <div class="leaflet-map-pane leaflet-pane" style="transform: translate3d(0px, 0px, 0px);">
+            <div class="leaflet-pane leaflet-tile-pane">
+              <div class="leaflet-layer" style="z-index: 1; opacity: 1;">
+                <div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 19; transform: translate3d(0px, 0px, 0px) scale(1);">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2295/2984.png" style="width: 256px; height: 256px; transform: translate3d(260px, 102px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2295/2983.png" style="width: 256px; height: 256px; transform: translate3d(260px, -154px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2294/2984.png" style="width: 256px; height: 256px; transform: translate3d(4px, 102px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2296/2984.png" style="width: 256px; height: 256px; transform: translate3d(516px, 102px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2295/2985.png" style="width: 256px; height: 256px; transform: translate3d(260px, 358px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2294/2983.png" style="width: 256px; height: 256px; transform: translate3d(4px, -154px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2296/2983.png" style="width: 256px; height: 256px; transform: translate3d(516px, -154px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2294/2985.png" style="width: 256px; height: 256px; transform: translate3d(4px, 358px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2296/2985.png" style="width: 256px; height: 256px; transform: translate3d(516px, 358px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2293/2984.png" style="width: 256px; height: 256px; transform: translate3d(-252px, 102px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2297/2984.png" style="width: 256px; height: 256px; transform: translate3d(772px, 102px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2293/2983.png" style="width: 256px; height: 256px; transform: translate3d(-252px, -154px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2297/2983.png" style="width: 256px; height: 256px; transform: translate3d(772px, -154px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2293/2985.png" style="width: 256px; height: 256px; transform: translate3d(-252px, 358px, 0px); opacity: 0;">
+                  <img alt class="leaflet-tile leaflet-tile-loaded" src="https://tile.openstreetmap.org/13/2297/2985.png" style="width: 256px; height: 256px; transform: translate3d(772px, 358px, 0px); opacity: 0;">
+                </div>
+              </div>
+            </div>
+            <div class="leaflet-overlay-pane leaflet-pane">
+            </div>
+            <div class="leaflet-pane leaflet-shadow-pane">
+            </div>
+            <div class="leaflet-marker-pane leaflet-pane">
+            </div>
+            <div class="leaflet-pane leaflet-tooltip-pane">
+            </div>
+            <div class="leaflet-pane leaflet-popup-pane">
+            </div>
+            <div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(587669px, 764021px, 0px) scale(4096);">
+            </div>
+          </div>
+          <div class="leaflet-control-container">
+            <div class="leaflet-left leaflet-top">
+              <div class="leaflet-bar leaflet-control leaflet-control-zoom">
+                <a aria-disabled="false" aria-label="Zoom in" class="leaflet-control-zoom-in" href="#" role="button" title="Zoom in">
+                  <span aria-hidden="true">
+                    +
+                  </span>
+                </a>
+                <a aria-disabled="false" aria-label="Zoom out" class="leaflet-control-zoom-out" href="#" role="button" title="Zoom out">
+                  <span aria-hidden="true">
+                    −
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div class="leaflet-right leaflet-top">
+            </div>
+            <div class="leaflet-bottom leaflet-left">
+            </div>
+            <div class="leaflet-bottom leaflet-right">
+              <div class="leaflet-control leaflet-control-attribution">
+                <a href="https://leafletjs.com" title="A JavaScript library for interactive maps">
+                  <svg aria-hidden="true" class="leaflet-attribution-flag" height="8" viewBox="0 0 12 8" width="12" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 0h12v4H0z" fill="#4C7BE1">
+                    </path>
+                    <path d="M0 4h12v3H0z" fill="#FFD500">
+                    </path>
+                    <path d="M0 7h12v1H0z" fill="#E0BC00">
+                    </path>
+                  </svg>
+                  Leaflet
+                </a>
+                <span aria-hidden="true">
+                  |
+                </span>
+                © OpenStreetMap contributors
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="location-member-grid">
+        <div class="location-card">
+          <div class="location-card__row">
+            <div class="location-card__row">
+              <span class="location-avatar" style="background-color: rgb(219, 39, 119);">
+                A
+              </span>
+              <strong>
+                Admin
+              </strong>
+            </div>
+            <span class="location-badge">
+              You
+            </span>
+          </div>
+          <div>
+            Noch kein Standort gemeldet
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-card__row">
+            <div class="location-card__row">
+              <span class="location-avatar" style="background-color: rgb(5, 150, 105);">
+                ME
+              </span>
+              <strong>
+                member
+              </strong>
+            </div>
+            <span class="location-badge">
+              Nie
+            </span>
+          </div>
+          <div>
+            Teilt nicht
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-card__row">
+            <div class="location-card__row">
+              <span class="location-avatar" style="background-color: rgb(217, 119, 6);">
+                CH
+              </span>
+              <strong>
+                child
+              </strong>
+            </div>
+            <span class="location-badge">
+              Nie
+            </span>
+          </div>
+          <div>
+            Teilt nicht
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-card__row">
+            <div class="location-card__row">
+              <span class="location-avatar" style="background-color: rgb(124, 58, 237);">
+                CA
+              </span>
+              <strong>
+                caregiver
+              </strong>
+            </div>
+            <span class="location-badge">
+              Nie
+            </span>
+          </div>
+          <div>
+            Teilt nicht
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-card__row">
+            <div class="location-card__row">
+              <span class="location-avatar" style="background-color: rgb(8, 145, 178);">
+                MM
+              </span>
+              <strong>
+                member_none
+              </strong>
+            </div>
+            <span class="location-badge">
+              Nie
+            </span>
+          </div>
+          <div>
+            Teilt nicht
+          </div>
+        </div>
+        <div class="location-card">
+          <div class="location-card__row">
+            <div class="location-card__row">
+              <span class="location-avatar" style="background-color: rgb(220, 38, 38);">
+                MB
+              </span>
+              <strong>
+                member_read
+              </strong>
+            </div>
+            <span class="location-badge">
+              Nie
+            </span>
+          </div>
+          <div>
+            Teilt nicht
+          </div>
+        </div>
+      </div>
+      <div class="location-notice">
+        Die Browser-Freigabe läuft nur, solange diese Seite geöffnet ist. Für Hintergrund-Updates OwnTracks oder Home Assistant unter Hintergrund-Tracking einrichten. Kartenkacheln werden vom konfigurierten Kachelserver geladen (Standard: OpenStreetMap). Leaflet ist lokal gebündelt ohne Laufzeit-CDN.
+      </div>
+    </div>
+  </div>
+</main>

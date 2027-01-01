@@ -1893,7 +1893,6 @@ Kernseite fuehrt es. Die Zuordnung aller Seiten (die `.js`-Namen sind der Schlue
 | `waste.js` Entsorgung | Flaeche | `dashboard` + Spalten (`.page-columns`) |
 | `housekeeping.js` Haushaltshilfe | Flaeche | `dashboard` + Spalten (`.page-columns`); die Uebersicht fuehrt zwei gleiche Karten |
 | `birthdays.js` Geburtstage | Liste + Detail | `reading` + `list-detail` |
-| `connect.js` KI-App verbinden | Lesemass | `form`: eine Anfrage, ihre Bereiche und zwei Antworten; ohne Modul und ohne Platz in der Navigation (#4196) |
 | `contacts.js` Kontakte | Liste + Detail | `reading` + `list-detail` |
 | `tasks.js` Aufgaben | Liste + Detail | `full` + `list-detail` in Liste und Verlauf (#1550: neben dem Eintrag seine Aufgabe); Kanban ist Flaeche, bleibt aber ab der Schwelle in der Hoehenkette (`#task-list` scrollt, R24 S13) |
 | `recipes.js` Rezepte | Liste + Detail | `reading` + `list-detail` |
@@ -1911,6 +1910,9 @@ Kernseite fuehrt es. Die Zuordnung aller Seiten (die `.js`-Namen sind der Schlue
 | `schedule.js` Schichtplan | Flaeche | `full` |
 | `budget.js` Budget | Flaeche | `reading` mit eigener Bahn; Statistik und Plan sind seine Reiter (`budget/stats.ts`, `budget/plans.ts`) |
 | `subscriptions.js` Abos | Flaeche | `full` |
+| `chat.js` Familienchat | Flaeche | `full`, eigene Liste und Verlauf nebeneinander, unter 768px je ein Bereich (Family-Release) |
+| `photos.js` Fotoalben | Flaeche | `full` (Family-Release) |
+| `location.js` Standort | Flaeche | `full` (Family-Release) |
 
 **Einstellungen (R10, 2026-09-27).** Drei Bereiche: Konto (fuer alle), Haushalt (Admin) und
 Module. Je Modul EIN Blatt wie Apples "Einstellungen > App": oben eine Statuszeile (Zustand

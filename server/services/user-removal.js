@@ -53,7 +53,6 @@ import { deleteBirthdayArtifacts } from './birthdays.js';
 import { closeFormerMoney } from './reward-money.js';
 import { endPairingCodesIssuedBy } from './display-accounts.js';
 import { endDevicePairingCodes } from './device-pairing.js';
-import { revokeConnections } from '../oauth/revoke.ts';
 import { sqlInList } from '../utils/sql-in-list.ts';
 import { withTx } from '../db/tx.ts';
 import { revokePaymentTasksForUsers } from './payment-task-audience.js';
@@ -73,6 +72,16 @@ import { revokePaymentTasksForUsers } from './payment-task-audience.js';
  * ist Teil des Datensatzes) und alles, was `created_by` heisst.
  */
 export const PRIVATE_USER_COLUMNS = new Set([
+  'chat_participants.user_id',
+  'chat_message_reactions.user_id',
+  'location_points.user_id',
+  'location_sharing_rules.viewer_user_id',
+  'location_sharing_rules.subject_user_id',
+  'location_place_state.user_id',
+  'location_place_events.user_id',
+  'location_ingest_tokens.user_id',
+  'photo_favorites.user_id',
+  'photo_reactions.user_id',
   'live_change_counters.user_id', // derived: the change numbers of the account (#2994)
   // Zugangsmaterial - endet mit dem Konto.
   'api_tokens.subject_user_id',
@@ -91,7 +100,6 @@ export const PRIVATE_USER_COLUMNS = new Set([
   'paperless_view_folder_access.user_id',
   'paperless_user_tokens.user_id',
   'invites.accepted_user_id',
-  'oauth_connections.user_id', // the AI apps this account connected (#4175)
   // Was das Konto zu der Art Zeile macht, die es ist.
   'housekeeping_workers.user_id',
   'split_expense_guest_users.user_id',
@@ -345,10 +353,10 @@ function deactivate(database, userId) {
   database.prepare(`
     UPDATE invites SET revoked_at = ? WHERE created_by = ? AND accepted_at IS NULL AND revoked_at IS NULL
   `).run(now, userId);
-  // The AI apps this account connected (#4175). Revoked for good: reactivating
-  // the account does not bring them back, the person connects again.
-  revokeConnections(database, { userId });
   endPairingCodes(database, userId);
+  // Family release: a location ingest token lets a device report as this account.
+  // A deactivated account must not keep reporting, so its tokens are deleted.
+  database.prepare('DELETE FROM location_ingest_tokens WHERE user_id = ?').run(userId);
   database.prepare(`
     UPDATE users SET ${FEED_TOKEN_COLUMNS.map((column) => `${column} = NULL`).join(', ')} WHERE id = ?
   `).run(userId);

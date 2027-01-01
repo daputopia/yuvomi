@@ -56,9 +56,7 @@ export function needsDatabase(rawPath) {
     // ICS-Abos lesen Termine, das OpenAPI-Dokument prueft die Sitzung (Review #1431).
     || pathOnly.startsWith('/feed/') || bare === '/openapi.json'
     // Ausserhalb von production prueft /docs Token und Sitzung (#1531).
-    || bare === '/docs'
-    // The OAuth server for AI apps (#4175): every address asks the switch.
-    || bare === '/oauth' || pathOnly.startsWith('/oauth/') || pathOnly.startsWith('/.well-known/oauth-');
+    || bare === '/docs';
 }
 
 function refuse(res, status, error) {

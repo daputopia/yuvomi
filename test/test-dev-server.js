@@ -42,12 +42,11 @@ test('jeder Proxy-Schluessel trifft die Server-Pfade und keine Datei unter publi
   assert.ok(keys.length >= 9, `nur ${keys.length} Schluessel`);
   const proxied = (/** @type {string} */ url) => keys.some((key) => viteMatches(key, url));
   for (const url of ['/api', '/api/v1/version', '/api/v1/modules/assets/x/index.js?v=1', '/auth/oidc/callback', '/sw.js', '/sw.js?v=2',
-    '/openapi.json', '/docs', '/docs/', '/modules/x', '/feed/calendar/abc.ics', '/mcp', '/manifest.webmanifest',
-    '/oauth/authorize?client_id=x', '/oauth/token', '/.well-known/oauth-authorization-server']) {
+    '/openapi.json', '/docs', '/docs/', '/modules/x', '/feed/calendar/abc.ics', '/mcp', '/manifest.webmanifest']) {
     assert.ok(proxied(url), `${url} geht nicht an den Server`);
   }
   // Seiten der App liefert Vite (appType spa), auch /health mit HTML-Accept.
-  for (const url of ['/', '/calendar', '/health', '/settings', '/m/beispiel', '/apix', '/feeds', '/documents', '/oauthx', '/xwell-known/x']) {
+  for (const url of ['/', '/calendar', '/health', '/settings', '/m/beispiel', '/apix', '/feeds', '/documents']) {
     assert.ok(!proxied(url), `${url} ginge an den Server statt an Vite`);
   }
   const DELIBERATE = new Set(['/sw.js']);

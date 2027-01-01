@@ -22,6 +22,7 @@ import { renderHousekeepingWidget } from './tiles/housekeeping.ts';
 import { renderTodayMeals } from './tiles/meals.ts';
 import { renderMetricTiles } from './tiles/metrics.ts';
 import { renderPinnedNotes } from './tiles/notes.ts';
+import { renderPhotosWidget } from './tiles/photos.ts';
 import { renderPantryWidget } from './tiles/pantry.ts';
 import { renderQuickLinks } from './tiles/quick-links.ts';
 import { renderRewardsWidget } from './tiles/rewards.ts';
@@ -121,6 +122,7 @@ export function dashboardTileRenderers(cfg: WidgetConfig[], data: DashboardData,
     family: (size) => renderFamilyWidget(data.users ?? [], data, { manageHref: familyManage as null, size }),
     meals: (size) => renderTodayMeals(data.todayMeals ?? [], visibleMealTypes, data.users as never[], size),
     notes: (size) => renderPinnedNotes(data.pinnedNotes ?? [], size, data.notesTotal as null),
+    photos: (size) => renderPhotosWidget((data as { recentPhotos?: never[] }).recentPhotos ?? [], size),
     shopping: (size) => renderShoppingTile(data, size),
     // Hier ankommen heisst eingerichtet (`isWidgetModuleEnabled`); fehlt das
     // Wetter trotzdem, sagt die Kachel es, statt zu verschwinden.

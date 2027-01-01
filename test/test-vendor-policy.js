@@ -42,7 +42,7 @@ const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),
  * sortablejs: Ziehen in Listen (#3605), nur in utils/sortable.ts und erst bei Bedarf.
  * @type {string[]}
  */
-const IMPORTED_PACKAGES = ['@oddbird/popover-polyfill', 'libphonenumber-js', 'lit-html', 'sortablejs'];
+const IMPORTED_PACKAGES = ['@oddbird/popover-polyfill', 'leaflet', 'libphonenumber-js', 'lit-html', 'sortablejs'];
 
 /**
  * Pakete, deren Dateien der Build unveraendert nach dist/ kopiert, statt sie zu
@@ -67,11 +67,10 @@ const TOOLCHAIN_HELPERS = ['@oxc-project/runtime', 'rolldown', 'vite'];
 /**
  * Server- und Pruefpakete, die nie im Bundle landen, aber trotzdem exakt
  * gepinnt sein muessen (Phase 2 E, #2810): Ajv mit Formaten fuer die
- * Schema-Pruefung, der OpenAPI-3.1-Validator fuer test:openapi-ajv,
- * oidc-provider als Anmeldeserver fuer KI-Verbindungen (#4175).
+ * Schema-Pruefung, der OpenAPI-3.1-Validator fuer test:openapi-ajv.
  * Getrennt von IMPORTED_PACKAGES, das allein den Frontend-Bundle beschreibt.
  */
-const PINNED_SERVER_PACKAGES = ['@seriousme/openapi-schema-validator', 'ajv', 'ajv-formats', 'oidc-provider'];
+const PINNED_SERVER_PACKAGES = ['@seriousme/openapi-schema-validator', 'ajv', 'ajv-formats'];
 
 /**
  * Verstoesse gegen die Pin-Regel: ein gebuendeltes Paket, das package.json

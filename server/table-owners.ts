@@ -39,7 +39,7 @@
 export const OWNERS = Object.freeze([
   // The fifteen permission modules, in the order of PERMISSION_MODULES.
   'calendar', 'tasks', 'notes', 'contacts', 'meals', 'shopping', 'pantry', 'inventory',
-  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule',
+  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule', 'chat', 'location', 'photos',
   // The household and the server itself: accounts, schema bookkeeping, sessions, sync
   // settings, the search index, request replay keys.
   'core',
@@ -89,6 +89,11 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   calendar_pending_deletions: 'calendar',
   carddav_accounts: 'contacts',
   carddav_addressbook_selection: 'contacts',
+  chat_attachments: 'chat',
+  chat_conversations: 'chat',
+  chat_message_reactions: 'chat',
+  chat_messages: 'chat',
+  chat_participants: 'chat',
   comments: 'core',
   contact_addresses: 'contacts',
   contact_categories: 'contacts',
@@ -157,6 +162,12 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   live_change_touched: 'core', // rows the counters still have to count, see services/live-versions.ts
   local_calendar_assignees: 'calendar',
   local_calendars: 'calendar',
+  location_ingest_tokens: 'location',
+  location_place_events: 'location',
+  location_place_state: 'location',
+  location_places: 'location',
+  location_points: 'location',
+  location_sharing_rules: 'location',
   meal_ingredients: 'meals',
   meal_recurrence_exceptions: 'meals',
   meal_recurrence_ingredients: 'meals',
@@ -170,10 +181,6 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   notes: 'notes',
   notification_channels: 'delivery',
   notification_deliveries: 'delivery',
-  oauth_clients: 'auth', // the AI apps an administrator registered by hand (#4175)
-  oauth_connections: 'auth', // the consent of a person to an AI app
-  oauth_records: 'auth', // codes, tokens and running requests, keys hashed
-  oauth_signing_key: 'auth',
   outlook_accounts: 'calendar',
   outlook_calendar_selection: 'calendar',
   outlook_event_links: 'calendar',
@@ -187,6 +194,11 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   paperless_view_folders: 'documents',
   passkey_challenges: 'auth',
   password_resets: 'auth',
+  photo_albums: 'photos',
+  photo_comments: 'photos',
+  photo_favorites: 'photos',
+  photo_items: 'photos',
+  photo_reactions: 'photos',
   push_subscriptions: 'delivery',
   quick_links: 'dashboard', // server/scopes.js gates its route under the dashboard key
   recipe_ingredients: 'meals',

@@ -424,7 +424,7 @@
    * sind ein REIHEN-Bauteil (gleichartige Ziele im 2px-Abstand), fuer das die
    * Zielgroessen-Regel (DESIGN.md) WCAG 2.5.8 ansetzt, nicht --target-md;
    * Apples Mac-Seitenleiste fuehrt dieselbe Dichte. */
-  --sidebar-row-height: 32px;
+  --sidebar-row-height: 27px; /* family release: three more modules (chat, photos, location); 32px needed 832.56px in a 759px sidebar at 801px */
   /* Die Icon-Flucht der Seitenleiste (Nav-Polish 2026-10-15): die Mulde ist
    * 26px breit und beginnt 15px hinter der Innenkante der Tafel, ihre Mitte
    * steht damit 28px hinter der Kante - dieselbe Mitte wie die 28px-Bildmarke

@@ -1,0 +1,440 @@
+main#component-root
+  box-sizing: border-box
+  color: rgb(29, 27, 23)
+  font-family: yuvomi-golden-pin
+  line-height: 23.52px
+  color-scheme: light
+  div.app-page.app-page--full.photos-page
+    display: flex
+    box-sizing: border-box
+    padding-bottom: 40px
+    flex-direction: column
+    flex-grow: 1
+    flex-basis: 0%
+    row-gap: 16px
+    column-gap: 16px
+    div.page-toolbar.page-toolbar--title-tools
+      display: flex
+      position: sticky
+      box-sizing: border-box
+      z-index: 10
+      min-width: auto
+      min-height: 69px
+      padding-top: 12px
+      padding-right: max(32px, 50% - 640px)
+      padding-bottom: 12px
+      padding-left: max(32px, 50% - 640px)
+      border-bottom-width: 1px
+      border-bottom-style: solid
+      border-bottom-color: rgb(228, 224, 215)
+      background-color: rgb(245, 243, 237)
+      flex-shrink: 0
+      align-items: center
+      row-gap: 8px
+      column-gap: 8px
+      user-select: none
+      h1.page-toolbar__title.photos-breadcrumb__title
+        box-sizing: border-box
+        min-height: auto
+        margin-top: 0px
+        margin-bottom: 0px
+        overflow-x: hidden
+        overflow-y: hidden
+        text-overflow: ellipsis
+        user-select: none
+        font-size: 22px
+        font-weight: 700
+        line-height: 26.62px
+        letter-spacing: -0.33px
+        white-space: nowrap
+      div.page-toolbar__actions.photos-toolbar-group
+        display: flex
+        box-sizing: border-box
+        min-height: auto
+        margin-left: auto
+        flex-wrap: wrap
+        flex-shrink: 0
+        align-items: center
+        row-gap: 8px
+        column-gap: 8px
+        user-select: none
+        button.btn.btn-primary
+          display: flex
+          min-width: auto
+          min-height: 40px
+          padding-top: 8px
+          padding-right: 16px
+          padding-bottom: 8px
+          padding-left: 16px
+          border-top-width: 0px
+          border-right-width: 0px
+          border-bottom-width: 0px
+          border-left-width: 0px
+          border-top-style: none
+          border-right-style: none
+          border-bottom-style: none
+          border-left-style: none
+          border-top-left-radius: 9999px
+          border-top-right-radius: 9999px
+          border-bottom-right-radius: 9999px
+          border-bottom-left-radius: 9999px
+          background-color: rgba(0, 0, 0, 0)
+          justify-content: center
+          align-items: center
+          row-gap: 8px
+          column-gap: 8px
+          user-select: none
+          font-size: 14px
+          font-weight: 500
+          line-height: 20.58px
+          text-align: center
+          white-space: nowrap
+          cursor: pointer
+    div.app-page__body.photos-body
+      display: flex
+      box-sizing: border-box
+      min-width: auto
+      padding-right: max(32px, 50% - 640px)
+      padding-left: max(32px, 50% - 640px)
+      flex-direction: column
+      flex-grow: 1
+      flex-basis: 0%
+      div.photos-albums-grid
+        display: grid
+        box-sizing: border-box
+        min-width: auto
+        min-height: auto
+        row-gap: 16px
+        column-gap: 16px
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr))
+        button.photos-album-card
+          display: flex
+          position: relative
+          min-width: auto
+          min-height: auto
+          padding-top: 0px
+          padding-right: 0px
+          padding-bottom: 0px
+          padding-left: 0px
+          border-top-width: 1px
+          border-right-width: 1px
+          border-bottom-width: 1px
+          border-left-width: 1px
+          border-top-style: solid
+          border-right-style: solid
+          border-bottom-style: solid
+          border-left-style: solid
+          border-top-color: rgb(228, 224, 215)
+          border-right-color: rgb(228, 224, 215)
+          border-bottom-color: rgb(228, 224, 215)
+          border-left-color: rgb(228, 224, 215)
+          border-top-left-radius: 12px
+          border-top-right-radius: 12px
+          border-bottom-right-radius: 12px
+          border-bottom-left-radius: 12px
+          background-color: rgb(255, 255, 255)
+          overflow-x: hidden
+          overflow-y: hidden
+          flex-direction: column
+          text-align: left
+          cursor: pointer
+          div.photos-album-card__cover
+            display: flex
+            position: relative
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            background-color: rgb(251, 250, 247)
+            overflow-x: hidden
+            overflow-y: hidden
+            justify-content: center
+            align-items: center
+            aspect-ratio: 4 / 3
+            span.photos-album-card__placeholder
+              display: block
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              opacity: 0.5
+              font-size: 34px
+              line-height: 49.98px
+            span.photos-album-card__badge.photos-album-card__badge--fav
+              display: block
+              position: absolute
+              box-sizing: border-box
+              padding-top: 3.2px
+              padding-right: 8.8px
+              padding-bottom: 3.2px
+              padding-left: 8.8px
+              border-top-left-radius: 9999px
+              border-top-right-radius: 9999px
+              border-bottom-right-radius: 9999px
+              border-bottom-left-radius: 9999px
+              background-color: rgba(225, 29, 72, 0.88)
+              color: rgb(255, 255, 255)
+              font-size: 12px
+              font-weight: 600
+              line-height: 17.64px
+          div.photos-album-card__body
+            display: flex
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            padding-top: 12px
+            padding-right: 13.6px
+            padding-bottom: 12px
+            padding-left: 13.6px
+            justify-content: space-between
+            align-items: flex-start
+            row-gap: 8px
+            column-gap: 8px
+            div
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              div.photos-album-card__name
+                box-sizing: border-box
+                font-weight: 600
+                line-height: 20.8px
+              div.photos-album-card__meta
+                box-sizing: border-box
+                margin-top: 2.4px
+                color: rgb(107, 103, 95)
+                font-size: 13px
+                line-height: 19.11px
+        button.photos-album-card
+          display: flex
+          position: relative
+          min-width: auto
+          min-height: auto
+          padding-top: 0px
+          padding-right: 0px
+          padding-bottom: 0px
+          padding-left: 0px
+          border-top-width: 1px
+          border-right-width: 1px
+          border-bottom-width: 1px
+          border-left-width: 1px
+          border-top-style: solid
+          border-right-style: solid
+          border-bottom-style: solid
+          border-left-style: solid
+          border-top-color: rgb(228, 224, 215)
+          border-right-color: rgb(228, 224, 215)
+          border-bottom-color: rgb(228, 224, 215)
+          border-left-color: rgb(228, 224, 215)
+          border-top-left-radius: 12px
+          border-top-right-radius: 12px
+          border-bottom-right-radius: 12px
+          border-bottom-left-radius: 12px
+          background-color: rgb(255, 255, 255)
+          overflow-x: hidden
+          overflow-y: hidden
+          flex-direction: column
+          text-align: left
+          cursor: pointer
+          div.photos-album-card__cover
+            display: flex
+            position: relative
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            background-color: rgb(251, 250, 247)
+            overflow-x: hidden
+            overflow-y: hidden
+            justify-content: center
+            align-items: center
+            aspect-ratio: 4 / 3
+            img
+              display: block
+              box-sizing: border-box
+              min-width: auto
+              max-width: 100%
+              min-height: auto
+              object-fit: cover
+            span.photos-album-card__badge
+              display: block
+              position: absolute
+              box-sizing: border-box
+              padding-top: 3.2px
+              padding-right: 8.8px
+              padding-bottom: 3.2px
+              padding-left: 8.8px
+              border-top-left-radius: 9999px
+              border-top-right-radius: 9999px
+              border-bottom-right-radius: 9999px
+              border-bottom-left-radius: 9999px
+              background-color: rgba(15, 23, 42, 0.72)
+              color: rgb(255, 255, 255)
+              font-size: 12px
+              font-weight: 600
+              line-height: 17.64px
+          div.photos-album-card__body
+            display: flex
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            padding-top: 12px
+            padding-right: 13.6px
+            padding-bottom: 12px
+            padding-left: 13.6px
+            justify-content: space-between
+            align-items: flex-start
+            row-gap: 8px
+            column-gap: 8px
+            div
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              div.photos-album-card__name
+                box-sizing: border-box
+                font-weight: 600
+                line-height: 20.8px
+              div.photos-album-card__meta
+                box-sizing: border-box
+                margin-top: 2.4px
+                color: rgb(107, 103, 95)
+                font-size: 13px
+                line-height: 19.11px
+        div.photos-album-card
+          display: flex
+          position: relative
+          box-sizing: border-box
+          min-width: auto
+          min-height: auto
+          border-top-width: 1px
+          border-right-width: 1px
+          border-bottom-width: 1px
+          border-left-width: 1px
+          border-top-style: solid
+          border-right-style: solid
+          border-bottom-style: solid
+          border-left-style: solid
+          border-top-color: rgb(228, 224, 215)
+          border-right-color: rgb(228, 224, 215)
+          border-bottom-color: rgb(228, 224, 215)
+          border-left-color: rgb(228, 224, 215)
+          border-top-left-radius: 12px
+          border-top-right-radius: 12px
+          border-bottom-right-radius: 12px
+          border-bottom-left-radius: 12px
+          background-color: rgb(255, 255, 255)
+          overflow-x: hidden
+          overflow-y: hidden
+          flex-direction: column
+          text-align: left
+          cursor: pointer
+          div.photos-album-card__cover
+            display: flex
+            position: relative
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            background-color: rgb(251, 250, 247)
+            overflow-x: hidden
+            overflow-y: hidden
+            justify-content: center
+            align-items: center
+            aspect-ratio: 4 / 3
+            img
+              display: block
+              box-sizing: border-box
+              min-width: auto
+              max-width: 100%
+              min-height: auto
+              object-fit: cover
+          div.photos-album-card__body
+            display: flex
+            box-sizing: border-box
+            min-width: auto
+            min-height: auto
+            padding-top: 12px
+            padding-right: 13.6px
+            padding-bottom: 12px
+            padding-left: 13.6px
+            justify-content: space-between
+            align-items: flex-start
+            row-gap: 8px
+            column-gap: 8px
+            div
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              div.photos-album-card__name
+                box-sizing: border-box
+                font-weight: 600
+                line-height: 20.8px
+              div.photos-album-card__meta
+                box-sizing: border-box
+                margin-top: 2.4px
+                color: rgb(107, 103, 95)
+                font-size: 13px
+                line-height: 19.11px
+            div.photos-album-card__actions
+              display: flex
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              flex-shrink: 0
+              row-gap: 4px
+              column-gap: 4px
+              button.btn.btn-ghost.btn-sm
+                display: flex
+                min-width: auto
+                min-height: 40px
+                padding-top: 8px
+                padding-right: 16px
+                padding-bottom: 8px
+                padding-left: 16px
+                border-top-width: 0px
+                border-right-width: 0px
+                border-bottom-width: 0px
+                border-left-width: 0px
+                border-top-style: none
+                border-right-style: none
+                border-bottom-style: none
+                border-left-style: none
+                border-top-left-radius: 9999px
+                border-top-right-radius: 9999px
+                border-bottom-right-radius: 9999px
+                border-bottom-left-radius: 9999px
+                background-color: rgba(0, 0, 0, 0)
+                justify-content: center
+                align-items: center
+                row-gap: 8px
+                column-gap: 8px
+                font-size: 14px
+                font-weight: 500
+                line-height: 20.58px
+                text-align: center
+                white-space: nowrap
+              button.btn.btn-ghost.btn-sm
+                display: flex
+                min-width: auto
+                min-height: 40px
+                padding-top: 8px
+                padding-right: 16px
+                padding-bottom: 8px
+                padding-left: 16px
+                border-top-width: 0px
+                border-right-width: 0px
+                border-bottom-width: 0px
+                border-left-width: 0px
+                border-top-style: none
+                border-right-style: none
+                border-bottom-style: none
+                border-left-style: none
+                border-top-left-radius: 9999px
+                border-top-right-radius: 9999px
+                border-bottom-right-radius: 9999px
+                border-bottom-left-radius: 9999px
+                background-color: rgba(0, 0, 0, 0)
+                justify-content: center
+                align-items: center
+                row-gap: 8px
+                column-gap: 8px
+                font-size: 14px
+                font-weight: 500
+                line-height: 20.58px
+                text-align: center
+                white-space: nowrap

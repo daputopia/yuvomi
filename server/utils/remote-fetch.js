@@ -185,15 +185,14 @@ function nextRequest(/** @type {number} */ status, /** @type {string} */ method,
  * it per account and run, not once per process.
  *
  * @param {string} entered the address as it was entered
- * @param {{ publicOnly?: boolean, maxBytes?: number, direct?: boolean }} [options]
+ * @param {{ publicOnly?: boolean, maxBytes?: number }} [options]
  *        `publicOnly`: no private address, the entered one included. `maxBytes`: above it an
- *        answer is refused while it is read. `direct`: the proxy of the environment is not used, for
- *        an address that comes from outside: the connection itself is then what is checked.
+ *        answer is refused while it is read.
  * @returns {RemoteFetch}
  */
-export function createRemoteFetch(entered, { publicOnly = false, maxBytes = Infinity, direct = false } = {}) {
+export function createRemoteFetch(entered, { publicOnly = false, maxBytes = Infinity } = {}) {
   // An operator's proxy (NODE_USE_ENV_PROXY) applies here as it does to fetch().
-  const proxyEnv = direct ? undefined : /** @type {any} */ (http.globalAgent).options.proxyEnv;
+  const proxyEnv = /** @type {any} */ (http.globalAgent).options.proxyEnv;
   const agentOptions = /** @type {any} */ ({ keepAlive: true, scheduling: 'lifo', timeout: 5000, ...(proxyEnv ? { proxyEnv } : {}) });
   const agents = { http: new http.Agent(agentOptions), https: new https.Agent(agentOptions) };
   const goesThroughProxy = (/** @type {URL} */ url) => !!proxyEnv && usesProxy(url.protocol === 'https:' ? agents.https : agents.http, url);

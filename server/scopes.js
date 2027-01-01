@@ -28,14 +28,17 @@ const SCOPE_MODULES = [
   { key: 'inventory',    prefixes: ['inventory'] },
   { key: 'calendar',     prefixes: ['calendar', 'reminders', 'birthdays'] },
   { key: 'notes',        prefixes: ['notes'] },
+  { key: 'chat',         prefixes: ['chat'] },
   { key: 'contacts',     prefixes: ['contacts'] },
   { key: 'schedule',     prefixes: ['schedule'] },
   { key: 'budget',       prefixes: ['budget', 'split-expenses'] },
   { key: 'documents',    prefixes: ['documents'] },
+  { key: 'photos',       prefixes: ['photos'] },
   { key: 'health',       prefixes: ['health'] },
   { key: 'rewards',      prefixes: ['rewards'] },
   { key: 'housekeeping', prefixes: ['housekeeping'] },
   { key: 'waste',        prefixes: ['waste'] },
+  { key: 'location',     prefixes: ['location'] },
   { key: 'weather',      prefixes: ['weather'] },
   { key: 'family',       prefixes: ['family'] },
   // `quick-links` teilt sich den Schluessel mit `dashboard`: die Kachelreihe ist
@@ -48,34 +51,12 @@ const SCOPE_MODULES = [
 
 const MODULE_KEYS = SCOPE_MODULES.map((m) => m.key);
 
-/**
- * THE MODULES A CONNECTED AI APP CAN BE GIVEN (#4167). An allowlist, so a module
- * added later and every module of an extension stays out until somebody decides
- * otherwise here. Never test such a grant against `getModuleKeys()`: that list
- * grows by itself. Modules that belong to a person (health, budget, documents)
- * must not be on it.
- */
-const AI_SCOPE_MODULES = Object.freeze(['tasks', 'shopping', 'calendar', 'meals']);
-
-/**
- * May a connected AI app be given this module at all? Exact key only; anything
- * else is no.
- * @param {unknown} moduleKey
- * @returns {boolean}
- */
-function isAiScopeModule(moduleKey) {
-  return typeof moduleKey === 'string' && AI_SCOPE_MODULES.includes(moduleKey);
-}
-
 /** Extension scope modules registered at runtime from third-party manifests. */
 let _extensionScopeModules = [];
 
 export function setExtensionScopeModules(modules) {
   _extensionScopeModules = Array.isArray(modules)
-    // A core key is refused: its prefixes would join the core module, and every
-    // scope given for that module would reach the extension's routes as well.
-    ? modules.filter((m) => m && typeof m.key === 'string' && Array.isArray(m.prefixes)
-      && !MODULE_KEYS.includes(m.key))
+    ? modules.filter((m) => m && typeof m.key === 'string' && Array.isArray(m.prefixes))
     : [];
   rebuildScopeMaps();
 }
@@ -349,8 +330,6 @@ function integrationDetailsVisible(req) {
 export {
   integrationDetailsVisible,
   SCOPE_MODULES,
-  AI_SCOPE_MODULES,
-  isAiScopeModule,
   MODULE_KEYS,
   ALL_SCOPES,
   parseScopes,

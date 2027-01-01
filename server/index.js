@@ -46,10 +46,6 @@ import { startScheduler as startPushScheduler } from './services/push-scheduler.
 import { startScheduler as startMedicationScheduler } from './services/medication-scheduler.js';
 import { startScheduler as startRecipeProviderScheduler } from './services/recipe-provider-sync.js';
 import { startWasteSourceScheduler } from './services/waste-source-scheduler.js';
-import { startOAuthCleanup } from './oauth/cleanup.ts';
-import { oauthHandler } from './oauth/http.ts';
-import { hasGoodInternalPass } from './oauth/internal-pass.ts';
-import { createMcpAccess } from './oauth/mcp-access.ts';
 import { emailService } from './services/email.js';
 import { passwordLoginWarning, OIDC_PASSWORD_SENTINEL } from './services/oidc.js';
 import { ssoProviderNotice } from './auth/sso-provider.ts';
@@ -65,6 +61,7 @@ import inventoryRouter from './routes/inventory/index.js';
 import kitchenRouter from './routes/kitchen.js';
 import calendarRouter from './routes/calendar.js';
 import notesRouter from './routes/notes.js';
+import chatRouter from './routes/chat.ts';
 import quickLinksRouter from './routes/quick-links.js';
 import contactsRouter from './routes/contacts.js';
 import cardavRouter from './routes/cardav.js';
@@ -74,6 +71,7 @@ import subscriptionsRouter from './routes/subscriptions.js';
 import { bookDueSubscriptions } from './routes/subscriptions.js';
 import subscriptionHistoryRouter from './routes/subscription-history.ts';
 import documentsRouter from './routes/documents/index.ts';
+import photosRouter from './routes/photos/index.ts';
 import googleDriveStorageRouter from './routes/document-storage-google-drive.js';
 import { checkLocalStorageMount } from './services/document-storage.js';
 import dmsRouter from './routes/dms.js';
@@ -115,13 +113,14 @@ import notificationsRouter from './routes/notifications.js';
 import healthRouter from './routes/health.js';
 import rewardsRouter from './routes/rewards.js';
 import permissionsRouter from './routes/permissions.js';
-import oauthRouter from './routes/oauth.ts';
 import changelogRouter from './routes/changelog.js';
 import systemRouter from './routes/system.js';
 import mcpRouter from './mcp/server.js';
 import icsFeedsRouter from './routes/ics-feeds.js';
 import scheduleRouter from './routes/schedule.js';
 import scheduleFeedRouter from './routes/schedule-feed.js';
+import locationIngestRouter from './routes/location-ingest.ts';
+import locationRouter from './routes/location.ts';
 import schedulePreferencesRouter from './routes/schedule-preferences.js';
 import scheduleExtrasRouter from './routes/schedule-extras.js';
 import { sessionModuleAccessRequirement, tokenAccessRequirement, tokenAllows } from './scopes.js';
@@ -179,7 +178,7 @@ app.use(helmet({
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'", "'unsafe-inline'"],
-      imgSrc: ["'self'", 'data:'],
+      imgSrc: ["'self'", 'data:', 'https://tile.openstreetmap.org', ...(() => { try { const u = process.env.LOCATION_TILE_URL; return u ? [new URL(u).origin] : []; } catch { return []; } })()],
       connectSrc: ["'self'"],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
@@ -293,10 +292,8 @@ const apiLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'Too many requests. Please wait a moment.', code: 429 },
-  // Health-Check ausgenommen; Bildabrufe zaehlt der imageLimiter. The internal
-  // call of a connected AI app was counted at /mcp for its connection (#4197);
-  // the header alone is not enough, a guess counts.
-  skip: (req) => req.path === '/health' || isImageRead(req) || hasGoodInternalPass(req),
+  // Health-Check ausgenommen; Bildabrufe zaehlt der imageLimiter.
+  skip: (req) => req.path === '/health' || isImageRead(req),
 });
 
 // 1200 je Minute und Adresse: ein kalter Durchlauf durch eine Liste mit 500
@@ -604,13 +601,7 @@ app.use('/feed', icsFeedsRouter);
 
 // MCP-Endpoint (Streamable HTTP, stateless): Auth über bestehende Bearer-API-Tokens.
 // Eigener Namespace außerhalb von /api/v1 → kein CSRF, kein Guest-Guard.
-app.use('/mcp', apiLimiter, createMcpAccess(requireAuth), trackAdmittedWrite, mcpRouter);
-
-// OAuth server for AI app connections (#4175): exact addresses only, with its own
-// limiter, switch and restore gate (server/oauth/http.ts). Before the 404 rule for
-// /.well-known below.
-app.use('/oauth', oauthHandler);
-app.use('/.well-known', oauthHandler);
+app.use('/mcp', apiLimiter, requireAuth, trackAdmittedWrite, mcpRouter);
 
 // Alle weiteren API-Routen erfordern Authentifizierung + CSRF-Schutz
 // Kopplung eines Wandtabletts (#1208): VOR requireAuth, wie /auth/login. Ein
@@ -619,6 +610,8 @@ app.use('/.well-known', oauthHandler);
 // eine Route; alles andere unter /displays faellt durch und landet weiter unten
 // im Administrator-Router hinter requireAuth.
 app.use('/api/v1/displays', pairingRouter);
+// Token-authenticated OwnTracks HTTP mode & Home Assistant location ingest
+app.use('/api/v1/location/ingest', locationIngestRouter);
 app.use('/api/v1', requireAuth);
 // Ab hier steht die Identitaet fest: schreibende Anfragen wartet ein Restore ab (#1431).
 app.use('/api/v1', trackAdmittedWrite);
@@ -784,6 +777,7 @@ app.use('/api/v1/inventory', inventoryRouter);
 app.use('/api/v1/kitchen', kitchenRouter);
 app.use('/api/v1/calendar', calendarRouter);
 app.use('/api/v1/notes', notesRouter);
+app.use('/api/v1/chat', chatRouter);
 app.use('/api/v1/quick-links', quickLinksRouter);
 app.use('/api/v1/contacts/cardav', cardavRouter);
 app.use('/api/v1/contacts', contactsRouter);
@@ -794,6 +788,7 @@ app.use('/api/v1/budget', budgetRouter);
 app.use('/api/v1/documents/storage/google-drive', googleDriveStorageRouter);
 app.use('/api/v1/documents/dms', dmsRouter);
 app.use('/api/v1/documents', documentsRouter);
+app.use('/api/v1/photos', photosRouter);
 app.use('/api/v1/split-expenses', splitExpensesRouter);
 app.use('/api/v1/weather', weatherRouter);
 app.use('/api/v1/preferences', preferencesRouter);
@@ -829,8 +824,8 @@ app.use('/api/v1/schedule/feed', scheduleFeedRouter);
 app.use('/api/v1/schedule/preferences', schedulePreferencesRouter);
 app.use('/api/v1/schedule/extras', scheduleExtrasRouter);
 app.use('/api/v1/schedule', scheduleRouter);
+app.use('/api/v1/location', locationRouter);
 app.use('/api/v1/permissions', permissionsRouter);
-app.use('/api/v1/oauth', oauthRouter);
 
 // --------------------------------------------------------
 // Health-Check (für Docker)
@@ -842,15 +837,6 @@ app.get('/health', (req, res, next) => {
   // damit der Container-Healthcheck nicht mit der SPA-Wurzelroute kollidiert.
   if (req.headers.accept && req.headers.accept.includes('text/html')) return next();
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
-});
-
-// --------------------------------------------------------
-// /.well-known ohne eigenen Handler: 404 statt App-Shell (#4165). Ein Client,
-// der dort Metadaten sucht, läse aus der Shell mit 200 eine kaputte Antwort.
-// Handler für einzelne Adressen gehören DAVOR.
-// --------------------------------------------------------
-app.use('/.well-known', (/** @type {unknown} */ _req, /** @type {any} */ res) => {
-  res.status(404).json({ error: 'Not found.', code: 404 });
 });
 
 // --------------------------------------------------------
@@ -1023,7 +1009,6 @@ const server = app.listen(PORT, BIND_ADDRESS, () => {
   startMedicationScheduler();
   startRecipeProviderScheduler();
   startWasteSourceScheduler();
-  startOAuthCleanup();
 });
 
 // --------------------------------------------------------

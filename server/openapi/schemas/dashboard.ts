@@ -605,6 +605,26 @@ export const dashboardSchemas = {
       housekeeping: { $ref: '#/components/schemas/DashboardHousekeeping' },
       wastePickups: { type: 'array', items: { $ref: '#/components/schemas/DashboardWastePickup' } },
       myShiftsToday: { type: 'array', items: { $ref: '#/components/schemas/DashboardShift' } },
+      chatUnreadCount: { type: 'integer', description: 'Unread chat messages of the caller. Left out when the chat module is denied or switched off.' },
+      recentPhotos: {
+        type: 'array', maxItems: 6,
+        description: 'Newest uploads across the shared photo albums, for the Family Wall tile. Left out when the photos module is denied or switched off.',
+        items: {
+          type: 'object',
+          properties: {
+            id: { type: 'integer' },
+            album_id: { type: 'integer' },
+            album_name: { type: 'string' },
+            uploader_id: { type: ['integer', 'null'] },
+            uploader_name: { type: 'string' },
+            media_type: { type: 'string' },
+            original_filename: { type: 'string' },
+            caption: { type: 'string' },
+            created_at: { type: 'string' },
+            thumb_url: { type: 'string' },
+          },
+        },
+      },
       pantryExpiring: {
         $ref: '#/components/schemas/DashboardPantryExpiring',
         description: 'Null when the read failed, which is not the same as nothing expiring.',
