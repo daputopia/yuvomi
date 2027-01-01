@@ -20,6 +20,19 @@ export function photosPaths() {
   const id = [idParam('id')];
   const albumId = [{ name: 'albumId', in: 'path', required: true, description: 'Album ID, or `favorites` or `recent` for the virtual albums', schema: { type: 'string' } }];
   return withCaseReasons('photos', {
+    '/api/v1/photos/albums/{albumId}': {
+      patch: '`not_album_owner` (403) when the caller is neither the album creator nor an admin',
+      delete: '`not_album_owner` (403) when the caller is neither the album creator nor an admin',
+    },
+    '/api/v1/photos/{id}/thumbnail': { put: '`not_photo_owner` (403) when the caller is neither the uploader nor an admin' },
+    '/api/v1/photos/{id}': {
+      patch: '`not_photo_owner` (403) when the caller is neither the uploader nor an admin',
+      delete: '`not_photo_owner` (403) when the caller is neither the uploader nor an admin',
+    },
+    '/api/v1/photos/{id}/favorite': { post: '`user_account_required` (403) for a caller without a user account' },
+    '/api/v1/photos/{id}/reactions': { post: '`user_account_required` (403) for a caller without a user account' },
+    '/api/v1/photos/{id}/comments': { post: '`user_account_required` (403) for a caller without a user account' },
+    '/api/v1/photos/{id}/comments/{commentId}': { delete: '`not_comment_author` (403) when the caller is neither the comment author nor an admin' },
     '/api/v1/photos/albums/{albumId}/upload': { post: '`photo_file_too_large` (413) above PHOTO_MAX_FILE_MB; `photo_storage_quota_exceeded` (507) when the storage limit is reached; `unsupported_media_type` (415) for a file that is not an accepted image or video' },
     '/api/v1/photos/storage/limit': { put: '`env_locked` (409) while PHOTO_STORAGE_LIMIT_MB fixes the limit' },
   }, {

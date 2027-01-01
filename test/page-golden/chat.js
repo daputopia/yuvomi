@@ -13,6 +13,7 @@ export const spec = {
   states: {
     'admin': { role: 'admin' },
     'admin-mobile': { role: 'admin', device: 'mobile' },
+    'admin-tablet': { role: 'admin', device: 'tablet' },
     'member': { role: 'member' },
   },
 };

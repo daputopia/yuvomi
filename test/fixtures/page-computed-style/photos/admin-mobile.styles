@@ -54,10 +54,10 @@ main#component-root
             overflow-y: hidden
             text-overflow: ellipsis
             user-select: none
-            font-size: 20px
-            font-weight: 600
-            line-height: 24.2px
-            letter-spacing: -0.3px
+            font-size: 34px
+            font-weight: 700
+            line-height: 41.14px
+            letter-spacing: -0.51px
             white-space: nowrap
       div.page-toolbar__actions.photos-toolbar-group
         display: flex

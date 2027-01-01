@@ -24,11 +24,17 @@
 
 .photos-breadcrumb__title {
   margin: 0;
-  font-size: var(--text-xl);
-  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The title sits inside the breadcrumb, not directly in the toolbar, so the
+   mobile large-title rule in typography.css does not reach it. */
+@media (max-width: 1023px) {
+  .photos-breadcrumb__title.page-toolbar__title {
+    font-size: var(--type-page-title-mobile);
+  }
 }
 
 .photos-subtitle {
