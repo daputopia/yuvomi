@@ -28,6 +28,7 @@ const SCOPE_MODULES = [
   { key: 'inventory',    prefixes: ['inventory'] },
   { key: 'calendar',     prefixes: ['calendar', 'reminders', 'birthdays'] },
   { key: 'notes',        prefixes: ['notes'] },
+  { key: 'chat',         prefixes: ['chat'] },
   { key: 'contacts',     prefixes: ['contacts'] },
   { key: 'schedule',     prefixes: ['schedule'] },
   { key: 'budget',       prefixes: ['budget', 'split-expenses'] },

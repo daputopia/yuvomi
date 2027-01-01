@@ -76,6 +76,7 @@ function primeNavBadges(data: DashboardCounts) {
   // Ein anstehender Geburtstag ist eine Nachricht, kein Alarm (Valenz siehe
   // nav-badges.js).
   setNavBadge('/birthdays', counts['/birthdays'], undefined, 'accent');
+  setNavBadge('/chat', counts['/chat'], (count) => (count > 0 ? t('chat.navLabelUnread', { count }) : t('nav.chat')), 'accent');
 }
 
 /**

@@ -253,6 +253,7 @@ test('TOGGLEABLE_MODULES enthält jedes Kitchen-Kind', () => {
 // --------------------------------------------------------------------------
 const README_HEADINGS = {
   tasks: 'Tasks',
+  chat: 'Family Chat',
   shopping: 'Shopping',
   meals: 'Meals',
   pantry: 'Pantry',

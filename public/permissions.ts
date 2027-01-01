@@ -25,6 +25,7 @@ const NAV_TO_MODULE: Readonly<Record<string, string>> = Object.freeze({
   birthdays: 'calendar',
   tasks: 'tasks',
   notes: 'notes',
+  chat: 'chat',
   contacts: 'contacts',
   meals: 'meals',
   recipes: 'meals',

@@ -319,7 +319,7 @@ test('mehr genommene Dosen als geplante ergeben keine negative Zahl', () => {
 
 test('eine leere Antwort ergibt Nullen, keine Ausnahme', () => {
   assert.doesNotThrow(() => moduleCountsFrom(undefined));
-  assert.deepEqual(moduleCountsFrom(null), { tasks: 0, shopping: 0, rewards: 0, health: 0, kitchen: 0 });
+  assert.deepEqual(moduleCountsFrom(null), { tasks: 0, shopping: 0, rewards: 0, health: 0, chat: 0, kitchen: 0 });
 });
 
 test('die Zahlen der Nav-Ziele sind ANDERE als die der Kacheln (#868)', () => {
@@ -340,7 +340,7 @@ test('die Geburtstagszahl kommt aus dem SERVER-Zaehler, nicht aus der Liste', ()
 });
 
 test('auch die Nav-Zahlen ertragen eine leere Antwort', () => {
-  assert.deepEqual(navBadgeCountsFrom(undefined), { '/tasks': 0, '/birthdays': 0 });
+  assert.deepEqual(navBadgeCountsFrom(undefined), { '/tasks': 0, '/birthdays': 0, '/chat': 0 });
 });
 
 test('nur die Navigation bekommt die Zahl, nicht jeder Link mit dieser Route', async () => {

@@ -229,7 +229,7 @@ export const SCHEDULE_TEMPLATE_KEYS = ['work', 'school', 'university'];
  */
 export const TOGGLEABLE_MODULES = [
   'tasks', 'calendar', 'meals', 'recipes', 'shopping', 'pantry', 'inventory',
-  'birthdays', 'notes', 'contacts', 'budget', 'documents',
+  'birthdays', 'notes', 'contacts', 'chat', 'budget', 'documents',
   'housekeeping', 'waste', 'rewards', 'health', 'schedule',
 ];
 export const MODULE_ORDER_RE = /^(dashboard|tasks|calendar|meals|recipes|shopping|pantry|inventory|birthdays|notes|contacts|budget|documents|housekeeping|waste|rewards|health|schedule|third-party-[a-z0-9][a-z0-9-]{1,62}[a-z0-9])$/;

@@ -39,7 +39,7 @@
 export const OWNERS = Object.freeze([
   // The fifteen permission modules, in the order of PERMISSION_MODULES.
   'calendar', 'tasks', 'notes', 'contacts', 'meals', 'shopping', 'pantry', 'inventory',
-  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule',
+  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule', 'chat',
   // The household and the server itself: accounts, schema bookkeeping, sessions, sync
   // settings, the search index, request replay keys.
   'core',
@@ -89,6 +89,11 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   calendar_pending_deletions: 'calendar',
   carddav_accounts: 'contacts',
   carddav_addressbook_selection: 'contacts',
+  chat_attachments: 'chat',
+  chat_conversations: 'chat',
+  chat_message_reactions: 'chat',
+  chat_messages: 'chat',
+  chat_participants: 'chat',
   comments: 'core',
   contact_addresses: 'contacts',
   contact_categories: 'contacts',

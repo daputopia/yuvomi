@@ -38,6 +38,7 @@ export const BUILT_IN_MODULES: readonly BuiltInModule[] = Object.freeze([
   { id: 'rewards', labelKey: 'nav.rewards' },
   { id: 'notes', labelKey: 'nav.notes' },
   { id: 'schedule', labelKey: 'nav.schedule' },
+  { id: 'chat', labelKey: 'nav.chat' },
   { id: 'contacts', labelKey: 'nav.contacts' },
   { id: 'birthdays', labelKey: 'nav.birthdays' },
   { id: 'budget', labelKey: 'nav.budget' },
