@@ -57,6 +57,7 @@ export const ROUTES: ShellRoute[] = [
   { path: '/contacts', page: '/pages/contacts/index.ts', requiresAuth: true, module: 'contacts',  titleKey: 'nav.contacts' },
   { path: '/budget',   page: '/pages/budget/index.ts',   requiresAuth: true, module: 'budget',    titleKey: 'nav.budget' },
   { path: '/documents', page: '/pages/documents/index.ts', requiresAuth: true, module: 'documents', titleKey: 'nav.documents' },
+  { path: '/photos', page: '/pages/photos/index.ts', requiresAuth: true, module: 'photos', titleKey: 'nav.photos' },
   { path: '/housekeeping', page: '/pages/housekeeping/index.ts', requiresAuth: true, module: 'housekeeping', titleKey: 'nav.housekeeping' },
   { path: '/waste', page: '/pages/waste/index.ts', requiresAuth: true, module: 'waste', titleKey: 'nav.waste' },
   { path: '/rewards',  page: '/pages/rewards/index.ts',   requiresAuth: true, module: 'rewards',   titleKey: 'nav.rewards' },

@@ -125,6 +125,7 @@ export const PERMISSION_MODULES: readonly CorePermissionModule[] = Object.freeze
   { key: 'rewards',      labelKey: 'nav.rewards',      icon: 'award',         navIds: ['rewards'] },
   { key: 'health',       labelKey: 'nav.health',       icon: 'heart-pulse',   navIds: ['health'] },
   { key: 'schedule',     labelKey: 'nav.schedule',     icon: 'calendar-clock', navIds: ['schedule'] },
+  { key: 'photos',       labelKey: 'nav.photos',       icon: 'images',         navIds: ['photos'] },
 ]);
 
 // Dashboard-Widgets mit ihrem Trägermodul (aus dashboard.js MODULE_FOR_WIDGET).
@@ -153,6 +154,7 @@ export const PERMISSION_WIDGETS: readonly PermissionWidget[] = Object.freeze([
   // „Läuft bald ab" (Critique 2026-09-23): Chargen aus dem Vorrat.
   { id: 'pantry',       module: 'pantry' },
   { id: 'notes',        module: 'notes' },
+  { id: 'photos',       module: 'photos' },
   { id: 'family',       module: null },
   { id: 'weather',      module: null },
   { id: 'clock',        module: null },

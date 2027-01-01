@@ -39,7 +39,7 @@
 export const OWNERS = Object.freeze([
   // The fifteen permission modules, in the order of PERMISSION_MODULES.
   'calendar', 'tasks', 'notes', 'contacts', 'meals', 'shopping', 'pantry', 'inventory',
-  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule',
+  'budget', 'documents', 'housekeeping', 'waste', 'rewards', 'health', 'schedule', 'photos',
   // The household and the server itself: accounts, schema bookkeeping, sessions, sync
   // settings, the search index, request replay keys.
   'core',
@@ -183,6 +183,11 @@ export const TABLE_OWNERS: Readonly<Record<string, Owner>> = Object.freeze({
   paperless_view_folders: 'documents',
   passkey_challenges: 'auth',
   password_resets: 'auth',
+  photo_albums: 'photos',
+  photo_comments: 'photos',
+  photo_favorites: 'photos',
+  photo_items: 'photos',
+  photo_reactions: 'photos',
   push_subscriptions: 'delivery',
   quick_links: 'dashboard', // server/scopes.js gates its route under the dashboard key
   recipe_ingredients: 'meals',

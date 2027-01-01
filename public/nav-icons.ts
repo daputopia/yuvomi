@@ -337,6 +337,7 @@ export const MODULE_ICON: Record<string, string> = {
   housekeeping:     'paintbrush',
   waste:            'trash-2',
   documents:        'folder-lock',
+  photos:           'images',
   inventory:        'package',
   rewards:          'award',
   contacts:         'book-user',
