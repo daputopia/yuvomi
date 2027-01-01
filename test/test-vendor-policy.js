@@ -42,7 +42,7 @@ const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url),
  * sortablejs: Ziehen in Listen (#3605), nur in utils/sortable.ts und erst bei Bedarf.
  * @type {string[]}
  */
-const IMPORTED_PACKAGES = ['@oddbird/popover-polyfill', 'libphonenumber-js', 'lit-html', 'sortablejs'];
+const IMPORTED_PACKAGES = ['@oddbird/popover-polyfill', 'leaflet', 'libphonenumber-js', 'lit-html', 'sortablejs'];
 
 /**
  * Pakete, deren Dateien der Build unveraendert nach dist/ kopiert, statt sie zu

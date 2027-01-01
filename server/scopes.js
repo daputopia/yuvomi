@@ -36,6 +36,7 @@ const SCOPE_MODULES = [
   { key: 'rewards',      prefixes: ['rewards'] },
   { key: 'housekeeping', prefixes: ['housekeeping'] },
   { key: 'waste',        prefixes: ['waste'] },
+  { key: 'location',     prefixes: ['location'] },
   { key: 'weather',      prefixes: ['weather'] },
   { key: 'family',       prefixes: ['family'] },
   // `quick-links` teilt sich den Schluessel mit `dashboard`: die Kachelreihe ist

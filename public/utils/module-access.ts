@@ -169,6 +169,7 @@ export const SCOPE_MODULES = Object.freeze([
   { key: 'rewards',      prefixes: ['rewards'] },
   { key: 'housekeeping', prefixes: ['housekeeping'] },
   { key: 'waste',        prefixes: ['waste'] },
+  { key: 'location',     prefixes: ['location'] },
   { key: 'weather',      prefixes: ['weather'] },
   { key: 'family',       prefixes: ['family'] },
   { key: 'dashboard',    prefixes: ['dashboard', 'quick-links'] },

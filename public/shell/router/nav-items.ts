@@ -76,6 +76,7 @@ export function navItems({ catalog = false }: { catalog?: boolean } = {}): NavIt
     { path: '/contacts',  label: t('nav.contacts'),  module: 'contacts',    section: NAV_SECTION.people },
     { path: '/birthdays', label: t('nav.birthdays'), module: 'birthdays',   section: NAV_SECTION.people },
     { path: '/health',    label: t('nav.health'),    module: 'health',      section: NAV_SECTION.people },
+    { path: '/location',  label: t('nav.location'),  module: 'location',    section: NAV_SECTION.people },
     // Finanzen - ein einziger Eintrag, deshalb ohne Kopf (navSectionLabelKey)
     { path: '/budget',    label: t('nav.budget'),    module: 'budget',      section: NAV_SECTION.finance },
     // Settings ist am Ende gepinnt (siehe unten).
