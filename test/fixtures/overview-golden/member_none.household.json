@@ -143,6 +143,8 @@
       "total": 0,
       "expiredCount": 0,
       "todayCount": 0
-    }
+    },
+    "chatUnreadCount": 0,
+    "recentPhotos": []
   }
 }
