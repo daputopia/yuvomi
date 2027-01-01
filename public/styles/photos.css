@@ -8,6 +8,10 @@
   padding-bottom: 2.5rem;
 }
 
+.photos-body {
+  padding-inline: var(--page-inline-pad);
+}
+
 .photos-toolbar-group {
   display: flex;
   align-items: center;
@@ -29,11 +33,13 @@
   white-space: nowrap;
 }
 
-/* The title sits inside the breadcrumb, not directly in the toolbar, so the
-   mobile large-title rule in typography.css does not reach it. */
+/* The title is a direct child of the toolbar, so the shell's title scale applies.
+   On phones the large title takes its own line; the back button and the album
+   description sit on the line below it. */
 @media (max-width: 1023px) {
-  .photos-breadcrumb__title.page-toolbar__title {
-    font-size: var(--type-page-title-mobile);
+  .photos-page .page-toolbar > .photos-breadcrumb__back,
+  .photos-page .page-toolbar > .photos-breadcrumb__subtitle {
+    order: 1;
   }
 }
 
@@ -527,6 +533,7 @@
 .photos-modal__actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 

@@ -48,7 +48,9 @@
 .chat-conv-list {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 8px;
+  padding-top: 8px;
+  padding-inline: 8px;
+  --scrollport-pad: 8px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -215,7 +217,9 @@
 .chat-messages {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 14px 16px;
+  padding-top: 14px;
+  padding-inline: 16px;
+  --scrollport-pad: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -630,6 +634,7 @@
 .chat-modal__actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 4px;
 }

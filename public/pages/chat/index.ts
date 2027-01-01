@@ -573,7 +573,7 @@ function buildChatSkeleton(
     newBtn.addEventListener('click', onNewChat);
     sidebarHeader.append(newBtn);
   }
-  const convListEl = el('div', 'chat-conv-list');
+  const convListEl = el('div', 'chat-conv-list page-scrollport');
   sidebar.append(sidebarHeader, convListEl);
 
   const thread = el('section', 'chat-thread');
@@ -590,7 +590,7 @@ function buildChatSkeleton(
   const threadActionsSlot = el('div');
   threadHeader.append(backBtn, threadAvatarSlot, threadMeta, threadActionsSlot);
 
-  const messagesEl = el('div', 'chat-messages');
+  const messagesEl = el('div', 'chat-messages page-scrollport');
   const composerAreaEl = el('div');
   thread.append(threadHeader, messagesEl, composerAreaEl);
   shell.append(sidebar, thread);

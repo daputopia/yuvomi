@@ -5,13 +5,9 @@
 <main id="component-root">
   <div class="app-page app-page--full photos-page" data-composition="full">
     <div class="page-toolbar page-toolbar--title-tools">
-      <div class="photos-breadcrumb">
-        <div>
-          <h1 class="page-toolbar__title photos-breadcrumb__title">
-            Fotoalben
-          </h1>
-        </div>
-      </div>
+      <h1 class="page-toolbar__title photos-breadcrumb__title">
+        Fotoalben
+      </h1>
       <div class="page-toolbar__actions photos-toolbar-group">
         <button class="btn btn-ghost" type="button">
           Speicher
@@ -21,65 +17,67 @@
         </button>
       </div>
     </div>
-    <div class="photos-albums-grid">
-      <button class="photos-album-card" type="button">
-        <div class="photos-album-card__cover">
-          <span class="photos-album-card__placeholder">
-            ❤️
-          </span>
-          <span class="photos-album-card__badge photos-album-card__badge--fav">
-            ❤️ Favoriten
-          </span>
-        </div>
-        <div class="photos-album-card__body">
-          <div>
-            <div class="photos-album-card__name">
-              Favoriten
-            </div>
-            <div class="photos-album-card__meta">
-              0 Einträge
+    <div class="app-page__body photos-body">
+      <div class="photos-albums-grid">
+        <button class="photos-album-card" type="button">
+          <div class="photos-album-card__cover">
+            <span class="photos-album-card__placeholder">
+              ❤️
+            </span>
+            <span class="photos-album-card__badge photos-album-card__badge--fav">
+              ❤️ Favoriten
+            </span>
+          </div>
+          <div class="photos-album-card__body">
+            <div>
+              <div class="photos-album-card__name">
+                Favoriten
+              </div>
+              <div class="photos-album-card__meta">
+                0 Einträge
+              </div>
             </div>
           </div>
-        </div>
-      </button>
-      <button class="photos-album-card" type="button">
-        <div class="photos-album-card__cover">
-          <img alt="Neueste Uploads" loading="lazy" src="/api/v1/photos/1/thumb">
-          <span class="photos-album-card__badge">
-            Familienwand
-          </span>
-        </div>
-        <div class="photos-album-card__body">
-          <div>
-            <div class="photos-album-card__name">
-              Neueste Uploads
-            </div>
-            <div class="photos-album-card__meta">
-              1 Einträge
+        </button>
+        <button class="photos-album-card" type="button">
+          <div class="photos-album-card__cover">
+            <img alt="Neueste Uploads" loading="lazy" src="/api/v1/photos/1/thumb">
+            <span class="photos-album-card__badge">
+              Familienwand
+            </span>
+          </div>
+          <div class="photos-album-card__body">
+            <div>
+              <div class="photos-album-card__name">
+                Neueste Uploads
+              </div>
+              <div class="photos-album-card__meta">
+                1 Einträge
+              </div>
             </div>
           </div>
-        </div>
-      </button>
-      <div class="photos-album-card" role="button" tabindex="0">
-        <div class="photos-album-card__cover">
-          <img alt="golden album" loading="lazy" src="/api/v1/photos/1/thumb">
-        </div>
-        <div class="photos-album-card__body">
-          <div>
-            <div class="photos-album-card__name">
-              golden album
-            </div>
-            <div class="photos-album-card__meta">
-              1 Einträge
-            </div>
+        </button>
+        <div class="photos-album-card" role="button" tabindex="0">
+          <div class="photos-album-card__cover">
+            <img alt="golden album" loading="lazy" src="/api/v1/photos/1/thumb">
           </div>
-          <div class="photos-album-card__actions">
-            <button class="btn btn-ghost btn-sm" title="Album umbenennen" type="button">
-              ✎
-            </button>
-            <button class="btn btn-ghost btn-sm" title="Löschen" type="button">
-              🗑
-            </button>
+          <div class="photos-album-card__body">
+            <div>
+              <div class="photos-album-card__name">
+                golden album
+              </div>
+              <div class="photos-album-card__meta">
+                1 Einträge
+              </div>
+            </div>
+            <div class="photos-album-card__actions">
+              <button class="btn btn-ghost btn-sm" title="Album umbenennen" type="button">
+                ✎
+              </button>
+              <button class="btn btn-ghost btn-sm" title="Löschen" type="button">
+                🗑
+              </button>
+            </div>
           </div>
         </div>
       </div>

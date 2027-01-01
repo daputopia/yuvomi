@@ -233,13 +233,9 @@ function renderPageMarkup(state: PageState, h: PageHandlers) {
   return html`
     <div class="photos-page app-page app-page--full" data-composition="full">
       <div class="page-toolbar page-toolbar--title-tools">
-        <div class="photos-breadcrumb">
-          ${state.view.kind !== 'albums' ? html`<button type="button" class="btn btn-ghost btn-sm" @click=${() => h.openView({ kind: 'albums' })}>← ${t('photos.allAlbums')}</button>` : nothing}
-          <div>
-            <h1 class="page-toolbar__title photos-breadcrumb__title">${viewTitle}</h1>
-            ${state.view.kind === 'album' && state.activeAlbum?.description ? html`<p class="photos-subtitle">${state.activeAlbum.description}</p>` : nothing}
-          </div>
-        </div>
+        ${state.view.kind !== 'albums' ? html`<button type="button" class="btn btn-ghost btn-sm photos-breadcrumb__back" @click=${() => h.openView({ kind: 'albums' })}>← ${t('photos.allAlbums')}</button>` : nothing}
+        <h1 class="page-toolbar__title photos-breadcrumb__title">${viewTitle}</h1>
+        ${state.view.kind === 'album' && state.activeAlbum?.description ? html`<p class="photos-subtitle photos-breadcrumb__subtitle">${state.activeAlbum.description}</p>` : nothing}
         <div class="page-toolbar__actions photos-toolbar-group">
           ${state.view.kind === 'albums'
             ? html`
@@ -256,6 +252,7 @@ function renderPageMarkup(state: PageState, h: PageHandlers) {
               : nothing}
         </div>
       </div>
+      <div class="photos-body app-page__body">
       ${state.uploading
         ? html`
             <div class="photos-upload-bar">
@@ -265,6 +262,7 @@ function renderPageMarkup(state: PageState, h: PageHandlers) {
           `
         : nothing}
       ${state.loading ? html`<p class="photos-subtitle">${t('common.loading')}</p>` : state.view.kind === 'albums' ? renderAlbumGridView(state, h) : renderMediaGridView(state, h)}
+      </div>
       ${renderModalsView(state, h)}
     </div>
   `;

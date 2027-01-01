@@ -95,8 +95,9 @@ main#component-root
             text-align: center
             white-space: nowrap
             cursor: pointer
-        div.chat-conv-list
+        div.chat-conv-list.page-scrollport
           display: flex
+          position: relative
           box-sizing: border-box
           min-width: auto
           min-height: auto
@@ -310,8 +311,9 @@ main#component-root
               white-space: nowrap
           div
             box-sizing: border-box
-        div.chat-messages
+        div.chat-messages.page-scrollport
           display: flex
+          position: relative
           box-sizing: border-box
           padding-top: 14px
           padding-right: 16px
