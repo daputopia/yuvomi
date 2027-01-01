@@ -101,7 +101,7 @@ Entsorgung und Schichtplan sind anfangs aus.
 Alle 20 Module, je in einer Zeile<br>
 <b>Planen</b> - Aufgaben · Kalender · Belohnungen · Notizen &amp; Kontakte · Schichtplan<br>
 <b>Haushalt</b> - Küche (Mahlzeiten · Rezepte · Einkauf · Vorrat) · Haushaltshilfe · Entsorgung · Dokumente · Inventar<br>
-<b>Menschen</b> - Gesundheit · Geburtstage<br>
+<b>Menschen</b> - Familienchat · Gesundheit · Geburtstage<br>
 <b>Finanzen</b> - Budget<br>
 <b>Einstellungen</b> - Familie · Erinnerungen · API-Tokens · Backup
 </summary>
@@ -111,6 +111,7 @@ Alle 20 Module, je in einer Zeile<br>
 | **Aufgaben** | Kanban-Board mit Fristen, Unteraufgaben, Wiederholungen, Kommentaren und einem Verlauf, wer was abgehakt hat. |
 | **Kalender** | Zwei-Wege-Sync mit Google und CalDAV, Outlook-Push, Kalender-Abos, Feiertage und Sichtbarkeit je Termin. |
 | **Belohnungen** | Punkte aus Aufgaben, ein elterlich freigegebener Katalog, ein nachvollziehbares Konto und Taschengeld je Kind. |
+| **Familienchat** | Gemeinsamer Familienraum, 1:1- und Gruppenchats mit Fotos, Antworten, Emoji-Reaktionen, Lesebestätigungen und Live-Updates. |
 | **Notizen &amp; Kontakte** | Markdown-Haftnotizen mit antippbaren Checklisten, dazu Kontakte mit CardDAV-Sync und vCard-Import/-Export. |
 | **Schichtplan** | Rotierende Schichten und feste Wochenpläne, als Ebene im Kalender eingeblendet. Standardmäßig aus. |
 | **Mahlzeiten** | Wochenplaner per Drag-and-drop mit Rezept-Seitenleiste und direktem Export in die Einkaufsliste. |

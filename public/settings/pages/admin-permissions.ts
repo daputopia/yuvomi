@@ -88,6 +88,7 @@ const MODULE_ACCENT = {
   waste: 'var(--module-waste)',
   rewards: 'var(--module-rewards)',
   health: 'var(--module-health)',
+  chat: 'var(--module-chat)',
 } as Record<string, string>;
 
 const WIDGET_LABEL_KEYS = {

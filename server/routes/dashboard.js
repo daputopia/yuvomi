@@ -8,6 +8,7 @@ import { createLogger } from '../logger.js';
 import express from 'express';
 import { validateRequest } from '../api/validate-request.ts';
 import * as db from '../db.js';
+import { getUnreadCountForUser } from '../services/chat-service.ts';
 import { liveVersions } from '../services/live-versions.ts';
 import { resolveCalendarSelection } from '../services/calendar-selection.js';
 import { emptyTasksOverview, tasksOverviewSlice } from '../services/tasks-slices.ts';
@@ -349,6 +350,10 @@ router.get('/', validateRequest(), (req, res) => {
   // Neueste Notizen (services/notes-slices.ts).
   if (allows('notes')) {
     Object.assign(result, notesOverviewSlice(d, rowsReader, overviewCtx, { categories: noteCategories }, runSlice));
+  }
+
+  if (allows('chat')) {
+    result.chatUnreadCount = runSlice('chat unread count', () => getUnreadCountForUser(d, userId), 0);
   }
 
   // Einkaufslisten mit offenen Artikeln und die Fassung der Kachel (#1818), aus

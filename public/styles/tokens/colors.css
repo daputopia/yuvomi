@@ -751,6 +751,7 @@
    * Dashboard-Widgets und Nav-Icons referenzieren sie einzeln. */
   --module-kitchen:   var(--_family-kitchen);
   --module-notes:     var(--_family-records);
+  --module-chat:      var(--_family-people);
   --module-contacts:  var(--_family-people);
   --module-birthdays: var(--_family-people);
   --module-budget:    var(--_family-money);
