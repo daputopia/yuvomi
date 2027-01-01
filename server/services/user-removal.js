@@ -72,6 +72,16 @@ import { revokePaymentTasksForUsers } from './payment-task-audience.js';
  * ist Teil des Datensatzes) und alles, was `created_by` heisst.
  */
 export const PRIVATE_USER_COLUMNS = new Set([
+  'chat_participants.user_id',
+  'chat_message_reactions.user_id',
+  'location_points.user_id',
+  'location_sharing_rules.viewer_user_id',
+  'location_sharing_rules.subject_user_id',
+  'location_place_state.user_id',
+  'location_place_events.user_id',
+  'location_ingest_tokens.user_id',
+  'photo_favorites.user_id',
+  'photo_reactions.user_id',
   'live_change_counters.user_id', // derived: the change numbers of the account (#2994)
   // Zugangsmaterial - endet mit dem Konto.
   'api_tokens.subject_user_id',
@@ -344,6 +354,9 @@ function deactivate(database, userId) {
     UPDATE invites SET revoked_at = ? WHERE created_by = ? AND accepted_at IS NULL AND revoked_at IS NULL
   `).run(now, userId);
   endPairingCodes(database, userId);
+  // Family release: a location ingest token lets a device report as this account.
+  // A deactivated account must not keep reporting, so its tokens are deleted.
+  database.prepare('DELETE FROM location_ingest_tokens WHERE user_id = ?').run(userId);
   database.prepare(`
     UPDATE users SET ${FEED_TOKEN_COLUMNS.map((column) => `${column} = NULL`).join(', ')} WHERE id = ?
   `).run(userId);

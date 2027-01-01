@@ -7,8 +7,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { tempDir } from './tmp-dir.js';
 
-const mediaDir = fs.mkdtempSync(path.join(os.tmpdir(), 'yuvomi-chat-test-'));
+const mediaDir = tempDir('yuvomi-chat-test-');
 process.env.SESSION_SECRET = process.env.SESSION_SECRET || 'test-secret';
 process.env.DB_PATH = ':memory:';
 process.env.CHAT_MEDIA_DIR = mediaDir;

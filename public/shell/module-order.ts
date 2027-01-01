@@ -161,7 +161,7 @@ const PLAN_MODULE_IDS: ReadonlySet<unknown> = new Set(['calendar', 'tasks', 'rew
 // of at most 5, so that the sidebar section carries a meaning instead of "not
 // Plan/Übersicht" (not Plan/Overview).
 const HOUSEHOLD_MODULE_IDS: ReadonlySet<unknown> = new Set(['kitchen', 'meals', 'recipes', 'shopping', 'housekeeping', 'waste', 'documents', 'inventory']);
-const PEOPLE_MODULE_IDS: ReadonlySet<unknown> = new Set(['contacts', 'birthdays', 'health', 'location', 'photos']);
+const PEOPLE_MODULE_IDS: ReadonlySet<unknown> = new Set(['contacts', 'birthdays', 'health', 'chat', 'location', 'photos']);
 const FINANCE_MODULE_IDS: ReadonlySet<unknown> = new Set(['budget']);
 const MOBILE_NAV_ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 

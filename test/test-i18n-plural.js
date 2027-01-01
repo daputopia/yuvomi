@@ -272,6 +272,12 @@ test('jede Pluralvariante hat einen zählenden Basisschlüssel in allen Locales'
 const PLURAL_EXCEPTIONS = {
   // --- kein Substantiv nach der Zahl -------------------------------------
   'contacts.selectCount': 'NO_NOUN',
+  // Family Chat: "Family Chat ({{count}} unread)" - Zahl in Klammern, der Satz traegt keinen Numerus.
+  'chat.navLabelUnread': 'PARENTHETICAL',
+  // Family Chat: Schluessel wird nirgends aufgerufen.
+  'chat.membersCount': 'DEAD_KEY',
+  // Photo Albums: "Upload complete ({{count}})." - Zahl in Klammern.
+  'photos.uploadedCount': 'PARENTHETICAL',
   'contacts.importSelectedStatus': 'NO_NOUN',
   'contacts.importDetailBirthday': 'NO_NOUN',
   'contacts.importDetailFailed': 'NO_NOUN',

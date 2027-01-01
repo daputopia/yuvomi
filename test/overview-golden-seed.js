@@ -704,4 +704,17 @@ function seedConditionSearch({ db, ids, shift, dates }) {
   for (let i = 1; i <= 51; i += 1) {
     pastEvent.run(`${GOLDEN_TOKEN} event past ${String(i).padStart(2, '0')}`, shift(dates.today, -300 - i), ids.admin);
   }
+
+  // Family release: the dashboard carries the chat unread count and the newest
+  // photos, so the seed gives both blocks data for at least one role.
+  let family = db.prepare("SELECT id FROM chat_conversations WHERE kind = 'family'").get();
+  if (!family) family = db.prepare("INSERT INTO chat_conversations (kind, title, created_by) VALUES ('family', 'Family', ?) RETURNING id").get(ids.admin);
+  const addParticipant = db.prepare('INSERT OR IGNORE INTO chat_participants (conversation_id, user_id) VALUES (?, ?)');
+  for (const u of db.prepare('SELECT id FROM users').all()) addParticipant.run(family.id, u.id);
+  db.prepare("INSERT INTO chat_messages (conversation_id, sender_id, body) VALUES (?, ?, 'golden chat message')").run(family.id, ids.admin);
+  const album = db.prepare("INSERT INTO photo_albums (name, created_by) VALUES ('golden album', ?) RETURNING id").get(ids.member);
+  db.prepare(
+    "INSERT INTO photo_items (album_id, uploader_id, media_type, mime_type, original_filename, storage_key, size_bytes, caption)"
+    + " VALUES (?, ?, 'image', 'image/png', 'golden.png', 'golden/golden.png', 128, 'golden photo')"
+  ).run(album.id, ids.member);
 }

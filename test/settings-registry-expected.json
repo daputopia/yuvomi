@@ -34,7 +34,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [],
@@ -130,7 +131,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [],
@@ -211,7 +213,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [],
@@ -922,7 +925,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [
@@ -1034,7 +1038,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [
@@ -1118,7 +1123,8 @@
       "disabled_modules": [
        "inventory",
        "schedule",
-       "waste"
+       "waste",
+       "location"
       ],
       "hidden_modules": [],
       "module_order": [
@@ -1185,7 +1191,8 @@
    "disabled_modules": [
     "inventory",
     "schedule",
-    "waste"
+    "waste",
+    "location"
    ],
    "hidden_modules": [],
    "module_order": [],
@@ -1267,7 +1274,8 @@
    "disabled_modules": [
     "inventory",
     "schedule",
-    "waste"
+    "waste",
+    "location"
    ],
    "hidden_modules": [],
    "module_order": [],

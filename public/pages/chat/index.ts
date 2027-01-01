@@ -8,10 +8,12 @@
  *               /utils/toast-show.ts, /utils/tactile.ts, /shared/timezone.ts, ./modals.ts
  */
 import { api } from '/api.js';
-import { t, formatDate, formatTime as formatClockTime } from '/i18n.js';
+import { t, formatTime as formatClockTime } from '/i18n.js';
+import { dateText } from '/utils/date-format.ts';
 import { isNavModuleReadOnly } from '/permissions.ts';
 import { setNavBadge } from '/utils/nav-badges.ts';
 import { showToast } from '/utils/toast-show.ts';
+import { reloadAfterSave } from '/utils/reload-after-save.ts';
 import { isImeComposing } from '/utils/tactile.ts';
 import { todayKey, zonedDateKey, zonedTimeKey } from '/shared/timezone.ts';
 import {
@@ -113,7 +115,7 @@ function formatTime(iso: string | null | undefined): string {
 function formatDayLabel(iso: string): string {
   const key = zonedDateKey(iso);
   if (!key) return '';
-  return key === todayKey() ? (t('common.today') || 'Today') : formatDate(key);
+  return key === todayKey() ? (t('common.today') || 'Today') : dateText(key);
 }
 
 function convDisplayTitle(conv: ChatConversation): string {
@@ -341,6 +343,7 @@ function buildMessageRow(
         btn.type = 'button';
         btn.title = att.file_name;
         const img = document.createElement('img');
+        img.loading = 'lazy';
         img.src = att.url;
         img.alt = att.file_name;
         img.loading = 'lazy';
@@ -556,7 +559,8 @@ function buildChatSkeleton(
   onNewChat: () => void,
   onBack: () => void,
 ): ChatDom {
-  const page = el('div', 'chat-page');
+  const page = el('div', 'chat-page app-page app-page--full');
+  page.dataset.composition = 'full';
   const shell = el('div', 'chat-shell');
   shell.dataset.mobilePane = 'list';
 
@@ -763,7 +767,7 @@ function createChatActions(s: ChatState, dom: ChatDom, isAlive: () => boolean): 
         s.pendingPhotos = [];
         s.emojiPopoverMode = null;
         if (res?.data && !s.messages.some((m) => m.id === res.data.id)) s.messages = [...s.messages, res.data];
-        await actions.refreshConversations({ silent: true });
+        await reloadAfterSave(() => actions.refreshConversations({ silent: true }));
         renderMessagesView(s, dom, actions, { scrollToBottom: true });
       } catch {
         showToast(t('chat.sendFailed'), 'danger');
@@ -781,7 +785,7 @@ function createChatActions(s: ChatState, dom: ChatDom, isAlive: () => boolean): 
         s.editingMessageId = null;
         if (res?.data) s.messages = s.messages.map((m) => (m.id === messageId ? res.data : m));
         renderMessagesView(s, dom, actions);
-        await actions.refreshConversations({ silent: true });
+        await reloadAfterSave(() => actions.refreshConversations({ silent: true }));
       } catch {
         showToast(t('chat.sendFailed'), 'danger');
       }
@@ -792,7 +796,7 @@ function createChatActions(s: ChatState, dom: ChatDom, isAlive: () => boolean): 
         if (!isAlive()) return;
         if (res?.data) s.messages = s.messages.map((m) => (m.id === messageId ? res.data : m));
         renderMessagesView(s, dom, actions);
-        await actions.refreshConversations({ silent: true });
+        await reloadAfterSave(() => actions.refreshConversations({ silent: true }));
       } catch {
         showToast(t('chat.sendFailed'), 'danger');
       }

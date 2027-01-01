@@ -1160,7 +1160,7 @@ test('R19: eine Sektion mit nur einem Eintrag hat keinen Namen in der Navigation
     return { side: names($('.nav-sidebar'), '.nav-section-label'), more: names(app, '.more-sheet__section-label') };
   }));
   const full = await people([]);
-  const lone = await people(['contacts', 'birthdays']);
+  const lone = await people(['contacts', 'birthdays', 'chat', 'location', 'photos']);
   for (const [where, all, one] of [['Seitenleiste', full.side, lone.side], ['Mehr-Blatt', full.more, lone.more]]) {
     assert.ok(all.includes('nav.sectionPeople'), `${where}: Kontakte, Geburtstage, Gesundheit stehen unter ihrem Namen (${all})`);
     assert.equal(one.includes('nav.sectionPeople'), false, `${where}: Gesundheit allein traegt keinen`);

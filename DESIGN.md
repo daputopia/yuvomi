@@ -1910,6 +1910,9 @@ Kernseite fuehrt es. Die Zuordnung aller Seiten (die `.js`-Namen sind der Schlue
 | `schedule.js` Schichtplan | Flaeche | `full` |
 | `budget.js` Budget | Flaeche | `reading` mit eigener Bahn; Statistik und Plan sind seine Reiter (`budget/stats.ts`, `budget/plans.ts`) |
 | `subscriptions.js` Abos | Flaeche | `full` |
+| `chat.js` Familienchat | Flaeche | `full`, eigene Liste und Verlauf nebeneinander, unter 768px je ein Bereich (Family-Release) |
+| `photos.js` Fotoalben | Flaeche | `full` (Family-Release) |
+| `location.js` Standort | Flaeche | `full` (Family-Release) |
 
 **Einstellungen (R10, 2026-09-27).** Drei Bereiche: Konto (fuer alle), Haushalt (Admin) und
 Module. Je Modul EIN Blatt wie Apples "Einstellungen > App": oben eine Statuszeile (Zustand

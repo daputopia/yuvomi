@@ -1,3 +1,4 @@
+import { clockText } from '/utils/date-format.ts';
 /**
  * Page: Family Location Sharing
  * Purpose: FamilyWall-style opt-in location map, Family Places with arrival/departure
@@ -297,7 +298,7 @@ function buildSharingTab(s: PageState): HTMLElement {
       return el('div', { className: 'location-row' }, [
         el('div', {}, [
           el('strong', { text: rule.displayName }),
-          rule.expiresAt ? el('div', { className: 'location-muted', text: 'Expires ' + new Date(rule.expiresAt).toLocaleTimeString() }) : null,
+          rule.expiresAt ? el('div', { className: 'location-muted', text: 'Expires ' + clockText(rule.expiresAt) }) : null,
         ]),
         modeSelect,
       ]);
@@ -500,7 +501,8 @@ export async function render(
   const currentUserId = Number(user?.id || 0);
   const isAdmin = user?.role === 'admin';
   const isChild = user?.family_role === 'child' && !isAdmin;
-  const root = el('div', { className: 'location-page' });
+  const root = el('div', { className: 'location-page app-page app-page--full' });
+  root.dataset.composition = 'full';
   container.replaceChildren(root);
 
   let lastReportedAt = 0;

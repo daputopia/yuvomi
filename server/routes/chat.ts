@@ -7,6 +7,7 @@
  *               server/services/push.js, server/authorize/index.ts
  */
 // @ts-expect-error express has no bundled type declarations
+import { validateRequest } from '../api/validate-request.ts';
 import express from 'express';
 import * as db from '../db.js';
 import { isAdminRequest } from '../middleware/require-admin.js';
@@ -122,7 +123,7 @@ function notifyRecipientsByPush(
 }
 
 // GET /api/v1/chat/events — Server-Sent Events live stream
-router.get('/events', (req: any, res: any) => {
+router.get('/events', validateRequest(), (req: any, res: any) => {
   const uid = actorId(req);
   res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
@@ -133,24 +134,24 @@ router.get('/events', (req: any, res: any) => {
 });
 
 // GET /api/v1/chat/members
-router.get('/members', (_req: any, res: any) => {
+router.get('/members', validateRequest(), (_req: any, res: any) => {
   res.json({ data: listHouseholdChatMembers(db.get()) });
 });
 
 // GET /api/v1/chat/unread-count
-router.get('/unread-count', (req: any, res: any) => {
+router.get('/unread-count', validateRequest(), (req: any, res: any) => {
   const unread_count = getUnreadCountForUser(db.get(), actorId(req));
   res.json({ data: { unread_count } });
 });
 
 // GET /api/v1/chat/conversations
-router.get('/conversations', (req: any, res: any) => {
+router.get('/conversations', validateRequest(), (req: any, res: any) => {
   const data = listConversationsForUser(db.get(), actorId(req));
   res.json({ data });
 });
 
 // POST /api/v1/chat/conversations/direct
-router.post('/conversations/direct', (req: any, res: any) => {
+router.post('/conversations/direct', validateRequest(), (req: any, res: any) => {
   try {
     const conv = createOrGetDirectConversation(db.get(), actorId(req), Number(req.body?.user_id));
     if (conv) {
@@ -167,7 +168,7 @@ router.post('/conversations/direct', (req: any, res: any) => {
 });
 
 // POST /api/v1/chat/conversations/group
-router.post('/conversations/group', (req: any, res: any) => {
+router.post('/conversations/group', validateRequest(), (req: any, res: any) => {
   try {
     const conv = createGroupConversation(
       db.get(),
@@ -189,7 +190,7 @@ router.post('/conversations/group', (req: any, res: any) => {
 });
 
 // PATCH /api/v1/chat/conversations/:id
-router.patch('/conversations/:id', (req: any, res: any) => {
+router.patch('/conversations/:id', validateRequest(), (req: any, res: any) => {
   const convId = parsePositiveInt(req.params.id);
   if (!convId) return res.status(400).json({ error: 'Invalid conversation id', reason: 'invalid_id' });
   try {
@@ -218,7 +219,7 @@ router.patch('/conversations/:id', (req: any, res: any) => {
 });
 
 // GET /api/v1/chat/conversations/:id/messages
-router.get('/conversations/:id/messages', (req: any, res: any) => {
+router.get('/conversations/:id/messages', validateRequest(), (req: any, res: any) => {
   const convId = parsePositiveInt(req.params.id);
   if (!convId) return res.status(400).json({ error: 'Invalid conversation id', reason: 'invalid_id' });
   try {
@@ -237,7 +238,7 @@ router.get('/conversations/:id/messages', (req: any, res: any) => {
 });
 
 // POST /api/v1/chat/conversations/:id/messages
-router.post('/conversations/:id/messages', (req: any, res: any) => {
+router.post('/conversations/:id/messages', validateRequest(), (req: any, res: any) => {
   const convId = parsePositiveInt(req.params.id);
   if (!convId) return res.status(400).json({ error: 'Invalid conversation id', reason: 'invalid_id' });
   try {
@@ -275,7 +276,7 @@ router.post('/conversations/:id/messages', (req: any, res: any) => {
 });
 
 // POST /api/v1/chat/conversations/:id/read
-router.post('/conversations/:id/read', (req: any, res: any) => {
+router.post('/conversations/:id/read', validateRequest(), (req: any, res: any) => {
   const convId = parsePositiveInt(req.params.id);
   if (!convId) return res.status(400).json({ error: 'Invalid conversation id', reason: 'invalid_id' });
   try {
@@ -299,7 +300,7 @@ router.post('/conversations/:id/read', (req: any, res: any) => {
 });
 
 // PATCH /api/v1/chat/messages/:id
-router.patch('/messages/:id', (req: any, res: any) => {
+router.patch('/messages/:id', validateRequest(), (req: any, res: any) => {
   const messageId = parsePositiveInt(req.params.id);
   if (!messageId) return res.status(400).json({ error: 'Invalid message id', reason: 'invalid_id' });
   try {
@@ -315,7 +316,7 @@ router.patch('/messages/:id', (req: any, res: any) => {
 });
 
 // DELETE /api/v1/chat/messages/:id
-router.delete('/messages/:id', (req: any, res: any) => {
+router.delete('/messages/:id', validateRequest(), (req: any, res: any) => {
   const messageId = parsePositiveInt(req.params.id);
   if (!messageId) return res.status(400).json({ error: 'Invalid message id', reason: 'invalid_id' });
   try {
@@ -331,7 +332,7 @@ router.delete('/messages/:id', (req: any, res: any) => {
 });
 
 // POST /api/v1/chat/messages/:id/reactions
-router.post('/messages/:id/reactions', (req: any, res: any) => {
+router.post('/messages/:id/reactions', validateRequest(), (req: any, res: any) => {
   const messageId = parsePositiveInt(req.params.id);
   if (!messageId) return res.status(400).json({ error: 'Invalid message id', reason: 'invalid_id' });
   try {
@@ -354,7 +355,7 @@ router.post('/messages/:id/reactions', (req: any, res: any) => {
 });
 
 // GET /api/v1/chat/attachments/:id
-router.get('/attachments/:id', (req: any, res: any) => {
+router.get('/attachments/:id', validateRequest(), (req: any, res: any) => {
   const attId = parsePositiveInt(req.params.id);
   if (!attId) return res.status(400).json({ error: 'Invalid attachment id', reason: 'invalid_id' });
   try {

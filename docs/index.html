@@ -1792,6 +1792,9 @@
       m_contacts_t:'Contacts', m_contacts_d:'A shared contact directory that can bring in your contacts over CardDAV, with vCard import and export.',
       m_cal_t:'Calendar', m_cal_d:'Two-way sync with Google and CalDAV, one-way push to Outlook.com via Microsoft Graph, public ICS subscriptions, recurring events, holiday overlays and per-event visibility.',
       m_shop_t:'Shopping', m_shop_d:'Collaborative lists grouped by aisle and ordered to match your shop, with swipe gestures and an import from the meal plan.',
+      m_chat_t:'Family Chat', m_chat_d:'Shared family room, 1:1 and small-group chats with photos, replies, emoji reactions, read receipts and live updates.',
+      m_photos_t:'Photo Albums', m_photos_d:'Shared family albums with photos and short videos, captions, comments, hearts, favourites and a Family Wall dashboard card.',
+      m_location_t:'Location', m_location_d:'Opt-in family map with saved places, arrival and departure alerts, and background updates from OwnTracks. Off by default.',
       m_bday_t:'Birthdays', m_bday_d:'Birthday tracker with optional name days, automatic annual calendar events, age display and custom reminders.',
       m_house_t:'Housekeeping', m_house_d:'Manage household staff: schedules, check-in/out, daily or hourly billing, chores and supplies.',
       m_inv_t:'Inventory', m_inv_d:'What you own: brand, model, serial number, storage location, purchase price, warranty and condition, with linked receipts and bookings. Off by default; households turn it on.',
@@ -1932,6 +1935,9 @@
       m_contacts_t:'Kontakte', m_contacts_d:'Ein gemeinsames Kontaktverzeichnis, das eure Kontakte per CardDAV hereinholen kann, mit vCard-Import und -Export.',
       m_cal_t:'Kalender', m_cal_d:'Sync in beide Richtungen mit Google und CalDAV, einseitiger Push nach Outlook.com via Microsoft Graph, öffentliche ICS-Abos, wiederkehrende Termine, Feiertags-Overlays und Sichtbarkeit pro Termin.',
       m_shop_t:'Einkauf', m_shop_d:'Gemeinsame Listen nach Gang gruppiert und passend zum eigenen Laden sortiert, mit Wischgesten und einem Import aus dem Essensplan.',
+      m_chat_t:'Familienchat', m_chat_d:'Gemeinsamer Familienraum, Einzel- und kleine Gruppenchats mit Fotos, Antworten, Emoji-Reaktionen, Lesebestätigungen und Live-Aktualisierung.',
+      m_photos_t:'Fotoalben', m_photos_d:'Gemeinsame Familienalben mit Fotos und kurzen Videos, Bildunterschriften, Kommentaren, Herzen, Favoriten und einer Karte auf der Familienwand.',
+      m_location_t:'Standort', m_location_d:'Familienkarte nur mit Zustimmung, mit gespeicherten Orten, Ankunfts- und Abfahrtsmeldungen und Updates im Hintergrund über OwnTracks. Anfangs aus.',
       m_bday_t:'Geburtstage', m_bday_d:'Geburtstags-Tracker mit optionalen Namenstagen, automatischen jährlichen Kalendereinträgen, Altersanzeige und Erinnerungen.',
       m_house_t:'Haushaltshilfe', m_house_d:'Haushaltspersonal verwalten: Pläne, Ein-/Ausstempeln, Tages- oder Stundenabrechnung, Hausarbeiten und Bedarf.',
       m_inv_t:'Inventar', m_inv_d:'Was ihr besitzt: Marke, Modell, Seriennummer, Lagerort, Kaufpreis, Garantie und Zustand, mit verknüpften Belegen und Buchungen. Standardmäßig aus; Haushalte schalten es ein.',
@@ -2502,10 +2508,19 @@
           </div>
             <div class="mod-list">
             <div class="mod-card" style="--m: var(--m-contacts)">
+              <h4><span class="mod-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-t="m_chat_t">Family Chat</span></h4><p data-t="m_chat_d">Shared family room, 1:1 and small-group chats with photos, replies, emoji reactions, read receipts and live updates.</p>
+            </div>
+            <div class="mod-card" style="--m: var(--m-contacts)">
               <h4><span class="mod-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8" r="2"/><path d="M15 13a3 3 0 1 0-6 0"/></svg></span><span data-t="m_contacts_t">Contacts</span></h4><p data-t="m_contacts_d">A shared contact directory that can bring in your contacts over CardDAV, with vCard import and export.</p>
             </div>
             <div class="mod-card" style="--m: var(--m-birthdays)">
+              <h4><span class="mod-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-t="m_photos_t">Photo Albums</span></h4><p data-t="m_photos_d">Shared family albums with photos and short videos, captions, comments, hearts, favourites and a Family Wall dashboard card.</p>
+            </div>
+            <div class="mod-card" style="--m: var(--m-birthdays)">
               <h4><span class="mod-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3M12 8v3M17 8v3M7 4h.01M12 3h.01M17 4h.01"/></svg></span><span data-t="m_bday_t">Birthdays</span></h4><p data-t="m_bday_d">Birthday tracker with optional name days, automatic annual calendar events, age display and custom reminders.</p>
+            </div>
+            <div class="mod-card" style="--m: var(--m-contacts)">
+              <h4><span class="mod-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-t="m_location_t">Location</span></h4><p data-t="m_location_d">Opt-in family map with saved places, arrival and departure alerts, and background updates from OwnTracks. Off by default.</p>
             </div>
             </div>
           </div>

@@ -5,9 +5,10 @@
  *          recent history, purge, and per-member background ingest tokens.
  */
 // @ts-expect-error express 5 ships no type declarations (TS7016)
+import { validateRequest } from '../api/validate-request.ts';
 import express from 'express';
 import * as db from '../db.js';
-import { isAdminRequest, refuseAdmin } from '../middleware/require-admin.js';
+import { isAdminRequest, refuseAdmin, requireAdmin } from '../middleware/require-admin.js';
 import {
   LOCATION_ERROR_TEXT,
   LocationError,
@@ -50,7 +51,7 @@ function isChildUser(database: LocationDb, userId: number): boolean {
   return row?.family_role === 'child';
 }
 
-router.get('/members', (req: any, res: any, next: any) => {
+router.get('/members', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const viewerId = getUserId(req);
@@ -63,7 +64,7 @@ router.get('/members', (req: any, res: any, next: any) => {
   }
 });
 
-router.post('/report', async (req: any, res: any, next: any) => {
+router.post('/report', validateRequest(), async (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const userId = getUserId(req);
@@ -91,7 +92,7 @@ router.post('/report', async (req: any, res: any, next: any) => {
   }
 });
 
-router.get('/sharing', (req: any, res: any, next: any) => {
+router.get('/sharing', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const actorId = getUserId(req);
@@ -112,7 +113,7 @@ router.get('/sharing', (req: any, res: any, next: any) => {
   }
 });
 
-router.put('/sharing', (req: any, res: any, next: any) => {
+router.put('/sharing', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const actorId = getUserId(req);
@@ -139,7 +140,7 @@ router.put('/sharing', (req: any, res: any, next: any) => {
   }
 });
 
-router.get('/places', (_req: any, res: any, next: any) => {
+router.get('/places', validateRequest(), (_req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     return res.json({ places: listPlaces(database) });
@@ -148,7 +149,7 @@ router.get('/places', (_req: any, res: any, next: any) => {
   }
 });
 
-router.post('/places', (req: any, res: any, next: any) => {
+router.post('/places', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const userId = getUserId(req);
@@ -162,7 +163,7 @@ router.post('/places', (req: any, res: any, next: any) => {
   }
 });
 
-router.put('/places/:id', (req: any, res: any, next: any) => {
+router.put('/places/:id', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const userId = getUserId(req);
@@ -178,7 +179,7 @@ router.put('/places/:id', (req: any, res: any, next: any) => {
   }
 });
 
-router.delete('/places/:id', (req: any, res: any, next: any) => {
+router.delete('/places/:id', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const userId = getUserId(req);
@@ -194,7 +195,7 @@ router.delete('/places/:id', (req: any, res: any, next: any) => {
   }
 });
 
-router.get('/history', (req: any, res: any, next: any) => {
+router.get('/history', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const viewerUserId = getUserId(req);
@@ -209,7 +210,7 @@ router.get('/history', (req: any, res: any, next: any) => {
   }
 });
 
-router.get('/events', (req: any, res: any, next: any) => {
+router.get('/events', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const viewerUserId = getUserId(req);
@@ -221,7 +222,7 @@ router.get('/events', (req: any, res: any, next: any) => {
   }
 });
 
-router.post('/purge', (req: any, res: any, next: any) => {
+router.post('/purge', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const actorUserId = getUserId(req);
@@ -239,7 +240,7 @@ router.post('/purge', (req: any, res: any, next: any) => {
   }
 });
 
-router.get('/tokens', (req: any, res: any, next: any) => {
+router.get('/tokens', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const actorId = getUserId(req);
@@ -253,7 +254,7 @@ router.get('/tokens', (req: any, res: any, next: any) => {
   }
 });
 
-router.post('/tokens', (req: any, res: any, next: any) => {
+router.post('/tokens', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const actorId = getUserId(req);
@@ -275,7 +276,7 @@ router.post('/tokens', (req: any, res: any, next: any) => {
   }
 });
 
-router.delete('/tokens/:id', (req: any, res: any, next: any) => {
+router.delete('/tokens/:id', validateRequest(), (req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     const actorId = getUserId(req);
@@ -289,7 +290,7 @@ router.delete('/tokens/:id', (req: any, res: any, next: any) => {
   }
 });
 
-router.get('/config', (_req: any, res: any, next: any) => {
+router.get('/config', validateRequest(), (_req: any, res: any, next: any) => {
   try {
     const database = db.get() as LocationDb;
     return res.json(getLocationConfig(database));
@@ -298,9 +299,8 @@ router.get('/config', (_req: any, res: any, next: any) => {
   }
 });
 
-router.put('/config', (req: any, res: any, next: any) => {
+router.put('/config', validateRequest(), requireAdmin, (req: any, res: any, next: any) => {
   try {
-    if (!isAdminRequest(req)) return refuseAdmin(req, res);
     const database = db.get() as LocationDb;
     const body = (req.body || {}) as Record<string, unknown>;
     const updated = updateLocationConfig(database, {

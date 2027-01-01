@@ -4,10 +4,12 @@
 
 import { html, nothing } from 'lit-html';
 import { t } from '/i18n.js';
-import { draw } from '/utils/lit-draw.ts';
+import { draw, foreign } from '/utils/lit-draw.ts';
+import { REQUIRED_MARK } from '/utils/html.ts';
 import { safeUrl } from '/utils/safe-url.ts';
 import { lendPageStyle } from '/utils/component-style.ts';
 import { showToast } from '/utils/toast-show.ts';
+import { confirmModal } from '/components/modal/dialog.ts';
 import {
   createAlbum,
   deleteAlbum,
@@ -165,10 +167,10 @@ function renderModalsView(state: PageState, h: PageHandlers) {
     const m = state.albumModal;
     return html`
       <div class="photos-modal-backdrop" @click=${(e: Event) => { if (e.target === e.currentTarget) h.closeAlbumModal(); }}>
-        <form class="photos-modal" @submit=${h.onSubmitAlbumModal}>
+        <form class="photos-modal" novalidate @submit=${h.onSubmitAlbumModal}>
           <h2 class="photos-modal__title">${m.mode === 'create' ? t('photos.newAlbum') : t('photos.renameAlbum')}</h2>
           <div class="photos-modal__field">
-            <label for="photos-album-name">${t('photos.albumName')}</label>
+            <label for="photos-album-name">${t('photos.albumName')}${foreign(REQUIRED_MARK)}</label>
             <input id="photos-album-name" name="name" type="text" required maxlength="120" .value=${m.album?.name || ''} />
           </div>
           <div class="photos-modal__field">
@@ -190,7 +192,7 @@ function renderModalsView(state: PageState, h: PageHandlers) {
         <div class="photos-modal">
           <h2 class="photos-modal__title">${t('photos.storageTitle')}</h2>
           <div>
-            <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:0.35rem;">
+            <div class="photos-storage-summary">
               <span>${formatBytes(s.used_bytes)} / ${formatBytes(s.limit_bytes)}</span>
               <strong>${s.percent_used}%</strong>
             </div>
@@ -202,10 +204,10 @@ function renderModalsView(state: PageState, h: PageHandlers) {
           </table>
           ${!s.env_locked
             ? html`
-                <form class="photos-modal__field" @submit=${h.onSaveStorageLimit}>
+                <form class="photos-modal__field" novalidate @submit=${h.onSaveStorageLimit}>
                   <label for="photos-limit-mb">${t('photos.storageLimitMb')}</label>
-                  <div style="display:flex;gap:0.5rem;">
-                    <input id="photos-limit-mb" name="limit_mb" type="number" min="50" max="1048576" .value=${String(s.limit_mb)} style="flex:1;" />
+                  <div class="photos-storage-limit-row">
+                    <input id="photos-limit-mb" name="limit_mb" type="number" min="50" max="1048576" .value=${String(s.limit_mb)}  />
                     <button type="submit" class="btn btn-primary">${t('common.save')}</button>
                   </div>
                 </form>
@@ -246,9 +248,9 @@ function renderPageMarkup(state: PageState, h: PageHandlers) {
               `
             : state.view.kind === 'album'
               ? html`
-                  <label class="btn btn-primary" style="cursor:pointer;">
+                  <label class="btn btn-primary photos-upload-label">
                     + ${t('photos.uploadMedia')}
-                    <input type="file" accept="image/*,video/*" multiple style="display:none;" @change=${h.onFilesSelected} />
+                    <input type="file" accept="image/*,video/*" multiple class="photos-file-input" @change=${h.onFilesSelected} />
                   </label>
                 `
               : nothing}
@@ -257,7 +259,7 @@ function renderPageMarkup(state: PageState, h: PageHandlers) {
       ${state.uploading
         ? html`
             <div class="photos-upload-bar">
-              <div style="font-size:0.84rem;">${t('photos.uploading')} ${state.uploading.done + 1} / ${state.uploading.total}: ${state.uploading.filename}</div>
+              <div class="photos-upload-status">${t('photos.uploading')} ${state.uploading.done + 1} / ${state.uploading.total}: ${state.uploading.filename}</div>
               <div class="photos-upload-bar__track"><div class="photos-upload-bar__fill" style="width:${Math.round(((state.uploading.done + 0.5) / state.uploading.total) * 100)}%;"></div></div>
             </div>
           `
@@ -295,7 +297,7 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
         state.items = res.data || [];
         state.activeAlbum = res.meta?.album ?? state.albums.find((a) => a.id === next.albumId) ?? null;
       }
-    } catch (err) { showToast((err as Error).message || t('photos.errorLoad'), 'danger'); }
+    } catch (err) { showToast(t('photos.errorLoad'), 'danger'); }
     finally { if (!signal?.aborted) { state.loading = false; redraw(); } }
   }
 
@@ -324,10 +326,10 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
         if (signal?.aborted) break;
         state.uploading = { done: uploaded, total: files.length, filename: file.name }; redraw();
         try { await uploadPhotoFile(albumId, file); uploaded += 1; }
-        catch (err) { showToast(`${file.name}: ${(err as Error).message || t('photos.errorUpload')}`, 'danger'); }
+        catch (err) { showToast(`${file.name}: ${t('photos.errorUpload')}`, 'danger'); }
       }
       state.uploading = null;
-      if (uploaded > 0) showToast(t('photos.uploadedCount').replace('{count}', String(uploaded)), 'success');
+      if (uploaded > 0) showToast(t('photos.uploadedCount', { count: uploaded }), 'success');
       await refreshAlbums();
       await openView({ kind: 'album', albumId });
     },
@@ -347,17 +349,17 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
           if (state.view.kind === 'album' && state.view.albumId === modal.album.id) await openView({ kind: 'album', albumId: modal.album.id });
           else redraw();
         }
-      } catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      } catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onDeleteAlbum: async (album, e) => {
       e?.stopPropagation();
-      if (!window.confirm(t('photos.confirmDeleteAlbum').replace('{name}', album.name))) return;
+      if (!await confirmModal(t('photos.confirmDeleteAlbum', { name: album.name }), { danger: true, confirmLabel: t('common.delete'), detail: t('photos.deleteAlbumDetail') })) return;
       try { await deleteAlbum(album.id); showToast(t('photos.albumDeleted'), 'success'); await openView({ kind: 'albums' }); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     openStorageUsage: async () => {
       try { state.storageModal = (await getStorageReport()).data; redraw(); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSaveStorageLimit: async (e) => {
       e.preventDefault();
@@ -366,7 +368,7 @@ export async function render(container: HTMLElement, { signal }: { user: unknown
       try {
         await updateStorageLimit(raw); showToast(t('photos.storageLimitSaved'), 'success');
         state.storageModal = (await getStorageReport()).data; await refreshAlbums(); redraw();
-      } catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      } catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
   };
 

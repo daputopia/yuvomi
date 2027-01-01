@@ -158,6 +158,15 @@ test('keine RESTRICT- oder NO-ACTION-Spalte ist privat', () => {
  * (#3745). Kept as a list of names, one decision per line.
  */
 const SHARED_USER_COLUMNS = new Set([
+  'chat_conversations.created_by',
+  'chat_messages.deleted_by',
+  'chat_messages.sender_id',
+  'location_sharing_rules.updated_by',
+  'location_places.created_by',
+  'location_ingest_tokens.created_by',
+  'photo_albums.created_by',
+  'photo_items.uploader_id',
+  'photo_comments.user_id',
   'api_tokens.created_by',
   'birthdays.created_by',
   'budget_accounts.created_by',
@@ -473,6 +482,8 @@ const SECRET_COLUMNS = {
   'users.schedule_feed_token': 'ended: auf NULL gesetzt',
   'users.waste_feed_token': 'ended: auf NULL gesetzt',
   'users.meal_feed_token': 'ended: auf NULL gesetzt',
+  'location_ingest_tokens.token_hash': 'ended: geloescht, ein deaktiviertes Konto meldet keinen Standort mehr',
+  'location_ingest_tokens.token_prefix': 'ended: geloescht zusammen mit dem Token-Hash derselben Zeile',
   'api_tokens.token_hash': 'ended: revoked_at fuer Subjekt UND Aussteller',
   'api_tokens.token_prefix': 'no-secret: Anzeigehilfe zum Token darueber',
   'password_resets.token_hash': 'ended: geloescht',

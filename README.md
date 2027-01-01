@@ -26,7 +26,7 @@
     <a href="README.de.md" hreflang="de">Auf&nbsp;Deutsch</a>
   </p>
 
-  <p><b>20</b>&nbsp;modules&nbsp;&nbsp;·&nbsp; <b>28</b>&nbsp;languages&nbsp;&nbsp;·&nbsp; <b>0</b>&nbsp;trackers&nbsp;&nbsp;·&nbsp; <b>1</b>&nbsp;SQLite&nbsp;file&nbsp;&nbsp;·&nbsp; <b>256&nbsp;MB</b>&nbsp;RAM&nbsp;minimum</p>
+  <p><b>23</b>&nbsp;modules&nbsp;&nbsp;·&nbsp; <b>28</b>&nbsp;languages&nbsp;&nbsp;·&nbsp; <b>0</b>&nbsp;trackers&nbsp;&nbsp;·&nbsp; <b>1</b>&nbsp;SQLite&nbsp;file&nbsp;&nbsp;·&nbsp; <b>256&nbsp;MB</b>&nbsp;RAM&nbsp;minimum</p>
 
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-dark-mobile.webp" width="200">
@@ -90,17 +90,17 @@ the app offers it, or on iPhone and iPad choose Share, then Add to Home Screen.
 
 [More on yuvomi.cloud](https://yuvomi.cloud/#family)
 
-## The twenty modules
+## The twenty-three modules
 
 Switch off what your household doesn't need, and it disappears from everyone's menu. Inventory,
 Waste collection and Schedule start switched off.
 
 <details>
 <summary>
-All 20 modules, one line each<br>
+All 23 modules, one line each<br>
 <b>Plan</b> - Tasks · Calendar · Rewards · Notes &amp; Contacts · Schedule<br>
 <b>Household</b> - Kitchen (Meals · Recipes · Shopping · Pantry) · Housekeeping · Waste collection · Documents · Inventory<br>
-<b>People</b> - Family Chat · Health · Birthdays<br>
+<b>People</b> - Health · Family Chat · Photo Albums · Birthdays · Location<br>
 <b>Finance</b> - Budget<br>
 <b>Settings</b> - Family · Reminders · API Tokens · Backup
 </summary>

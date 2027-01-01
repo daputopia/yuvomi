@@ -1,3 +1,4 @@
+@layer pages {
 /* Family Location Sharing page styles */
 .location-page {
   display: flex;
@@ -16,13 +17,13 @@
 
 .location-header__titles h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--text-2xl);
 }
 
 .location-header__subtitle {
   margin: 0.2rem 0 0;
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
 }
 
 .location-tabs {
@@ -79,7 +80,7 @@
   border-radius: var(--radius-full);
   color: #fff;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   border: 2px solid #fff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
@@ -117,7 +118,7 @@
   border-radius: var(--radius-full);
   color: #fff;
   font-weight: 700;
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -128,7 +129,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-full);
   background: var(--color-surface-2);
@@ -137,7 +138,7 @@
 
 .location-muted {
   color: var(--color-text-secondary);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .location-form {
@@ -154,7 +155,7 @@
 }
 
 .location-field label {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -187,13 +188,14 @@
 
 .location-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   padding: 0.6rem 0.75rem;
   border-radius: var(--radius-sm, 0.375rem);
   background: var(--color-surface-2);
   overflow-x: auto;
   white-space: pre-wrap;
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .location-notice {
@@ -201,11 +203,12 @@
   border-radius: var(--radius-md, 0.5rem);
   border: 1px solid var(--color-border, #cbd5e1);
   background: var(--color-surface-2);
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
 }
 
 .location-btn-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
 }

@@ -958,6 +958,21 @@
     ],
     "pinnedNotesCount": 13,
     "notesTotal": 15,
+    "chatUnreadCount": 1,
+    "recentPhotos": [
+      {
+        "id": 1,
+        "album_id": 1,
+        "album_name": "golden album",
+        "uploader_id": 2,
+        "uploader_name": "member",
+        "media_type": "image",
+        "original_filename": "golden.png",
+        "caption": "golden photo",
+        "created_at": "2026-03-09T09:30:01Z",
+        "thumb_url": "/api/v1/photos/1/thumb"
+      }
+    ],
     "shoppingLists": [
       {
         "id": 5,

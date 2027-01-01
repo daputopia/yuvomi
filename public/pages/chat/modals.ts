@@ -1,3 +1,4 @@
+import { initials } from '/utils/initials.ts';
 import { api } from '/api.js';
 import { t } from '/i18n.js';
 import { showToast } from '/utils/toast-show.ts';
@@ -27,13 +28,6 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-function initials(name: string | null | undefined): string {
-  const cleaned = String(name || '?').trim();
-  if (!cleaned) return '?';
-  const parts = cleaned.split(/\s+/);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return cleaned.slice(0, 2).toUpperCase();
-}
 
 export function createAvatar(
   name: string | null | undefined,
@@ -45,6 +39,7 @@ export function createAvatar(
   if (color) wrap.style.background = color;
   if (avatarUrl) {
     const img = document.createElement('img');
+    img.loading = 'lazy';
     img.src = avatarUrl;
     img.alt = name || '';
     img.loading = 'lazy';

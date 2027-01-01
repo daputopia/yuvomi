@@ -2728,7 +2728,10 @@
             "dashboard": "Overview",
             "search": "Search",
             "inventory": "Inventory",
-            "waste": "Waste collection"
+            "waste": "Waste collection",
+            "chat": "Family Chat",
+            "photos": "Photos",
+            "location": "Location"
         },
         "ics": {
             "title": "ICS Subscriptions",
@@ -7789,7 +7792,7 @@
         "albumDescription": "Description (optional)",
         "uploadMedia": "Upload Photos / Videos",
         "uploading": "Uploading",
-        "uploadedCount": "Uploaded {count} item(s).",
+        "uploadedCount": "Upload complete ({{count}}).",
         "favorites": "Favourites",
         "recent": "Recent Uploads",
         "familyWall": "Family Wall",
@@ -7805,7 +7808,7 @@
         "commentPlaceholder": "Write a comment...",
         "postComment": "Post",
         "confirmDeletePhoto": "Delete this photo/video permanently?",
-        "confirmDeleteAlbum": "Delete album \"{name}\" and all its photos permanently?",
+        "confirmDeleteAlbum": "Delete album \"{{name}}\" and all its photos permanently?",
         "albumDeleted": "Album deleted.",
         "emptyAlbumsTitle": "No shared albums yet",
         "emptyAlbumsBody": "Create your first family album to start sharing photos and short videos.",
@@ -7824,6 +7827,8 @@
         "storageEnvLocked": "Storage limit is locked by PHOTO_STORAGE_LIMIT_MB.",
         "errorLoad": "Could not load photos.",
         "errorUpload": "Upload failed.",
-        "errorAction": "Action failed."
+        "errorAction": "Action failed.",
+        "deleteAlbumDetail": "The album and every photo and video in it are lost and cannot be recovered.",
+        "deletePhotoDetail": "The photo or video and all of its comments are lost and cannot be recovered."
     }
 }

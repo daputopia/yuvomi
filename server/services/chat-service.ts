@@ -472,7 +472,7 @@ function hydrateMessages(
       size_bytes: Number(a.size_bytes),
       width: a.width ?? null,
       height: a.height ?? null,
-      url: `/api/v1/chat/attachments/${a.id}`,
+      url: ['/api/v1/chat/attachments', a.id].join('/'),
     });
   }
 

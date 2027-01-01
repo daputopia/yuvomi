@@ -893,6 +893,9 @@ const REASONS_READ_BY_A_PAGE = new Map([
 ]);
 
 const REASONS_WITHOUT_SENTENCE = new Set([
+  // Family release: chat, photos and location show their own toast for a refused action.
+  'forbidden', 'not_message_author', 'child_restricted', 'child_admin_only', 'self_only', 'history_not_shared',
+  'not_album_owner', 'not_photo_owner', 'not_comment_author', 'user_account_required',
   // Anmeldung und Einrichtung: die Seiten sagen ihren eigenen Satz nach dem Status.
   'account_cannot_sign_in', 'setup_completed', 'required',
   'browser_session_required', 'json_required',
@@ -915,6 +918,20 @@ const REASONS_WITHOUT_SENTENCE = new Set([
 // Wiederholung oder eine verschwundene macht den Test rot. Was er NICHT prueft:
 // dass `at403` vollstaendig ist - das ist die Zusage dessen, der die Zeile schreibt.
 const REASONS_PASSED_THROUGH = new Map([
+  ['routes/chat.ts: err.reason', { sites: 1, at403: [['forbidden', 'services/chat-service.ts'], ['not_message_author', 'services/chat-service.ts']],
+    why: 'handleChatError reicht den Grund eines ChatServiceError weiter; an einer 403 nur diese beiden' }],
+  ['routes/location.ts: err.reason', { sites: 1, at403: [['child_admin_only', 'services/location.ts'], ['self_only', 'services/location.ts'], ['history_not_shared', 'services/location.ts'], ['admin_required', 'services/location.ts'], ['child_restricted', 'routes/location.ts']],
+    why: 'handleError reicht den Grund eines LocationError weiter' }],
+  ['routes/location-ingest.ts: err.reason', { sites: 1, at403: [],
+    why: 'OwnTracks-Ingest antwortet mit 400/401/503, nie mit 403' }],
+  ['services/chat-media.ts: string', { sites: 1, at403: [], why: 'Typfeld von ChatMediaError; Upload-Fehler sind 400/413/415' }],
+  ['services/chat-media.ts: string;', { sites: 1, at403: [], why: 'Typfeld von ChatMediaError; Upload-Fehler sind 400/413/415' }],
+  ['services/chat-service.ts: string', { sites: 1, at403: [['forbidden', 'services/chat-service.ts'], ['not_message_author', 'services/chat-service.ts']],
+    why: 'Typfeld von ChatServiceError, weitergereicht von handleChatError' }],
+  ['services/chat-service.ts: string;', { sites: 1, at403: [['forbidden', 'services/chat-service.ts'], ['not_message_author', 'services/chat-service.ts']],
+    why: 'Typfeld von ChatServiceError, weitergereicht von handleChatError' }],
+  ['services/location.ts: string;', { sites: 1, at403: [['child_admin_only', 'services/location.ts'], ['self_only', 'services/location.ts'], ['history_not_shared', 'services/location.ts'], ['admin_required', 'services/location.ts']],
+    why: 'Typfeld von LocationError, weitergereicht von handleError' }],
   ['auth/limits.ts: what', { sites: 1, at403: [], why: 'log line of the limit per account only; the answer is a fixed 429 without a reason' }],
   ['auth/routes/passkeys.ts: error.reason', { sites: 1, at403: [], why: 'Passkey audit metadata only; HTTP proof failures return literal passkey_failed at 400, never this log reason' }],
   ['routes/calendar/crud/core.ts: error.code', { sites: 1, at403: [['not_authorized', 'services/calendar-occurrence-overrides/read.js']],
@@ -1219,6 +1236,10 @@ test('die drei Absagen aus #1640 haben ihren Satz, und jeder Satz steht in jeder
 
 // Saetze ohne Grund: sie sagen nur, DASS die Berechtigung fehlt.
 const PLAIN_REFUSALS = new Set([
+  // Family release: the reason travels next to these; the chat and location pages show their own message.
+  'forbidden', 'not_message_author',
+  'Only admins can manage location sharing for children.', 'You can only manage your own location sharing settings.',
+  'Location history is not shared with you.',
   'Admin access required.', 'Not authorized.', 'Permission denied.', 'Forbidden.', 'Not allowed.',
   'Nicht autorisiert.', 'Keine Berechtigung', 'You cannot view this target.',
   'You cannot record entries for this person.',

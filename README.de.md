@@ -26,7 +26,7 @@
     <a href="README.md" hreflang="en">English&nbsp;(maßgeblich)</a>
   </p>
 
-  <p><b>20</b>&nbsp;Module&nbsp;&nbsp;·&nbsp; <b>28</b>&nbsp;Sprachen&nbsp;&nbsp;·&nbsp; <b>0</b>&nbsp;Tracker&nbsp;&nbsp;·&nbsp; <b>1</b>&nbsp;SQLite&#8209;Datei&nbsp;&nbsp;·&nbsp; ab&nbsp;<b>256&nbsp;MB</b>&nbsp;RAM</p>
+  <p><b>23</b>&nbsp;Module&nbsp;&nbsp;·&nbsp; <b>28</b>&nbsp;Sprachen&nbsp;&nbsp;·&nbsp; <b>0</b>&nbsp;Tracker&nbsp;&nbsp;·&nbsp; <b>1</b>&nbsp;SQLite&#8209;Datei&nbsp;&nbsp;·&nbsp; ab&nbsp;<b>256&nbsp;MB</b>&nbsp;RAM</p>
 
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/screenshots/de/dashboard-dark-mobile.webp" width="200">
@@ -91,17 +91,17 @@ und iPad Teilen und dann Zum Home-Bildschirm wählen.
 
 [Mehr auf yuvomi.cloud](https://yuvomi.cloud/#family)
 
-## Die zwanzig Module
+## Die dreiundzwanzig Module
 
 Schaltet ab, was euer Haushalt nicht braucht, und es verschwindet für alle aus dem Menü. Inventar,
 Entsorgung und Schichtplan sind anfangs aus.
 
 <details>
 <summary>
-Alle 20 Module, je in einer Zeile<br>
+Alle 23 Module, je in einer Zeile<br>
 <b>Planen</b> - Aufgaben · Kalender · Belohnungen · Notizen &amp; Kontakte · Schichtplan<br>
 <b>Haushalt</b> - Küche (Mahlzeiten · Rezepte · Einkauf · Vorrat) · Haushaltshilfe · Entsorgung · Dokumente · Inventar<br>
-<b>Menschen</b> - Familienchat · Gesundheit · Geburtstage<br>
+<b>Menschen</b> - Gesundheit · Familienchat · Fotoalben · Geburtstage · Standort<br>
 <b>Finanzen</b> - Budget<br>
 <b>Einstellungen</b> - Familie · Erinnerungen · API-Tokens · Backup
 </summary>

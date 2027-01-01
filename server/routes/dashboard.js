@@ -117,6 +117,9 @@ const DENIED_PAYLOAD = Object.freeze({
   schedule: () => emptyScheduleOverview(),
   // Vorrat „läuft bald ab": Chargennamen sind Haushaltsdaten des Moduls pantry.
   pantry: () => ({ pantryExpiring: emptyPantryExpiring() }),
+  // Family release: the chat badge count and the Family Wall photo tile.
+  chat: () => ({ chatUnreadCount: 0 }),
+  photos: () => ({ recentPhotos: [] }),
 });
 
 /**

@@ -124,6 +124,11 @@ const TOTAL_KEYS = ORIGINAL_KEYS.length + GOOGLE_DRIVE_KEYS.length + OUTLOOK_KEY
 // erzwingt damit eine Entscheidung, statt still zu driften.
 
 const INTENTIONALLY_NOT_IN_INSTALLER = {
+  CHAT_MEDIA_DIR: 'Optional storage folder of the family chat; defaults next to the database, no installer question needed.',
+  LOCATION_TILE_URL: 'Optional map tile server of location sharing; the default OpenStreetMap tiles work without setup.',
+  PHOTO_MAX_FILE_MB: 'Optional upload size limit of photo albums; the default of 50 MB fits a normal installation.',
+  PHOTO_STORAGE_DIR: 'Optional storage folder of photo albums; defaults to the documents or data volume.',
+  PHOTO_STORAGE_LIMIT_MB: 'Optional household storage limit of photo albums; administrators can set it in the app.',
   PASSKEYS_ENABLED: 'Optional runtime policy for an existing HTTPS installation; no additional installer step is needed to enable passkeys. Administrators can disable them in .env.',
   // Setzt jeder Container-Descriptor selbst; im Installer wäre der Wert eine
   // zweite Wahrheit, die der Descriptor überschreibt.

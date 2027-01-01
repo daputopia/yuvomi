@@ -2777,7 +2777,10 @@
             "dashboard": "Übersicht",
             "search": "Suche",
             "inventory": "Inventar",
-            "waste": "Entsorgung"
+            "waste": "Entsorgung",
+            "chat": "Familienchat",
+            "photos": "Fotos",
+            "location": "Standort"
         },
         "ics": {
             "title": "ICS-Abonnements",
@@ -7789,7 +7792,7 @@
         "albumDescription": "Beschreibung (optional)",
         "uploadMedia": "Fotos / Videos hochladen",
         "uploading": "Wird hochgeladen",
-        "uploadedCount": "{count} Datei(en) hochgeladen.",
+        "uploadedCount": "{{count}} Datei(en) hochgeladen.",
         "favorites": "Favoriten",
         "recent": "Neueste Uploads",
         "familyWall": "Familienwand",
@@ -7805,7 +7808,7 @@
         "commentPlaceholder": "Kommentar schreiben...",
         "postComment": "Senden",
         "confirmDeletePhoto": "Dieses Foto/Video dauerhaft löschen?",
-        "confirmDeleteAlbum": "Album \"{name}\" und alle enthaltenen Fotos dauerhaft löschen?",
+        "confirmDeleteAlbum": "Album \"{{name}}\" und alle enthaltenen Fotos dauerhaft löschen?",
         "albumDeleted": "Album gelöscht.",
         "emptyAlbumsTitle": "Noch keine gemeinsamen Alben",
         "emptyAlbumsBody": "Erstelle euer erstes Familienalbum, um Fotos und kurze Videos zu teilen.",
@@ -7824,6 +7827,8 @@
         "storageEnvLocked": "Speicherlimit wird über PHOTO_STORAGE_LIMIT_MB vorgegeben.",
         "errorLoad": "Fotos konnten nicht geladen werden.",
         "errorUpload": "Upload fehlgeschlagen.",
-        "errorAction": "Aktion fehlgeschlagen."
+        "errorAction": "Aktion fehlgeschlagen.",
+        "deleteAlbumDetail": "Das Album und alle darin enthaltenen Fotos und Videos gehen verloren und können nicht wiederhergestellt werden.",
+        "deletePhotoDetail": "Das Foto oder Video und alle seine Kommentare gehen verloren und können nicht wiederhergestellt werden."
     }
 }

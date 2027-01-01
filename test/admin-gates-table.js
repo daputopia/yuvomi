@@ -367,6 +367,12 @@ export const ROWS = [
     ['GET', '/storage/config'],
     ['PUT', '/storage/config', '/storage/config', { selected_upload_backend: 'x' }],
     ['POST', '/storage/test', '/storage/test', {}],
+  ]),  // Family release: location settings and photo storage are admin-only.
+  { form: 'requireAdmin', file: 'server/routes/location.ts', key: 'PUT /config', method: 'PUT',
+    path: '/api/v1/location/config', body: {}, expect: ADMIN_REQUIRED },
+  ...middlewareRows('server/routes/photos/index.ts', '/api/v1/photos', ADMIN_REQUIRED, [
+    ['GET', '/storage'],
+    ['PUT', '/storage/limit', '/storage/limit', {}],
   ]),
 ];
 
@@ -391,6 +397,26 @@ export const MIXED = [
     reason: 'requester or admin may cancel a redemption (test:rewards-routes)' },
   { form: 'inline', file: 'server/routes/rewards.js', scoped: 'data rule: the goal of a participant is a record of the module', key: 'PUT /participants/:userId/goal',
     reason: 'the member themself or admin may choose a reward goal (test:rewards-routes)' },
+  // Family release: places are managed by adults; a child is refused unless admin.
+  { form: 'inline', file: 'server/routes/location.ts', scoped: 'data rule: places are managed by adult members', key: 'POST /places',
+    reason: 'adult members or admins may manage places (test:location)' },
+  { form: 'inline', file: 'server/routes/location.ts', scoped: 'data rule: places are managed by adult members', key: 'PUT /places/:id',
+    reason: 'adult members or admins may manage places (test:location)' },
+  { form: 'inline', file: 'server/routes/location.ts', scoped: 'data rule: places are managed by adult members', key: 'DELETE /places/:id',
+    reason: 'adult members or admins may manage places (test:location)' },
+  // Family release: album creator, uploader or comment author, or an admin.
+  { form: 'inline', file: 'server/routes/photos/index.ts', scoped: 'data rule: an album is a record of the module', key: 'PATCH /albums/:albumId',
+    reason: 'the album creator or an admin may edit an album (test:photo-albums)' },
+  { form: 'inline', file: 'server/routes/photos/index.ts', scoped: 'data rule: an album is a record of the module', key: 'DELETE /albums/:albumId',
+    reason: 'the album creator or an admin may delete an album (test:photo-albums)' },
+  { form: 'inline', file: 'server/routes/photos/index.ts', scoped: 'data rule: a photo is a record of the module', key: 'PUT /:id/thumbnail',
+    reason: 'the uploader or an admin may replace a thumbnail (test:photo-albums)' },
+  { form: 'inline', file: 'server/routes/photos/index.ts', scoped: 'data rule: a photo is a record of the module', key: 'PATCH /:id',
+    reason: 'the uploader or an admin may edit a photo (test:photo-albums)' },
+  { form: 'inline', file: 'server/routes/photos/index.ts', scoped: 'data rule: a photo is a record of the module', key: 'DELETE /:id',
+    reason: 'the uploader or an admin may delete a photo (test:photo-albums)' },
+  { form: 'inline', file: 'server/routes/photos/index.ts', scoped: 'data rule: a comment is a record of the module', key: 'DELETE /:id/comments/:commentId',
+    reason: 'the comment author or an admin may delete a comment (test:photo-albums)' },
 ];
 
 /**

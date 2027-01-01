@@ -6,6 +6,7 @@
  */
 
 // @ts-expect-error express 5 ships no type declarations (TS7016)
+import { validateRequest } from '../../api/validate-request.ts';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -195,7 +196,7 @@ function serializePhoto(
 // Albums
 // --------------------------------------------------------
 
-router.get('/albums', (req: AuthReq, res: HttpRes) => {
+router.get('/albums', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const database = db.get();
   const userId = actorUserId(req);
   const isAdmin = isAdminRequest(req);
@@ -282,7 +283,7 @@ router.get('/albums', (req: AuthReq, res: HttpRes) => {
   });
 });
 
-router.post('/albums', (req: AuthReq, res: HttpRes) => {
+router.post('/albums', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const name = typeof req.body?.name === 'string' ? (req.body.name as string).trim() : '';
   const description = typeof req.body?.description === 'string' ? (req.body.description as string).trim() : '';
   if (!name) return res.status(400).json({ error: 'Album name is required.' });
@@ -319,7 +320,7 @@ router.post('/albums', (req: AuthReq, res: HttpRes) => {
   });
 });
 
-router.patch('/albums/:albumId', (req: AuthReq, res: HttpRes) => {
+router.patch('/albums/:albumId', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const albumId = parsePositiveInt(req.params.albumId);
   if (!albumId) return res.status(400).json({ error: 'Invalid album id.' });
 
@@ -336,7 +337,7 @@ router.patch('/albums/:albumId', (req: AuthReq, res: HttpRes) => {
   const userId = actorUserId(req);
   const isAdmin = isAdminRequest(req);
   if (!isAdmin && album.created_by !== userId) {
-    return res.status(403).json({ error: 'Only the album creator or an admin can edit this album.' });
+    return res.status(403).json({ error: 'Only the album creator or an admin can edit this album.', reason: 'not_album_owner' });
   }
 
   let nextName = album.name;
@@ -382,7 +383,7 @@ router.patch('/albums/:albumId', (req: AuthReq, res: HttpRes) => {
   res.json({ data: updated });
 });
 
-router.delete('/albums/:albumId', async (req: AuthReq, res: HttpRes) => {
+router.delete('/albums/:albumId', validateRequest(), async (req: AuthReq, res: HttpRes) => {
   const albumId = parsePositiveInt(req.params.albumId);
   if (!albumId) return res.status(400).json({ error: 'Invalid album id.' });
 
@@ -396,7 +397,7 @@ router.delete('/albums/:albumId', async (req: AuthReq, res: HttpRes) => {
   const userId = actorUserId(req);
   const isAdmin = isAdminRequest(req);
   if (!isAdmin && album.created_by !== userId) {
-    return res.status(403).json({ error: 'Only the album creator or an admin can delete this album.' });
+    return res.status(403).json({ error: 'Only the album creator or an admin can delete this album.', reason: 'not_album_owner' });
   }
 
   const keys = database.prepare('SELECT storage_key, thumb_key FROM photo_items WHERE album_id = ?').all(albumId) as Array<{
@@ -422,7 +423,7 @@ router.delete('/albums/:albumId', async (req: AuthReq, res: HttpRes) => {
 // Recent Family Wall feed (for dashboard widget & quick view)
 // --------------------------------------------------------
 
-router.get('/recent', (req: AuthReq, res: HttpRes) => {
+router.get('/recent', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const database = db.get();
   const userId = actorUserId(req);
   const isAdmin = isAdminRequest(req);
@@ -453,7 +454,7 @@ router.get('/recent', (req: AuthReq, res: HttpRes) => {
 // List items in an album (supports numeric id, 'favorites', 'recent')
 // --------------------------------------------------------
 
-router.get('/albums/:albumId/items', (req: AuthReq, res: HttpRes) => {
+router.get('/albums/:albumId/items', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const database = db.get();
   const userId = actorUserId(req);
   const isAdmin = isAdminRequest(req);
@@ -558,7 +559,7 @@ function uploadBodyMiddleware(req: AuthReq, res: HttpRes, next: NextFn) {
   });
 }
 
-router.post('/albums/:albumId/upload', uploadBodyMiddleware, async (req: AuthReq, res: HttpRes, next: NextFn) => {
+router.post('/albums/:albumId/upload', validateRequest(), uploadBodyMiddleware, async (req: AuthReq, res: HttpRes, next: NextFn) => {
   const albumId = parsePositiveInt(req.params.albumId);
   if (!albumId) return res.status(400).json({ error: 'Invalid album id.' });
 
@@ -685,7 +686,7 @@ router.post('/albums/:albumId/upload', uploadBodyMiddleware, async (req: AuthReq
 
 // Optional client-generated thumbnail (e.g. video poster frame or canvas-resized JPEG)
 router.put(
-  '/:id/thumbnail',
+  '/:id/thumbnail', validateRequest(),
   express.raw({ type: '*/*', limit: MAX_THUMB_BYTES }),
   async (req: AuthReq, res: HttpRes) => {
     const id = parsePositiveInt(req.params.id);
@@ -701,7 +702,7 @@ router.put(
 
     const userId = actorUserId(req);
     if (!isAdminRequest(req) && item.uploader_id !== userId) {
-      return res.status(403).json({ error: 'Only the uploader or an admin can update the thumbnail.' });
+      return res.status(403).json({ error: 'Only the uploader or an admin can update the thumbnail.', reason: 'not_photo_owner' });
     }
 
     const body: unknown = req.body;
@@ -734,7 +735,7 @@ router.put(
 // Admin storage usage & quota
 // --------------------------------------------------------
 
-router.get('/storage', requireAdmin, (_req: AuthReq, res: HttpRes) => {
+router.get('/storage', validateRequest(), requireAdmin, (_req: AuthReq, res: HttpRes) => {
   const database = db.get();
   const members = database.prepare(`
     SELECT
@@ -792,7 +793,7 @@ router.get('/storage', requireAdmin, (_req: AuthReq, res: HttpRes) => {
   });
 });
 
-router.put('/storage/limit', requireAdmin, (req: AuthReq, res: HttpRes) => {
+router.put('/storage/limit', validateRequest(), requireAdmin, (req: AuthReq, res: HttpRes) => {
   const database = db.get();
   const current = getPhotoStorageLimitMb(database);
   if (current.envLocked) {
@@ -820,7 +821,7 @@ router.put('/storage/limit', requireAdmin, (req: AuthReq, res: HttpRes) => {
 // Single item detail, update, delete, binary streaming
 // --------------------------------------------------------
 
-router.get('/:id', (req: AuthReq, res: HttpRes) => {
+router.get('/:id', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
 
@@ -872,7 +873,7 @@ router.get('/:id', (req: AuthReq, res: HttpRes) => {
   });
 });
 
-router.patch('/:id', (req: AuthReq, res: HttpRes) => {
+router.patch('/:id', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
 
@@ -888,7 +889,7 @@ router.patch('/:id', (req: AuthReq, res: HttpRes) => {
   const userId = actorUserId(req);
   const isAdmin = isAdminRequest(req);
   if (!isAdmin && item.uploader_id !== userId) {
-    return res.status(403).json({ error: 'Only the uploader or an admin can edit this item.' });
+    return res.status(403).json({ error: 'Only the uploader or an admin can edit this item.', reason: 'not_photo_owner' });
   }
 
   let nextCaption = item.caption;
@@ -919,7 +920,7 @@ router.patch('/:id', (req: AuthReq, res: HttpRes) => {
   res.json({ data: { id, caption: nextCaption, album_id: nextAlbumId } });
 });
 
-router.delete('/:id', async (req: AuthReq, res: HttpRes) => {
+router.delete('/:id', validateRequest(), async (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
 
@@ -936,7 +937,7 @@ router.delete('/:id', async (req: AuthReq, res: HttpRes) => {
   const userId = actorUserId(req);
   const isAdmin = isAdminRequest(req);
   if (!isAdmin && item.uploader_id !== userId) {
-    return res.status(403).json({ error: 'Only the uploader or an admin can delete this item.' });
+    return res.status(403).json({ error: 'Only the uploader or an admin can delete this item.', reason: 'not_photo_owner' });
   }
 
   withTx(database, () => {
@@ -998,7 +999,7 @@ function streamPhotoFile(
   return fs.createReadStream(info.path).pipe(res as unknown as NodeJS.WritableStream);
 }
 
-router.get('/:id/file', (req: AuthReq, res: HttpRes) => {
+router.get('/:id/file', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
   const item = db.get().prepare('SELECT storage_key, mime_type FROM photo_items WHERE id = ?').get(id) as {
@@ -1009,7 +1010,7 @@ router.get('/:id/file', (req: AuthReq, res: HttpRes) => {
   streamPhotoFile(req, res, item.storage_key, item.mime_type);
 });
 
-router.get('/:id/thumb', (req: AuthReq, res: HttpRes) => {
+router.get('/:id/thumb', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
   const item = db.get().prepare('SELECT storage_key, thumb_key, mime_type, media_type FROM photo_items WHERE id = ?').get(id) as {
@@ -1036,7 +1037,7 @@ router.get('/:id/thumb', (req: AuthReq, res: HttpRes) => {
   return res.end(svg);
 });
 
-router.get('/:id/download', (req: AuthReq, res: HttpRes) => {
+router.get('/:id/download', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
   const item = db.get().prepare('SELECT storage_key, mime_type, original_filename FROM photo_items WHERE id = ?').get(id) as {
@@ -1054,11 +1055,11 @@ router.get('/:id/download', (req: AuthReq, res: HttpRes) => {
 // Favorites, Reactions, Comments
 // --------------------------------------------------------
 
-router.post('/:id/favorite', (req: AuthReq, res: HttpRes) => {
+router.post('/:id/favorite', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
   const userId = actorUserId(req);
-  if (!userId) return res.status(403).json({ error: 'User account required.' });
+  if (!userId) return res.status(403).json({ error: 'User account required.', reason: 'user_account_required' });
 
   const database = db.get();
   const exists = database.prepare('SELECT id FROM photo_items WHERE id = ?').get(id);
@@ -1077,11 +1078,11 @@ router.post('/:id/favorite', (req: AuthReq, res: HttpRes) => {
   res.json({ data: { photo_id: id, favorited, favorite_count: Number(cnt?.cnt || 0) } });
 });
 
-router.post('/:id/reactions', (req: AuthReq, res: HttpRes) => {
+router.post('/:id/reactions', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
   const userId = actorUserId(req);
-  if (!userId) return res.status(403).json({ error: 'User account required.' });
+  if (!userId) return res.status(403).json({ error: 'User account required.', reason: 'user_account_required' });
 
   const emoji = typeof req.body?.emoji === 'string' ? (req.body.emoji as string).trim() : '';
   if (!emoji || emoji.length > MAX_EMOJI_LEN) {
@@ -1106,7 +1107,7 @@ router.post('/:id/reactions', (req: AuthReq, res: HttpRes) => {
   res.json({ data: { photo_id: id, emoji, reacted, reactions: map.get(id) || [] } });
 });
 
-router.get('/:id/comments', (req: AuthReq, res: HttpRes) => {
+router.get('/:id/comments', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
 
@@ -1141,11 +1142,11 @@ router.get('/:id/comments', (req: AuthReq, res: HttpRes) => {
   });
 });
 
-router.post('/:id/comments', (req: AuthReq, res: HttpRes) => {
+router.post('/:id/comments', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   if (!id) return res.status(400).json({ error: 'Invalid photo id.' });
   const userId = actorUserId(req);
-  if (!userId) return res.status(403).json({ error: 'User account required.' });
+  if (!userId) return res.status(403).json({ error: 'User account required.', reason: 'user_account_required' });
 
   const body = typeof req.body?.body === 'string' ? (req.body.body as string).trim() : '';
   if (!body) return res.status(400).json({ error: 'Comment text is required.' });
@@ -1186,7 +1187,7 @@ router.post('/:id/comments', (req: AuthReq, res: HttpRes) => {
   });
 });
 
-router.delete('/:id/comments/:commentId', (req: AuthReq, res: HttpRes) => {
+router.delete('/:id/comments/:commentId', validateRequest(), (req: AuthReq, res: HttpRes) => {
   const id = parsePositiveInt(req.params.id);
   const commentId = parsePositiveInt(req.params.commentId);
   if (!id || !commentId) return res.status(400).json({ error: 'Invalid id.' });
@@ -1200,7 +1201,7 @@ router.delete('/:id/comments/:commentId', (req: AuthReq, res: HttpRes) => {
 
   const userId = actorUserId(req);
   if (!isAdminRequest(req) && comment.user_id !== userId) {
-    return res.status(403).json({ error: 'Only the comment author or an admin can delete this comment.' });
+    return res.status(403).json({ error: 'Only the comment author or an admin can delete this comment.', reason: 'not_comment_author' });
   }
 
   database.prepare('DELETE FROM photo_comments WHERE id = ?').run(commentId);

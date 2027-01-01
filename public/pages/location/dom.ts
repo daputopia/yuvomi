@@ -1,3 +1,5 @@
+export { initials } from '/utils/initials.ts';
+import { dateTimeText } from '/utils/date-format.ts';
 /**
  * Pure DOM builder utilities for Location Sharing (no innerHTML).
  */
@@ -35,12 +37,6 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
-export function initials(name: string): string {
-  const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return '?';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
 
 export function formatRelativeTime(iso: string | null | undefined): string {
   if (!iso) return 'Never';
@@ -50,5 +46,5 @@ export function formatRelativeTime(iso: string | null | undefined): string {
   if (diffSec < 60) return 'Just now';
   if (diffSec < 3600) return Math.floor(diffSec / 60) + 'm ago';
   if (diffSec < 86400) return Math.floor(diffSec / 3600) + 'h ago';
-  return d.toLocaleString();
+  return dateTimeText(d);
 }

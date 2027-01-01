@@ -1657,7 +1657,7 @@ const PAGE_MODULE = {
   f_tasks: 'tasks', m_cal: 'calendar', m_sched: 'schedule', m_notes: 'notes', m_contacts: 'contacts',
   f_meals: 'meals', m_recipes: 'recipes', m_shop: 'shopping', m_pantry: 'pantry',
   m_house: 'housekeeping', m_waste: 'waste', m_docs: 'documents', m_inv: 'inventory', m_rewards: 'rewards',
-  f_health: 'health', m_bday: 'birthdays', f_budget: 'budget',
+  f_health: 'health', m_bday: 'birthdays', m_chat: 'chat', m_photos: 'photos', m_location: 'location', f_budget: 'budget',
   m_family: null, m_rem: null, m_api: null, m_backup: null,
 };
 /**
@@ -1808,7 +1808,7 @@ test('der Menuegruppen-Guard erkennt den Schaden, gegen den er gebaut ist', () =
     // R19 (Ulas 2026-10-16): Belohnungen unter Planen, Schichtplan am Ende.
     ['plan', ['f_tasks', 'm_cal', 'm_rewards', 'm_notes', 'm_sched']],
     ['household', ['f_meals', 'm_recipes', 'm_shop', 'm_pantry', 'm_house', 'm_waste', 'm_docs', 'm_inv']],
-    ['people', ['f_health', 'm_contacts', 'm_bday']],
+    ['people', ['f_health', 'm_chat', 'm_contacts', 'm_photos', 'm_bday', 'm_location']],
     ['finance', ['f_budget']],
     ['settings', ['m_family', 'm_rem', 'm_api', 'm_backup']],
   ]);

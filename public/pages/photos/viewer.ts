@@ -1,8 +1,12 @@
+import { dateText } from '/utils/date-format.ts';
 import { html, nothing } from 'lit-html';
 import { t } from '/i18n.js';
 import { draw } from '/utils/lit-draw.ts';
 import { safeUrl } from '/utils/safe-url.ts';
 import { showToast } from '/utils/toast-show.ts';
+import { attachOverlay } from '/utils/overlay-history.ts';
+import { inertOutside } from '/utils/background-inert.ts';
+import { confirmModal } from '/components/modal/dialog.ts';
 import {
   addComment,
   deleteComment,
@@ -42,18 +46,18 @@ interface ViewerCallbacks {
 function renderCommentsSection(comments: PhotoComment[], loading: boolean, cb: ViewerCallbacks) {
   return html`
     <div class="photos-comments-list">
-      <strong style="font-size:0.85rem;">${t('photos.comments')} (${comments.length})</strong>
+      <strong class="photos-comments__title">${t('photos.comments')} (${comments.length})</strong>
       ${loading
-        ? html`<span style="font-size:0.8rem;color:#94a3b8;">${t('common.loading')}</span>`
+        ? html`<span class="photos-comments__hint">${t('common.loading')}</span>`
         : comments.length === 0
-          ? html`<span style="font-size:0.8rem;color:#94a3b8;">${t('photos.noComments')}</span>`
+          ? html`<span class="photos-comments__hint">${t('photos.noComments')}</span>`
           : comments.map(
               (c) => html`
                 <div class="photos-comment-item">
                   <div class="photos-comment-item__head">
-                    <span><strong>${c.author_name}</strong> · ${new Date(c.created_at).toLocaleDateString()}</span>
+                    <span><strong>${c.author_name}</strong> · ${dateText(c.created_at)}</span>
                     ${c.can_delete
-                      ? html`<button type="button" class="photos-lightbox__btn" style="padding:0.1rem 0.35rem;font-size:0.72rem;" @click=${() => cb.onDeleteComment(c.id)}>✕</button>`
+                      ? html`<button type="button" class="photos-lightbox__btn photos-comment__delete" @click=${() => cb.onDeleteComment(c.id)}>✕</button>`
                       : nothing}
                   </div>
                   <div>${c.body}</div>
@@ -74,7 +78,7 @@ function renderViewerMarkup(
   cb: ViewerCallbacks,
 ) {
   const reactionByEmoji = new Map(item.reactions.map((r) => [r.emoji, r]));
-  const dateLabel = item.created_at ? new Date(item.created_at).toLocaleDateString() : '';
+  const dateLabel = item.created_at ? dateText(item.created_at) : '';
 
   return html`
     <div class="photos-lightbox" role="dialog" aria-modal="true" aria-label="${t('photos.viewerTitle')}">
@@ -112,7 +116,7 @@ function renderViewerMarkup(
                   <button type="submit" class="photos-lightbox__btn">${t('common.save')}</button>
                 </form>
               `
-            : item.caption ? html`<p style="margin:0;font-size:0.9rem;">${item.caption}</p>` : nothing}
+            : item.caption ? html`<p class="photos-lightbox__caption">${item.caption}</p>` : nothing}
 
           <div class="photos-reactions-bar">
             ${QUICK_EMOJIS.map((emoji) => {
@@ -150,7 +154,8 @@ export function openPhotoLightbox(opts: LightboxOptions): () => void {
   document.body.appendChild(host);
 
   const current = (): PhotoItem | null => items[index] ?? null;
-  const close = () => { document.removeEventListener('keydown', onKeyDown); host.remove(); };
+  let releaseBackground: (() => void) | null = null;
+  const close = () => { document.removeEventListener('keydown', onKeyDown); releaseBackground?.(); releaseBackground = null; host.remove(); };
 
   async function loadDetail(photoId: number) {
     loadingComments = true;
@@ -192,40 +197,40 @@ export function openPhotoLightbox(opts: LightboxOptions): () => void {
     onToggleFav: async () => {
       const item = current(); if (!item) return;
       try { const r = await toggleFavorite(item.id); item.is_favorite = r.data.favorited; item.favorite_count = r.data.favorite_count; redraw(); opts.onChanged(); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onToggleEmoji: async (emoji) => {
       const item = current(); if (!item) return;
       try { const r = await toggleReaction(item.id, emoji); item.reactions = r.data.reactions; redraw(); opts.onChanged(); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSaveCaption: async (e) => {
       e.preventDefault(); const item = current(); if (!item) return;
       const input = (e.currentTarget as HTMLFormElement).querySelector('input[name="caption"]') as HTMLInputElement | null;
       const caption = input?.value.trim() ?? '';
       try { await updatePhoto(item.id, { caption }); item.caption = caption; showToast(t('photos.captionSaved'), 'success'); redraw(); opts.onChanged(); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSubmitComment: async (e) => {
       e.preventDefault(); const item = current(); if (!item) return;
       const input = (e.currentTarget as HTMLFormElement).querySelector('input[name="comment"]') as HTMLInputElement | null;
       const body = input?.value.trim() ?? ''; if (!body) return;
       try { const r = await addComment(item.id, body); comments = [...comments, r.data]; item.comment_count = comments.length; if (input) input.value = ''; redraw(); opts.onChanged(); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onDeleteComment: async (commentId) => {
       const item = current(); if (!item) return;
       try { await deleteComment(item.id, commentId); comments = comments.filter((c) => c.id !== commentId); item.comment_count = comments.length; redraw(); opts.onChanged(); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onSetCover: async () => {
       const item = current(); if (!item) return;
       try { await updateAlbum(item.album_id, { cover_photo_id: item.id }); showToast(t('photos.coverUpdated'), 'success'); opts.onChanged(); }
-      catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
     onDeletePhoto: async () => {
       const item = current(); if (!item) return;
-      if (!window.confirm(t('photos.confirmDeletePhoto'))) return;
+      if (!await confirmModal(t('photos.confirmDeletePhoto'), { danger: true, confirmLabel: t('common.delete'), detail: t('photos.deletePhotoDetail') })) return;
       try {
         await deletePhoto(item.id);
         items = items.filter((p) => p.id !== item.id);
@@ -233,7 +238,7 @@ export function openPhotoLightbox(opts: LightboxOptions): () => void {
         if (items.length === 0) { close(); return; }
         if (index >= items.length) index = items.length - 1;
         const next = current(); redraw(); if (next) void loadDetail(next.id);
-      } catch (err) { showToast((err as Error).message || t('photos.errorAction'), 'danger'); }
+      } catch (err) { showToast(t('photos.errorAction'), 'danger'); }
     },
   };
 
@@ -243,6 +248,8 @@ export function openPhotoLightbox(opts: LightboxOptions): () => void {
     draw(host, renderViewerMarkup(item, index, items.length, comments, loadingComments, opts.canManageAlbum, cb));
   }
 
+  attachOverlay(host, close);
+  releaseBackground = inertOutside(host);
   const first = current();
   redraw();
   if (first) void loadDetail(first.id);
