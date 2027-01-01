@@ -112,6 +112,8 @@ Alle 20 Module, je in einer Zeile<br>
 | **Kalender** | Zwei-Wege-Sync mit Google und CalDAV, Outlook-Push, Kalender-Abos, Feiertage und Sichtbarkeit je Termin. |
 | **Belohnungen** | Punkte aus Aufgaben, ein elterlich freigegebener Katalog, ein nachvollziehbares Konto und Taschengeld je Kind. |
 | **Familienchat** | Gemeinsamer Familienraum, 1:1- und Gruppenchats mit Fotos, Antworten, Emoji-Reaktionen, Lesebestätigungen und Live-Updates. |
+| **Fotoalben** | Gemeinsame Familienalben mit Fotos und kurzen Videos, Bildunterschriften, Kommentaren, Herzen, Favoriten und einer Familienwand-Kachel auf der Übersicht. |
+| **Standort** | Familienkarte mit freiwilliger Freigabe, gespeicherten Orten, Ankunfts- und Abfahrtsmeldungen und Hintergrund-Updates über OwnTracks. Standardmäßig aus. |
 | **Notizen &amp; Kontakte** | Markdown-Haftnotizen mit antippbaren Checklisten, dazu Kontakte mit CardDAV-Sync und vCard-Import/-Export. |
 | **Schichtplan** | Rotierende Schichten und feste Wochenpläne, als Ebene im Kalender eingeblendet. Standardmäßig aus. |
 | **Mahlzeiten** | Wochenplaner per Drag-and-drop mit Rezept-Seitenleiste und direktem Export in die Einkaufsliste. |

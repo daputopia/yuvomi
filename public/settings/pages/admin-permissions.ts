@@ -90,6 +90,7 @@ const MODULE_ACCENT = {
   health: 'var(--module-health)',
   chat: 'var(--module-chat)',
   location: 'var(--module-location)',
+  photos: 'var(--module-photos)',
 } as Record<string, string>;
 
 const WIDGET_LABEL_KEYS = {
@@ -114,6 +115,7 @@ const WIDGET_LABEL_KEYS = {
   // Modul, gesperrt wird aber nur die eine Kachel darueber.
   pantry: 'dashboard.pantryExpiringTitle',
   notes: 'nav.notes',
+  photos: 'photos.familyWall',
   family: 'settings.permWidgetFamily',
   weather: 'settings.permWidgetWeather',
   clock: 'dashboard.clock',

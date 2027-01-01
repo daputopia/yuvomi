@@ -367,7 +367,7 @@ router.get('/', validateRequest(), (req, res) => {
       LEFT JOIN users u ON u.id = p.uploader_id
       ORDER BY p.created_at DESC, p.id DESC
       LIMIT 6
-    `).all().map((row) => ({
+    `).all().map(/** @param {Record<string, any>} row */ (row) => ({
       id: row.id,
       album_id: row.album_id,
       album_name: row.album_name,

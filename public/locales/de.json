@@ -7773,7 +7773,7 @@
         "tokensTitle": "Hintergrund-Tracking-Tokens (OwnTracks & Home Assistant)",
         "createToken": "Token erzeugen",
         "tokenLabel": "Gerätebezeichnung (z. B. Davids Android)",
-        "tokenCreatedOnce": "Kopiere dieses Token jetzt — es wird nicht erneut angezeigt.",
+        "tokenCreatedOnce": "Kopiere dieses Token jetzt - es wird nicht erneut angezeigt.",
         "owntracksGuideTitle": "OwnTracks Android / iOS Einrichtung (HTTP-Modus)",
         "haGuideTitle": "Home Assistant Webhook-Einrichtung",
         "revoke": "Widerrufen",

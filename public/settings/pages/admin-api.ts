@@ -41,7 +41,7 @@ type ApiFailure = { status?: number; data?: { reason?: string } };
 // Core scope keys — extension modules are appended from /permissions/catalog at render time.
 const CORE_SCOPE_MODULE_KEYS = [
   'tasks', 'shopping', 'meals', 'pantry', 'inventory', 'calendar', 'schedule', 'notes', 'chat', 'contacts', 'budget',
-  'documents', 'health', 'rewards', 'housekeeping', 'waste', 'weather', 'family',
+  'documents', 'photos', 'health', 'rewards', 'housekeeping', 'waste', 'location', 'weather', 'family',
   'dashboard', 'search',
 ];
 

@@ -39,6 +39,7 @@ const NAV_TO_MODULE: Readonly<Record<string, string>> = Object.freeze({
   rewards: 'rewards',
   health: 'health',
   location: 'location',
+  photos: 'photos',
 });
 
 /** Effektiver Zugriff auf ein Modul, wie ihn der Server aufloest (server/permissions.js). */

@@ -111,6 +111,8 @@ All 20 modules, one line each<br>
 | **Calendar** | Two-way Google and CalDAV sync, Outlook push, subscriptions, holidays and per-event visibility. |
 | **Rewards** | Points from tasks, a parent-approved catalog, an auditable ledger and pocket money per child. |
 | **Family Chat** | Shared family room, 1:1 and small-group chats with photos, replies, emoji reactions, read receipts and live updates. |
+| **Photo Albums** | Shared family albums with photos and short videos, captions, comments, hearts, favourites and a Family Wall dashboard card. |
+| **Location** | Opt-in family map with saved places, arrival and departure alerts, and background updates from OwnTracks. Off by default. |
 | **Notes &amp; Contacts** | Markdown sticky notes with tappable checklists, plus contacts with CardDAV sync and vCard import/export. |
 | **Schedule** | Rotating shifts and fixed weekly timetables, shown as an overlay in the calendar. Off by default. |
 | **Meals** | Weekly drag-and-drop planner with a recipe sidebar and direct export to the shopping list. |
