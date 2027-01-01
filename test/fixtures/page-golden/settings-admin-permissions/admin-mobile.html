@@ -1355,6 +1355,98 @@
                         </div>
                       </div>
                     </div>
+                    <div class="perm-modgroup settings-group" data-module="chat">
+                      <div class="form-row perm-row perm-row--module settings-setting-row">
+                        <div class="form-row__copy settings-setting-row__copy">
+                          <label class="form-row__label settings-setting-row__label" for="perm-module-chat">
+                            Familienchat
+                          </label>
+                        </div>
+                        <div class="form-row__control settings-setting-row__control">
+                          <select aria-label="Familienchat" class="form-input perm-select" data-group="module:chat" id="perm-module-chat">
+                            <option value="none">
+                              Kein Zugriff
+                            </option>
+                            <option value="read">
+                              Nur lesen
+                            </option>
+                            <option :selected value="write">
+                              Voll
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="perm-modgroup settings-group" data-module="location">
+                      <div class="form-row perm-row perm-row--module settings-setting-row">
+                        <div class="form-row__copy settings-setting-row__copy">
+                          <label class="form-row__label settings-setting-row__label" for="perm-module-location">
+                            Standort
+                          </label>
+                        </div>
+                        <div class="form-row__control settings-setting-row__control">
+                          <select aria-label="Standort" class="form-input perm-select" data-group="module:location" id="perm-module-location">
+                            <option value="none">
+                              Kein Zugriff
+                            </option>
+                            <option value="read">
+                              Nur lesen
+                            </option>
+                            <option :selected value="write">
+                              Voll
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="perm-modgroup settings-group" data-module="photos">
+                      <div class="form-row perm-row perm-row--module settings-setting-row">
+                        <div class="form-row__copy settings-setting-row__copy">
+                          <label class="form-row__label settings-setting-row__label" for="perm-module-photos">
+                            Fotos
+                          </label>
+                          <button aria-controls="perm-more-photos" aria-expanded="false" class="perm-row__more" data-perm-expand="photos" type="button">
+                            Widgets und weitere Rechte
+                            <i aria-hidden="true" data-lucide="chevron-down">
+                            </i>
+                          </button>
+                        </div>
+                        <div class="form-row__control settings-setting-row__control">
+                          <select aria-label="Fotos" class="form-input perm-select" data-group="module:photos" id="perm-module-photos">
+                            <option value="none">
+                              Kein Zugriff
+                            </option>
+                            <option value="read">
+                              Nur lesen
+                            </option>
+                            <option :selected value="write">
+                              Voll
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="perm-modgroup__more" hidden id="perm-more-photos">
+                        <div class="perm-modgroup__widgets settings-group">
+                          <div class="form-row perm-row perm-row--widget settings-setting-row">
+                            <div class="form-row__copy settings-setting-row__copy">
+                              <label class="form-row__label settings-setting-row__label" for="perm-widget-photos">
+                                Familienwand
+                              </label>
+                            </div>
+                            <div class="form-row__control settings-setting-row__control">
+                              <select aria-label="Familienwand" class="form-input perm-select" data-group="widget:photos" id="perm-widget-photos">
+                                <option value="none">
+                                  Gesperrt
+                                </option>
+                                <option :selected value="allow">
+                                  Verfügbar
+                                </option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                     <div class="perm-modgroup perm-modgroup--general settings-group">
                       <p class="perm-modgroup__general-title">
                         Widgets der Übersicht

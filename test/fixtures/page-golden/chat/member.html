@@ -1,0 +1,121 @@
+# GET /api/v1/auth/me 200
+# GET /api/v1/chat/conversations 200
+# GET /api/v1/chat/conversations/1/messages?limit=50 200
+# GET /api/v1/chat/events 200
+# GET /api/v1/chat/members 200
+# GET /api/v1/preferences 200
+# POST /api/v1/chat/conversations/1/read 200
+<main id="component-root">
+  <div class="app-page app-page--full chat-page" data-composition="full">
+    <div class="chat-shell" data-mobile-pane="list">
+      <aside class="chat-sidebar">
+        <div class="chat-sidebar__header">
+          <h1 class="chat-sidebar__title">
+            Familienchat
+          </h1>
+          <button class="btn btn--primary btn--sm" type="button">
+            + Neuer Chat
+          </button>
+        </div>
+        <div class="chat-conv-list">
+          <button class="chat-conv-item chat-conv-item--active" data-conversation-id="1" type="button">
+            <span class="chat-avatar" style="background: var(--module-chat, var(--color-accent));">
+              🏠
+            </span>
+            <div class="chat-conv-item__body">
+              <div class="chat-conv-item__top">
+                <span class="chat-conv-item__name">
+                  Familie
+                </span>
+                <span class="chat-conv-item__time">
+                  10:30
+                </span>
+              </div>
+              <div class="chat-conv-item__bottom">
+                <span class="chat-conv-item__preview">
+                  Admin: golden chat message
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </aside>
+      <section class="chat-thread">
+        <header class="chat-thread__header">
+          <button class="btn btn--ghost btn--sm chat-thread__back" type="button">
+            ← Unterhaltungen
+          </button>
+          <div>
+            <span class="chat-avatar" style="background: var(--module-chat, var(--color-accent));">
+              🏠
+            </span>
+          </div>
+          <div class="chat-thread__meta">
+            <h2 class="chat-thread__title">
+              Familie
+            </h2>
+            <p class="chat-thread__subtitle">
+              Admin, caregiver, child, helper, matrix wall, member, member_none, member_read, split_guest
+            </p>
+          </div>
+          <div>
+          </div>
+        </header>
+        <div class="chat-messages">
+          <div class="chat-date-divider">
+            09.03.
+          </div>
+          <div class="chat-msg-row chat-msg-row--theirs" data-message-id="1">
+            <span class="chat-avatar chat-avatar--sm" style="background: rgb(219, 39, 119);">
+              A
+            </span>
+            <div class="chat-msg-col">
+              <div class="chat-msg-sender">
+                Admin
+              </div>
+              <div class="chat-bubble">
+                <div class="chat-bubble__text">
+                  golden chat message
+                </div>
+              </div>
+              <div class="chat-msg-meta">
+                <span>
+                  10:30
+                </span>
+                <span class="chat-msg-actions">
+                  <button class="chat-icon-btn" type="button">
+                    Antworten
+                  </button>
+                  <button class="chat-icon-btn" title="Reagieren" type="button">
+                    😊+
+                  </button>
+                </span>
+              </div>
+              <div class="chat-read-receipt">
+                Gelesen von Admin
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="chat-composer-wrap">
+            <form class="chat-composer">
+              <input accept="image/jpeg,image/png,image/webp,image/gif" hidden multiple type="file">
+              <button aria-label="Foto anhängen" class="btn btn--ghost btn--sm" title="Foto anhängen" type="button">
+                📷
+              </button>
+              <button aria-label="Emoji" class="btn btn--ghost btn--sm" title="Emoji" type="button">
+                😊
+              </button>
+              <textarea :value class="chat-composer__input" placeholder="Nachricht schreiben…" rows="1">
+              </textarea>
+              <button class="btn btn--primary btn--sm" type="submit">
+                Senden
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

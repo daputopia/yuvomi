@@ -682,6 +682,26 @@
                       </div>
                       <div class="form-row settings-setting-row">
                         <div class="form-row__copy settings-setting-row__copy">
+                          <label class="form-row__label settings-setting-row__label" for="api-token-scope-chat">
+                            Familienchat
+                          </label>
+                        </div>
+                        <div class="form-row__control settings-setting-row__control">
+                          <select class="form-input" data-scope-module="chat" id="api-token-scope-chat">
+                            <option :selected value="none">
+                              Kein Zugriff
+                            </option>
+                            <option value="read">
+                              Lesen
+                            </option>
+                            <option value="write">
+                              Schreiben
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-row settings-setting-row">
+                        <div class="form-row__copy settings-setting-row__copy">
                           <label class="form-row__label settings-setting-row__label" for="api-token-scope-contacts">
                             Kontakte
                           </label>
@@ -762,6 +782,26 @@
                       </div>
                       <div class="form-row settings-setting-row">
                         <div class="form-row__copy settings-setting-row__copy">
+                          <label class="form-row__label settings-setting-row__label" for="api-token-scope-photos">
+                            Fotos
+                          </label>
+                        </div>
+                        <div class="form-row__control settings-setting-row__control">
+                          <select class="form-input" data-scope-module="photos" id="api-token-scope-photos">
+                            <option :selected value="none">
+                              Kein Zugriff
+                            </option>
+                            <option value="read">
+                              Lesen
+                            </option>
+                            <option value="write">
+                              Schreiben
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-row settings-setting-row">
+                        <div class="form-row__copy settings-setting-row__copy">
                           <label class="form-row__label settings-setting-row__label" for="api-token-scope-health">
                             Gesundheit
                           </label>
@@ -828,6 +868,26 @@
                         </div>
                         <div class="form-row__control settings-setting-row__control">
                           <select class="form-input" data-scope-module="waste" id="api-token-scope-waste">
+                            <option :selected value="none">
+                              Kein Zugriff
+                            </option>
+                            <option value="read">
+                              Lesen
+                            </option>
+                            <option value="write">
+                              Schreiben
+                            </option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="form-row settings-setting-row">
+                        <div class="form-row__copy settings-setting-row__copy">
+                          <label class="form-row__label settings-setting-row__label" for="api-token-scope-location">
+                            Standort
+                          </label>
+                        </div>
+                        <div class="form-row__control settings-setting-row__control">
+                          <select class="form-input" data-scope-module="location" id="api-token-scope-location">
                             <option :selected value="none">
                               Kein Zugriff
                             </option>

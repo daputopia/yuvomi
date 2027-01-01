@@ -1421,6 +1421,82 @@ body
                   fill: none
                   stroke: rgb(206, 42, 99)
                   stroke-width: 1.5px
+                  path
+                    box-sizing: border-box
+                    user-select: none
+            span.nav-item__label
+              display: block
+              box-sizing: border-box
+              min-width: auto
+              max-width: 100%
+              min-height: auto
+              overflow-x: hidden
+              overflow-y: hidden
+              text-overflow: ellipsis
+              user-select: none
+              font-weight: 500
+              line-height: 16.8px
+              white-space: nowrap
+          a.nav-item
+            display: flex
+            position: relative
+            box-sizing: border-box
+            z-index: 1
+            min-width: 48px
+            min-height: 32px
+            padding-top: 2px
+            padding-right: 12px
+            padding-bottom: 2px
+            padding-left: 15px
+            border-top-left-radius: 10px
+            border-top-right-radius: 10px
+            border-bottom-right-radius: 10px
+            border-bottom-left-radius: 10px
+            flex-shrink: 0
+            justify-content: flex-start
+            align-items: center
+            row-gap: 12px
+            column-gap: 12px
+            user-select: none
+            color: rgb(99, 97, 91)
+            font-size: 14px
+            line-height: 20.58px
+            cursor: pointer
+            div.nav-item__icon-wrap
+              display: flex
+              position: relative
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              flex-shrink: 0
+              user-select: none
+              div.nav-item__icon-well
+                display: flex
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                border-top-left-radius: 10px
+                border-top-right-radius: 10px
+                border-bottom-right-radius: 10px
+                border-bottom-left-radius: 10px
+                background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                flex-shrink: 0
+                justify-content: center
+                align-items: center
+                user-select: none
+                svg.module-glyph.nav-item__icon
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  max-width: 100%
+                  min-height: auto
+                  flex-shrink: 0
+                  user-select: none
+                  color: rgb(206, 42, 99)
+                  fill: none
+                  stroke: rgb(206, 42, 99)
+                  stroke-width: 1.5px
                   rect
                     box-sizing: border-box
                     user-select: none
@@ -1431,6 +1507,91 @@ body
                     box-sizing: border-box
                     user-select: none
                   path
+                    box-sizing: border-box
+                    user-select: none
+            span.nav-item__label
+              display: block
+              box-sizing: border-box
+              min-width: auto
+              max-width: 100%
+              min-height: auto
+              overflow-x: hidden
+              overflow-y: hidden
+              text-overflow: ellipsis
+              user-select: none
+              font-weight: 500
+              line-height: 16.8px
+              white-space: nowrap
+          a.nav-item
+            display: flex
+            position: relative
+            box-sizing: border-box
+            z-index: 1
+            min-width: 48px
+            min-height: 32px
+            padding-top: 2px
+            padding-right: 12px
+            padding-bottom: 2px
+            padding-left: 15px
+            border-top-left-radius: 10px
+            border-top-right-radius: 10px
+            border-bottom-right-radius: 10px
+            border-bottom-left-radius: 10px
+            flex-shrink: 0
+            justify-content: flex-start
+            align-items: center
+            row-gap: 12px
+            column-gap: 12px
+            user-select: none
+            color: rgb(99, 97, 91)
+            font-size: 14px
+            line-height: 20.58px
+            cursor: pointer
+            div.nav-item__icon-wrap
+              display: flex
+              position: relative
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              flex-shrink: 0
+              user-select: none
+              div.nav-item__icon-well
+                display: flex
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                border-top-left-radius: 10px
+                border-top-right-radius: 10px
+                border-bottom-right-radius: 10px
+                border-bottom-left-radius: 10px
+                background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                flex-shrink: 0
+                justify-content: center
+                align-items: center
+                user-select: none
+                svg.lucide.lucide-images.module-glyph.nav-item__icon
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  max-width: 100%
+                  min-height: auto
+                  flex-shrink: 0
+                  user-select: none
+                  color: rgb(206, 42, 99)
+                  fill: none
+                  stroke: rgb(206, 42, 99)
+                  stroke-width: 1.5px
+                  path
+                    box-sizing: border-box
+                    user-select: none
+                  path
+                    box-sizing: border-box
+                    user-select: none
+                  circle
+                    box-sizing: border-box
+                    user-select: none
+                  rect
                     box-sizing: border-box
                     user-select: none
             span.nav-item__label
@@ -1621,6 +1782,85 @@ body
                     box-sizing: border-box
                     user-select: none
                   path
+                    box-sizing: border-box
+                    user-select: none
+            span.nav-item__label
+              display: block
+              box-sizing: border-box
+              min-width: auto
+              max-width: 100%
+              min-height: auto
+              overflow-x: hidden
+              overflow-y: hidden
+              text-overflow: ellipsis
+              user-select: none
+              font-weight: 500
+              line-height: 16.8px
+              white-space: nowrap
+          a.nav-item
+            display: flex
+            position: relative
+            box-sizing: border-box
+            z-index: 1
+            min-width: 48px
+            min-height: 32px
+            padding-top: 2px
+            padding-right: 12px
+            padding-bottom: 2px
+            padding-left: 15px
+            border-top-left-radius: 10px
+            border-top-right-radius: 10px
+            border-bottom-right-radius: 10px
+            border-bottom-left-radius: 10px
+            flex-shrink: 0
+            justify-content: flex-start
+            align-items: center
+            row-gap: 12px
+            column-gap: 12px
+            user-select: none
+            color: rgb(99, 97, 91)
+            font-size: 14px
+            line-height: 20.58px
+            cursor: pointer
+            div.nav-item__icon-wrap
+              display: flex
+              position: relative
+              box-sizing: border-box
+              min-width: auto
+              min-height: auto
+              flex-shrink: 0
+              user-select: none
+              div.nav-item__icon-well
+                display: flex
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                border-top-left-radius: 10px
+                border-top-right-radius: 10px
+                border-bottom-right-radius: 10px
+                border-bottom-left-radius: 10px
+                background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                flex-shrink: 0
+                justify-content: center
+                align-items: center
+                user-select: none
+                svg.lucide.lucide-map-pin.module-glyph.nav-item__icon
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  max-width: 100%
+                  min-height: auto
+                  flex-shrink: 0
+                  user-select: none
+                  color: rgb(206, 42, 99)
+                  fill: none
+                  stroke: rgb(206, 42, 99)
+                  stroke-width: 1.5px
+                  path
+                    box-sizing: border-box
+                    user-select: none
+                  circle
                     box-sizing: border-box
                     user-select: none
             span.nav-item__label
@@ -13582,7 +13822,7 @@ body
           user-select: none
           font-size: 14px
           line-height: 20.58px
-      div.more-sheet__body.u-scroll-fade
+      div.has-fade-end.more-sheet__body.u-scroll-fade
         box-sizing: border-box
         min-width: auto
         margin-top: -2px
@@ -14231,6 +14471,76 @@ body
                   fill: none
                   stroke: rgb(206, 42, 99)
                   stroke-width: 1.5px
+                  path
+                    box-sizing: border-box
+              span.more-item__label
+                display: block
+                box-sizing: border-box
+                min-height: auto
+                overflow-x: hidden
+                overflow-y: hidden
+                text-overflow: ellipsis
+                flex-grow: 1
+                font-size: 17px
+                line-height: 20.57px
+                white-space: nowrap
+              svg.lucide.lucide-chevron-right.more-item__chevron
+                display: block
+                box-sizing: border-box
+                min-width: auto
+                max-width: 100%
+                min-height: auto
+                flex-shrink: 0
+                color: rgb(107, 103, 95)
+                fill: none
+                stroke: rgb(107, 103, 95)
+                stroke-width: 1.5px
+                path
+                  box-sizing: border-box
+            a.more-item
+              display: flex
+              position: relative
+              box-sizing: border-box
+              min-width: auto
+              min-height: 44px
+              padding-top: 6px
+              padding-right: 8px
+              padding-bottom: 6px
+              padding-left: 12px
+              align-items: center
+              row-gap: 12px
+              column-gap: 12px
+              cursor: pointer
+              ::before content: ""
+                display: block
+                position: absolute
+                box-sizing: border-box
+                background-color: rgb(237, 234, 227)
+              div.more-item__icon-well
+                display: grid
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                border-top-left-radius: 10px
+                border-top-right-radius: 10px
+                border-bottom-right-radius: 10px
+                border-bottom-left-radius: 10px
+                background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                flex-shrink: 0
+                align-items: center
+                justify-items: center
+                color: rgb(206, 42, 99)
+                svg.module-glyph.more-item__icon
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  max-width: 100%
+                  min-height: auto
+                  flex-shrink: 0
+                  fill: none
+                  stroke: rgb(206, 42, 99)
+                  stroke-width: 1.5px
                   rect
                     box-sizing: border-box
                   circle
@@ -14238,6 +14548,82 @@ body
                   path
                     box-sizing: border-box
                   path
+                    box-sizing: border-box
+              span.more-item__label
+                display: block
+                box-sizing: border-box
+                min-height: auto
+                overflow-x: hidden
+                overflow-y: hidden
+                text-overflow: ellipsis
+                flex-grow: 1
+                font-size: 17px
+                line-height: 20.57px
+                white-space: nowrap
+              svg.lucide.lucide-chevron-right.more-item__chevron
+                display: block
+                box-sizing: border-box
+                min-width: auto
+                max-width: 100%
+                min-height: auto
+                flex-shrink: 0
+                color: rgb(107, 103, 95)
+                fill: none
+                stroke: rgb(107, 103, 95)
+                stroke-width: 1.5px
+                path
+                  box-sizing: border-box
+            a.more-item
+              display: flex
+              position: relative
+              box-sizing: border-box
+              min-width: auto
+              min-height: 44px
+              padding-top: 6px
+              padding-right: 8px
+              padding-bottom: 6px
+              padding-left: 12px
+              align-items: center
+              row-gap: 12px
+              column-gap: 12px
+              cursor: pointer
+              ::before content: ""
+                display: block
+                position: absolute
+                box-sizing: border-box
+                background-color: rgb(237, 234, 227)
+              div.more-item__icon-well
+                display: grid
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                border-top-left-radius: 10px
+                border-top-right-radius: 10px
+                border-bottom-right-radius: 10px
+                border-bottom-left-radius: 10px
+                background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                flex-shrink: 0
+                align-items: center
+                justify-items: center
+                color: rgb(206, 42, 99)
+                svg.lucide.lucide-images.module-glyph.more-item__icon
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  max-width: 100%
+                  min-height: auto
+                  flex-shrink: 0
+                  fill: none
+                  stroke: rgb(206, 42, 99)
+                  stroke-width: 1.5px
+                  path
+                    box-sizing: border-box
+                  path
+                    box-sizing: border-box
+                  circle
+                    box-sizing: border-box
+                  rect
                     box-sizing: border-box
               span.more-item__label
                 display: block
@@ -14390,6 +14776,78 @@ body
                   path
                     box-sizing: border-box
                   path
+                    box-sizing: border-box
+              span.more-item__label
+                display: block
+                box-sizing: border-box
+                min-height: auto
+                overflow-x: hidden
+                overflow-y: hidden
+                text-overflow: ellipsis
+                flex-grow: 1
+                font-size: 17px
+                line-height: 20.57px
+                white-space: nowrap
+              svg.lucide.lucide-chevron-right.more-item__chevron
+                display: block
+                box-sizing: border-box
+                min-width: auto
+                max-width: 100%
+                min-height: auto
+                flex-shrink: 0
+                color: rgb(107, 103, 95)
+                fill: none
+                stroke: rgb(107, 103, 95)
+                stroke-width: 1.5px
+                path
+                  box-sizing: border-box
+            a.more-item
+              display: flex
+              position: relative
+              box-sizing: border-box
+              min-width: auto
+              min-height: 44px
+              padding-top: 6px
+              padding-right: 8px
+              padding-bottom: 6px
+              padding-left: 12px
+              align-items: center
+              row-gap: 12px
+              column-gap: 12px
+              cursor: pointer
+              ::before content: ""
+                display: block
+                position: absolute
+                box-sizing: border-box
+                background-color: rgb(237, 234, 227)
+              div.more-item__icon-well
+                display: grid
+                box-sizing: border-box
+                min-width: auto
+                min-height: auto
+                border-top-left-radius: 10px
+                border-top-right-radius: 10px
+                border-bottom-right-radius: 10px
+                border-bottom-left-radius: 10px
+                background-color: color(srgb 0.113725 0.105882 0.0901961 / 0.08)
+                box-shadow: rgba(0, 0, 0, 0.04) 0px 1px 2px 0px inset
+                flex-shrink: 0
+                align-items: center
+                justify-items: center
+                color: rgb(206, 42, 99)
+                svg.lucide.lucide-map-pin.module-glyph.more-item__icon
+                  display: block
+                  box-sizing: border-box
+                  min-width: auto
+                  max-width: 100%
+                  min-height: auto
+                  flex-shrink: 0
+                  fill: none
+                  stroke: rgb(206, 42, 99)
+                  stroke-width: 1.5px
+                  path
+                    box-sizing: border-box
+                  circle
                     box-sizing: border-box
               span.more-item__label
                 display: block
